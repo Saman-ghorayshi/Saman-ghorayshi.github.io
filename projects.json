@@ -1,0 +1,30 @@
+[
+  {
+    "title": "WhaleSignal",
+    "tagline": "On-chain whale detection + AI trade-signal pipeline on Hyperliquid",
+    "stack": ["Cloudflare Workers", "D1", "R2", "Queues", "Python", "Gemini"],
+    "stats": "67 tests, live CF Worker, paper-trading on HL testnet",
+    "repo": "https://github.com/Saman-ghorayshi/whalesignal",
+    "live": "",
+    "highlights": [
+      "Scanner worker polls BTC/ETH blocks every minute, detects large wallet moves",
+      "Analyst worker calls Gemini for per-signal interpretation, writes D1",
+      "Bot worker routes to Telegram + public /latest JSON endpoint",
+      "Python trade loop on GitHub Actions paper-trades on HL testnet"
+    ]
+  },
+  {
+    "title": "JobFiner",
+    "tagline": "Persian-language job scraper + AI matcher, auto-applies with CV",
+    "stack": ["Python", "LLM scoring", "scraping"],
+    "stats": "141 tests, scrapes 5 Persian job boards, AI matcher scores fit",
+    "repo": "https://github.com/Saman-ghorayshi/jobfiner",
+    "live": "",
+    "highlights": [
+      "Scrapes 5 Persian job boards, dedupes, filters by keyword",
+      "AI matcher scores each job against your CV, ranks top N matches",
+      "Selenium auto-apply with anti-bot (human typing, scrolling, pauses)",
+      "Terminal dashboard with TF-IDF scoring, learned tags, recon mode"
+    ]
+  }
+]
