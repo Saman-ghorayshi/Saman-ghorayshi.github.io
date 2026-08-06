@@ -1,155 +1,144 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects — Saman Ghorayshi</title>
-<style>
-  :root {
-    --bg: #0a0c14; --card: #131722; --card-hover: #181d2c;
-    --border: #232838; --text: #e8ecf1; --muted: #8893a7;
-    --accent: #66e0a3; --accent-dim: rgba(102,224,163,.15);
-    --bear: #f08080; --bull: #66e0a3; --neutral: #8893a7;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 3rem 1.25rem 5rem;
-    background: var(--bg); color: var(--text);
-    font: 15px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  }
-  main { max-width: 900px; margin: 0 auto; }
+<div align="center">
 
-  /* header */
-  header { margin-bottom: 2.5rem; }
-  h1 { font-size: 1.65rem; margin: 0 0 .4rem; letter-spacing: -.02em; }
-  .tag { color: var(--muted); font-size: .98rem; margin: 0; }
-  .contact-row { display: flex; gap: 1.4rem; margin-top: .8rem; font-size: .9rem; }
-  .contact-row a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-  .contact-row a:hover { border-bottom-color: var(--accent); }
-  .contact-row .label { color: var(--muted); margin-right: .3rem; }
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a2e,50:16213e,100:0f3460&height=120&section=header&text=Saman%20Ghorayshi&fontSize=36&fontColor=ffffff&fontAlignY=40&desc=Backend%20Engineer%20%C2%B7%20Python%20%C2%B7%20C%2B%2B%20%C2%B7%20ML&descSize=14&descColor=a0a0a0&descAlignY=62&animation=fadeIn" width="100%"/>
 
-  /* project card */
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 1.4rem 1.5rem 1.3rem;
-    margin-bottom: 1.4rem; transition: background .15s, border-color .15s;
-  }
-  .card:hover { background: var(--card-hover); border-color: #2f3548; }
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
-  .card-head h2 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -.015em; }
-  .stats { color: var(--muted); font-size: .76rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; margin-top: .15rem; }
-  .tagline { color: var(--text); font-size: .95rem; margin: .35rem 0 .9rem; }
+</div>
 
-  .highlights { list-style: none; padding: 0; margin: 0 0 1rem; }
-  .highlights li {
-    color: var(--muted); font-size: .88rem; padding: .15rem 0 .15rem 1.1rem;
-    position: relative;
-  }
-  .highlights li::before { content: "\203a"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+<br/>
 
-  .card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
-  .chip {
-    display: inline-block; padding: .2rem .55rem; font-size: .72rem;
-    border: 1px solid var(--border); border-radius: 4px;
-    color: var(--muted); background: rgba(255,255,255,.02);
-  }
-  .link-btn {
-    display: inline-block; padding: .3rem .7rem; font-size: .78rem; font-weight: 500;
-    border-radius: 6px; text-decoration: none;
-    border: 1px solid var(--accent); color: var(--accent); background: var(--accent-dim);
-  }
-  .link-btn.muted { border-color: var(--border); color: var(--muted); background: transparent; }
-  .link-btn:hover { background: var(--accent); color: #0a0c14; }
-  .link-btn.muted:hover { border-color: var(--muted); color: var(--text); }
+## About
 
-  /* the live-fetch island (uses whalesignal live link if present) */
-  .live-island {
-    margin-top: 1rem; padding: .85rem 1rem;
-    background: #0d1019; border: 1px solid var(--border); border-radius: 8px;
-    font-size: .82rem; min-height: 3rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  .live-island .label { color: var(--muted); font-size: .72rem; margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .05em; }
-  .live-island .data { color: var(--text); word-break: break-word; }
-  .live-island .err { color: var(--bear); }
-  .live-island .ok { color: var(--bull); }
+Python and C++20 backend developer based in Iran. I build crypto trading infrastructure, web scrapers, ML pipelines, and edge-deployed services on Cloudflare Workers. I care about test coverage -- most of my repos have 60+ tests with pytest.
 
-  footer { margin-top: 3rem; color: var(--muted); font-size: .8rem; text-align: center; }
+Looking for remote backend or testing roles. Reach me at saman12382usp@gmail.com.
 
-  /* responsive: stack the contact row on narrow */
-  @media (max-width: 520px) {
-    body { padding: 2rem 1rem 4rem; }
-    .contact-row { flex-direction: column; gap: .3rem; }
-  }
-</style>
-</head>
-<body>
-<main>
-  <header>
-    <h1>Saman Ghorayshi</h1>
-    <p class="tag">I ship Python, Cloudflare, and LLM tooling. Available for contract work, paid in USDC / ETH / SOL.</p>
-    <div class="contact-row">
-      <span><span class="label">github:</span><a href="https://github.com/Saman-ghorayshi">github.com/Saman-ghorayshi</a></span>
-      <span><span class="label">contact:</span><a href="mailto:saman12382usp@gmail.com">saman12382usp@gmail.com</a></span>
-      <span><span class="label">payments:</span>USDC / ETH / SOL, peer-to-peer</span>
-    </div>
-  </header>
+<br/>
 
-  <div id="projects"></div>
+## Tech Stack
 
-  <footer>
-    built with stdlib, no framework
-  </footer>
-</main>
+<table>
+<tr>
+<td valign="top" width="33%">
 
-<script>
-// ponytail: one fetch, one render loop. no framework, no build step.
-// adding a project = add object to projects.json. that's the whole maintenance story.
-fetch('projects.json')
-  .then(r => r.json())
-  .then(projects => {
-    const root = document.getElementById('projects');
-    root.innerHTML = projects.map(p => {
-      const chips = p.stack.map(s => `<span class="chip">${s}</span>`).join('');
-      const repoLink = p.repo ? `<a class="link-btn" href="${p.repo}" target="_blank" rel="noopener">repo &nearr;</a>` : '';
-      const liveLink = p.live ? `<a class="link-btn" href="${p.live}" target="_blank" rel="noopener">live &nearr;</a>` : '';
-      const liveIsland = p.live ? `
-        <div class="live-island" data-live-url="${p.live}">
-          <div class="label">live endpoint</div>
-          <div class="data">&hellip;fetching</div>
-        </div>` : '';
-      const items = p.highlights.map(h => `<li>${h}</li>`).join('');
-      return `
-        <article class="card">
-          <div class="card-head">
-            <h2>${p.title}</h2>
-            <span class="stats">${p.stats}</span>
-          </div>
-          <p class="tagline">${p.tagline}</p>
-          <ul class="highlights">${items}</ul>
-          <div class="card-footer">${chips}${repoLink}${liveLink}</div>
-          ${liveIsland}
-        </article>`;
-    }).join('');
+**Languages**
 
-    // for each live-island, fetch the endpoint JSON and render it.
-    // on failure: hide the island entirely. portfolio shows working things only.
-    document.querySelectorAll('.live-island').forEach(async el => {
-      const url = el.dataset.liveUrl;
-      const data = el.querySelector('.data');
-      try {
-        const r = await fetch(url);
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        const j = await r.json();
-        const summary = JSON.stringify(j, null, 2).slice(0, 400);
-        data.innerHTML = `<span class="ok">live</span> &mdash; <pre style="margin:.3rem 0 0;font:inherit;font-size:.78rem;color:var(--text)">${summary}</pre>`;
-      } catch (e) {
-        el.remove();
-      }
-    });
-  })
-  .catch(e => {
-    document.getElementById('projects').innerHTML = `<p style="color:var(--bear)">Failed to load projects.json: ${e.message}</p>`;
-  });
-</script>
-</body>
-</html>
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=c%2B%2B&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+
+</td>
+<td valign="top" width="33%">
+
+**Frameworks & Tools**
+
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white)
+![raylib](https://img.shields.io/badge/raylib-000000?style=flat-square&logo=raylib&logoColor=white)
+
+</td>
+<td valign="top" width="33%">
+
+**Cloud & DevOps**
+
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
+
+</td>
+</tr>
+</table>
+
+<br/>
+
+## ML & Data Projects
+
+<table>
+<tr>
+<td width="50%">
+
+### [Employee Attrition ROI Optimizer](https://github.com/Saman-ghorayshi/Employee_Attrition_ROI_Optimizer)
+
+Logistic regression + SMOTE pipeline that predicts which employees will leave, then finds the optimal intervention threshold to maximize net profit.
+
+- K-Means clustering for employee segmentation
+- SHAP explainability for feature attribution
+- Threshold optimization: ~$62k net profit at 0.73 cutoff
+- Random Forest benchmark included
+
+</td>
+<td width="50%">
+
+### [undetect](https://github.com/Saman-ghorayshi/undetect)
+
+6-stage pipeline that alters AI-generated images to reduce detector scores.
+
+- Metadata stripping, color jitter, resize cycles
+- Film grain, adversarial noise, FFT manipulation
+- JPEG round-trip for artifact harmonization
+- Tested against DeepAI: scores reduced 40-100%
+
+</td>
+</tr>
+</table>
+
+<br/>
+
+## Projects
+
+<table>
+<tr>
+<td width="50%">
+
+### [whalesignal](https://github.com/Saman-ghorayshi/whalesignal)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![stars](https://img.shields.io/github/stars/Saman-ghorayshi/whalesignal?style=flat-square&color=yellow)
+
+On-chain whale detection + AI trade-signal pipeline. Cloudflare Workers + D1 + Queues. Detects large BTC/ETH moves, routes through Gemini for analysis, sends Telegram alerts. 67 tests.
+
+</td>
+<td width="50%">
+
+### [jobfiner](https://github.com/Saman-ghorayshi/jobfiner)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+
+Persian job scraper + AI matcher. Scrapes 5 job boards, scores fit against CV, auto-applies with Selenium. 141 tests.
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### [EntropyEngine](https://github.com/Saman-ghorayshi/EntropyEngine)
+![C++](https://img.shields.io/badge/C%2B%2B20-00599C?style=flat-square&logo=c%2B%2B&logoColor=white)
+
+Water-sort puzzle solver and visualizer. A* search with canonicalized state dedup so permutation-equivalent boards are never re-expanded. raylib rendering.
+
+</td>
+<td width="50%">
+
+### [text-steganography](https://github.com/Saman-ghorayshi/text-steganography)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![stars](https://img.shields.io/github/stars/Saman-ghorayshi/text-steganography?style=flat-square&color=yellow)
+
+Hide messages in whitespace, zero-width Unicode, WAV, and PNG frames. Password-based encryption. Live demo on Pages. Includes steganalysis detect mode.
+
+</td>
+</tr>
+</table>
+
+<br/>
+
+<!-- The "professional buttons that link to something" -->
+## Contact
+
+<a href="mailto:saman12382usp@gmail.com"><img src="https://img.shields.io/badge/Email-saman12382usp@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+<a href="https://github.com/Saman-ghorayshi"><img src="https://img.shields.io/badge/GitHub-Saman--ghorayshi-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+
+<br/>
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a2e,50:16213e,100:0f3460&height=80&section=footer" width="100%"/>
+
+</div>
