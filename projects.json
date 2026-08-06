@@ -2,7 +2,14 @@
   {
     "title": "WhaleSignal",
     "tagline": "On-chain whale detection + AI trade-signal pipeline on Hyperliquid",
-    "stack": ["Cloudflare Workers", "D1", "R2", "Queues", "Python", "Gemini"],
+    "stack": [
+      "Cloudflare Workers",
+      "D1",
+      "R2",
+      "Queues",
+      "Python",
+      "Gemini"
+    ],
     "stats": "67 tests, live CF Worker, paper-trading on HL testnet",
     "repo": "https://github.com/Saman-ghorayshi/whalesignal",
     "live": "",
@@ -16,7 +23,11 @@
   {
     "title": "JobFiner",
     "tagline": "Persian-language job scraper + AI matcher, auto-applies with CV",
-    "stack": ["Python", "LLM scoring", "scraping"],
+    "stack": [
+      "Python",
+      "LLM scoring",
+      "scraping"
+    ],
     "stats": "141 tests, scrapes 5 Persian job boards, AI matcher scores fit",
     "repo": "https://github.com/Saman-ghorayshi/jobfiner",
     "live": "",
@@ -25,6 +36,127 @@
       "AI matcher scores each job against your CV, ranks top N matches",
       "Selenium auto-apply with anti-bot (human typing, scrolling, pauses)",
       "Terminal dashboard with TF-IDF scoring, learned tags, recon mode"
+    ]
+  },
+  {
+    "title": "txparser",
+    "tagline": "CSV transaction parser with delimiter detection, categorization, and CLI",
+    "stack": [
+      "Python",
+      "pytest"
+    ],
+    "stats": "21 tests, delimiter auto-detection, category keyword matching",
+    "repo": "https://github.com/Saman-ghorayshi/txparser",
+    "live": "",
+    "highlights": [
+      "Auto-detects delimiter (comma, semicolon, tab, pipe) from first non-empty line",
+      "Maps columns by header name, normalizes amounts and dates",
+      "Keyword-based categorization with fallback to 'other'",
+      "CLI with JSON output, tested with 21 pytest cases"
+    ]
+  },
+  {
+    "title": "repohealth",
+    "tagline": "GitHub repo hygiene checker -- 7 checks, GitHub Action ready",
+    "stack": [
+      "Python",
+      "GitHub Actions"
+    ],
+    "stats": "23 tests, 7 hygiene checks, usable as a GitHub Action",
+    "repo": "https://github.com/Saman-ghorayshi/repohealth",
+    "live": "",
+    "highlights": [
+      "Checks: README, LICENSE, CI, CONTRIBUTING, issue templates, .gitignore, CHANGELOG",
+      "Text and JSON report formats",
+      "Ships with action.yml, drop into any repo's workflow",
+      "23 pytest cases covering each check and the reporter"
+    ]
+  },
+  {
+    "title": "apitestkit",
+    "tagline": "Lightweight API test framework using only stdlib urllib",
+    "stack": [
+      "Python",
+      "pytest"
+    ],
+    "stats": "28 tests, no external deps, JSON schema validation",
+    "repo": "https://github.com/Saman-ghorayshi/apitestkit",
+    "live": "",
+    "highlights": [
+      "HTTP client wrapping stdlib urllib (get, post, put, delete)",
+      "Assertions: status code, header, JSON path, response time, JSON schema",
+      "Runner collects all results instead of failing fast",
+      "Text and JSON reports, CLI entry point, 28 pytest cases"
+    ]
+  },
+  {
+    "title": "Employee Attrition ROI Optimizer",
+    "tagline": "Logistic regression + SMOTE pipeline that predicts attrition and optimizes intervention ROI",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "SHAP"
+    ],
+    "stats": "K-Means segmentation, SHAP explainability, threshold optimization",
+    "repo": "https://github.com/Saman-ghorayshi/Employee_Attrition_ROI_Optimizer",
+    "live": "",
+    "highlights": [
+      "Logistic regression with SMOTE to handle class imbalance",
+      "K-Means clustering for employee segmentation",
+      "SHAP explainability for feature attribution",
+      "Threshold optimization: ~$62k net profit at 0.73 cutoff"
+    ]
+  },
+  {
+    "title": "undetect",
+    "tagline": "Pipeline that alters AI-generated images to reduce detector scores",
+    "stack": [
+      "Python",
+      "NumPy",
+      "PIL",
+      "SciPy"
+    ],
+    "stats": "11-stage pipeline, 55 tests, FFT + DCT + noise attacks",
+    "repo": "https://github.com/Saman-ghorayshi/undetect",
+    "live": "",
+    "highlights": [
+      "Metadata stripping, color jitter, resize cycles",
+      "FFT frequency band attenuation (FBA2D), shaped 1/f noise fill",
+      "Gradient perturbation, texture scramble, DCT band perturbation",
+      "Film grain + JPEG round-trip, tested against DeepAI detector API"
+    ]
+  },
+  {
+    "title": "EntropyEngine",
+    "tagline": "Water-sort puzzle solver and visualizer with A* search",
+    "stack": [
+      "C++20",
+      "raylib"
+    ],
+    "stats": "A* with canonicalized state dedup, raylib rendering",
+    "repo": "https://github.com/Saman-ghorayshi/EntropyEngine",
+    "live": "",
+    "highlights": [
+      "A* search with canonicalized state hashing",
+      "Permutation-equivalent boards never re-expanded",
+      "Bottle state representation with color counting",
+      "raylib visualizer for solving animation"
+    ]
+  },
+  {
+    "title": "text-steganography",
+    "tagline": "Hide messages in whitespace, zero-width Unicode, WAV, and PNG frames",
+    "stack": [
+      "Python"
+    ],
+    "stats": "Password-based encryption, steganalysis detect mode",
+    "repo": "https://github.com/Saman-ghorayshi/text-steganography",
+    "live": "",
+    "highlights": [
+      "Whitespace, zero-width Unicode, WAV audio, PNG image hiding",
+      "Password-based AES encryption",
+      "Live demo on GitHub Pages",
+      "Includes steganalysis detect mode"
     ]
   }
 ]
