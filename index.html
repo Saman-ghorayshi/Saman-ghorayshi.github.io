@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects & Systems — Portfolio</title>
-<meta name="description" content="Backend & Systems Engineer building high-reliability distributed pipelines, network tooling, and test-driven architectures in Python, Node.js, and C++.">
+<title>Saman Ghorayshi — Web3 QA & Systems Reliability Engineer</title>
+<meta name="description" content="Systems & Web3 QA Reliability Engineer specializing in protocol invariants, hardware-bound cryptography (WebAuthn/Passkeys), and high-resilience async distributed pipelines in Node.js, Python, and C++.">
 <style>
   :root {
     --bg: #0b0f19; --card: #121826; --card-hover: #182032;
@@ -137,32 +137,36 @@
 <main>
   <header>
     <div class="badge-row">
-      <span class="status-badge">Available for Backend / Systems Roles</span>
-      <span class="test-badge">340+ Automated Tests</span>
+      <span class="status-badge">Available for Web3 QA / Systems Reliability</span>
+      <span class="test-badge">380+ Automated Tests</span>
     </div>
     <h1>Saman Ghorayshi</h1>
     <p class="tag">
-      Backend & Systems Engineer building high-reliability distributed pipelines, custom network tooling, and resilient event-driven architectures in Python, Node.js, and C++.
+      Systems & Web3 QA Reliability Engineer specializing in protocol invariants, hardware-bound cryptography (WebAuthn/Passkeys), and high-resilience async distributed pipelines in Node.js, Python, and C++.
     </p>
     <div class="contact-row">
       <div class="contact-item">
         <span class="label">GitHub</span>
-        <a href="https://github.com/saman-ghorayshi" target="_blank" rel="noopener">github.com/saman-ghorayshi</a>
+        <a href="https://github.com/Saman-ghorayshi" target="_blank" rel="noopener">github.com/Saman-ghorayshi</a>
       </div>
       <div class="contact-item">
-        <span class="label">Email</span>
-        <a href="mailto:saman12382usp@gmail.com">saman12382usp@gmail.com</a>
+        <span class="label">Telegram</span>
+        <a href="https://t.me/saman_ghorayshi" target="_blank" rel="noopener">@saman_ghorayshi</a>
+      </div>
+      <div class="contact-item">
+        <span class="label">Twitter / X</span>
+        <a href="https://x.com/saman_ghorayshi" target="_blank" rel="noopener">@saman_ghorayshi</a>
       </div>
       <div class="contact-item">
         <span class="label">Focus</span>
-        <span style="color:var(--text)">Backend · Async Systems · Networking</span>
+        <span style="color:var(--text)">Web3 QA · Systems Verification · Cryptography</span>
       </div>
     </div>
   </header>
 
   <section class="overview-bar">
     <div class="metric-box">
-      <div class="num">340+</div>
+      <div class="num">380+</div>
       <div class="lbl">Automated Unit Tests</div>
     </div>
     <div class="metric-box">
@@ -184,6 +188,34 @@
 
 <script>
 const PROJECTS_DATA = [
+  {
+    title: "VaultTab 🛡️",
+    stats: "38 tests · WebAuthn Passkeys · AES-256-GCM · In-Browser Neural Embeddings",
+    tagline: "Zero-knowledge cryptographic tab & session vault with hardware-bound Passkey authentication and client-side semantic search.",
+    highlights: [
+      "Client-side end-to-end encryption using AES-256-GCM with hardware-backed WebAuthn PRF key derivation; zero plaintext leaves device.",
+      "In-browser Word2Vec skip-gram neural embedder with negative sampling and int8 quantization for offline semantic tab search.",
+      "Custom binary parsing of WebAuthn authenticatorData (attestation flag bitmasks, authData extension slices, and CBOR/COSE ECDSA pubkey decoding).",
+      "Automated Node.js test harness (38 tests) covering cryptanalysis, vector cosine similarity ranking, and state machine resilience."
+    ],
+    stack: ["WebAuthn / Passkeys", "AES-256-GCM", "Neural Embedder (Word2Vec)", "IndexedDB", "Node.js"],
+    repo: "https://github.com/Saman-ghorayshi/vault-tab",
+    live: ""
+  },
+  {
+    title: "Marinade Finance mSOL — QA & Security Systems Audit 🔍",
+    stats: "Solana Liquid Staking · Rust / Anchor · 5 Invariants · 3 Attack Vectors",
+    tagline: "Deep protocol verification of Solana's largest liquid staking protocol ($1B+ TVL), covering delayed unstake liquidity and fee rounding.",
+    highlights: [
+      "Audited Solana's premier liquid staking program (mSOL), mapping the state machine across stake delegation and validator pool rebalancing.",
+      "Formulated 5 high-priority mathematical system invariants: Sol-to-mSOL exchange rate monotonicity, reserve balance solvency, and delayed unstake claim conservation.",
+      "Identified 3 edge-case threat vectors: epoch boundary slippage, fee extraction rounding truncation, and emergency pause unstake griefing.",
+      "Designed comprehensive automated integration test vectors using Bankrun and Solana Program Test."
+    ],
+    stack: ["Solana", "Rust / Anchor", "Systems Auditing", "Economic Invariants", "Bankrun"],
+    repo: "https://github.com/Saman-ghorayshi/Saman-ghorayshi/blob/main/MARINADE_FINANCE_MSOL_QA_AUDIT.md",
+    live: ""
+  },
   {
     title: "WhaleSignal 🐳",
     stats: "67 tests · Cloudflare Workers · Queues · D1",
