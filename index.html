@@ -1,326 +1,365 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saman Ghorayshi — Web3 QA & Systems Reliability Engineer</title>
-<meta name="description" content="Systems & Web3 QA Reliability Engineer specializing in protocol invariants, hardware-bound cryptography (WebAuthn/Passkeys), and high-resilience async distributed pipelines in Node.js, Python, and C++.">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saman Ghorayshi — Backend, Distributed Systems, Applied AI &amp; Web3 QA</title>
+<meta name="description" content="Final-year CS engineer at IUST building verifiable, failure-tested systems across Python, Go, C++20, TypeScript, Cloudflare Workers, Applied AI, and Web3 QA." />
 <style>
   :root {
-    --bg: #0b0f19; --card: #121826; --card-hover: #182032;
-    --border: #232d42; --border-highlight: #3b4866;
-    --text: #f1f5f9; --muted: #94a3b8; --subtle: #64748b;
-    --accent: #38bdf8; --accent-dim: rgba(56, 189, 248, 0.12);
-    --bull: #4ade80; --bear: #f87171; --gold: #fbbf24;
+    --bg: #070b14;
+    --card: #111a2e;
+    --card-hover: #16223b;
+    --border: #1e2d4d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #10b981;
+    --badge-bg: rgba(56, 189, 248, 0.12);
+    --island-bg: #0a101f;
   }
-  * { box-sizing: border-box; }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent2: #047857;
+    --badge-bg: rgba(29, 78, 216, 0.08);
+    --island-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; max-width: 100%; }
   body {
-    margin: 0; padding: 3.5rem 1.25rem 6rem;
-    background: var(--bg); color: var(--text);
-    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.58;
   }
-  main { max-width: 860px; margin: 0 auto; }
-
-  /* Header */
-  header { margin-bottom: 2.8rem; border-bottom: 1px solid var(--border); padding-bottom: 2rem; }
-  .badge-row { display: flex; gap: .6rem; margin-bottom: .8rem; flex-wrap: wrap; }
-  .status-badge {
-    display: inline-flex; align-items: center; gap: .4rem;
-    font-size: .75rem; font-weight: 600; padding: .2rem .6rem;
-    border-radius: 999px; background: rgba(74, 222, 128, .12); color: var(--bull);
-    border: 1px solid rgba(74, 222, 128, .3);
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
   }
-  .status-badge::before {
-    content: ""; display: inline-block; width: 6px; height: 6px;
-    border-radius: 50%; background: var(--bull);
+  .nav-in { display: flex; justify-content: space-between; align-items: center; height: 58px; gap: 12px; }
+  .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.3px; color: var(--text); white-space: nowrap; }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 14px; font-size: 0.88rem; }
+  .btn-sm {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 5px 11px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
   }
-  .test-badge {
-    display: inline-flex; align-items: center; gap: .4rem;
-    font-size: .75rem; font-weight: 600; padding: .2rem .6rem;
-    border-radius: 999px; background: rgba(56, 189, 248, .12); color: var(--accent);
-    border: 1px solid rgba(56, 189, 248, .3);
+  .hero { padding: 52px 0 32px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+    background: var(--badge-bg); color: var(--accent); font-size: 0.8rem; font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   }
-
-  h1 { font-size: 1.85rem; margin: 0 0 .5rem; letter-spacing: -.025em; font-weight: 800; color: #fff; }
-  .tag { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.2rem; line-height: 1.5; }
-  
-  .contact-row { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .88rem; }
-  .contact-item { display: flex; align-items: center; gap: .35rem; }
-  .contact-item .label { color: var(--subtle); text-transform: uppercase; font-size: .72rem; font-weight: 700; letter-spacing: .05em; }
-  .contact-item a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border .15s; }
-  .contact-item a:hover { border-bottom-color: var(--accent); }
-
-  /* Filter / Stats Bar */
-  .overview-bar {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: .8rem; margin-bottom: 2rem;
+  .pill-live {
+    background: rgba(16, 185, 129, 0.12); color: var(--accent2);
+    border-color: rgba(16, 185, 129, 0.3);
   }
-  .metric-box {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 8px; padding: .8rem 1rem;
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); display: inline-block; }
+  h1 { font-size: clamp(1.85rem, 4.2vw, 2.85rem); line-height: 1.13; letter-spacing: -0.7px; margin-bottom: 14px; }
+  .lead { font-size: 1.02rem; color: var(--muted); max-width: 780px; margin-bottom: 22px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
+    border-radius: 9px; font-weight: 700; font-size: 0.9rem; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); transition: transform 0.12s;
   }
-  .metric-box .num { font-size: 1.3rem; font-weight: 800; color: #fff; font-family: ui-monospace, monospace; }
-  .metric-box .lbl { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-
-  /* Project Cards */
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #04101f; border-color: transparent; }
+  [data-theme="light"] .btn-primary { color: #ffffff; }
+  .btn-green { background: var(--accent2); color: #041a12; border-color: transparent; }
+  [data-theme="light"] .btn-green { color: #ffffff; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; }
+  .stat-n { font-size: 1.38rem; font-weight: 800; color: var(--text); font-family: ui-monospace, Consolas, monospace; }
+  .stat-l { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  h2 { font-size: 1.38rem; letter-spacing: -0.3px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+  .f-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .f-btn.active { background: var(--accent); color: #04101f; border-color: transparent; }
+  [data-theme="light"] .f-btn.active { color: #ffffff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr)); gap: 15px; margin-bottom: 48px; }
   .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 1.6rem 1.6rem 1.4rem;
-    margin-bottom: 1.6rem; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    transition: border-color 0.15s, background 0.15s;
   }
-  .card:hover { background: var(--card-hover); border-color: var(--border-highlight); transform: translateY(-2px); }
-  
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .4rem; }
-  .card-head h2 { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; color: #fff; }
-  .stats {
-    color: var(--accent); font-size: .76rem;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    background: var(--accent-dim); padding: .2rem .55rem; border-radius: 4px;
-    border: 1px solid rgba(56, 189, 248, .25);
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: var(--card-hover); }
+  .card.hidden { display: none; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .card h3 { font-size: 1.03rem; line-height: 1.25; }
+  .tag-proof {
+    font-size: 0.71rem; font-weight: 700; padding: 2.5px 8px; border-radius: 6px;
+    background: rgba(16, 185, 129, 0.14); color: var(--accent2); white-space: nowrap;
   }
-  .tagline { color: var(--text); font-size: .96rem; font-weight: 500; margin: 0 0 1rem; }
-
-  .highlights { list-style: none; padding: 0; margin: 0 0 1.2rem; }
-  .highlights li {
-    color: var(--muted); font-size: .88rem; padding: .2rem 0 .2rem 1.2rem;
-    position: relative; line-height: 1.55;
+  .card p { font-size: 0.88rem; color: var(--muted); }
+  .card code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; color: var(--text); }
+  .telemetry {
+    margin-top: 10px; padding: 8px 10px; border-radius: 8px;
+    background: var(--island-bg); border: 1px solid var(--border);
+    font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem; color: var(--accent2);
   }
-  .highlights li::before {
-    content: "›"; position: absolute; left: 0; color: var(--accent);
-    font-size: 1.1rem; line-height: 1; top: .15rem; font-weight: 700;
-  }
-
-  .card-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .chip {
-    display: inline-block; padding: .22rem .55rem; font-size: .72rem;
-    border: 1px solid var(--border); border-radius: 4px;
-    color: var(--muted); background: rgba(255,255,255,.02); font-family: ui-monospace, monospace;
-  }
-  .links-group { display: flex; gap: .5rem; }
-  .link-btn {
-    display: inline-flex; align-items: center; gap: .25rem;
-    padding: .35rem .75rem; font-size: .78rem; font-weight: 600;
-    border-radius: 6px; text-decoration: none;
-    border: 1px solid var(--accent); color: var(--accent); background: var(--accent-dim);
-    transition: all .15s ease;
-  }
-  .link-btn:hover { background: var(--accent); color: #0b0f19; }
-  .link-btn.secondary { border-color: var(--border); color: var(--muted); background: transparent; }
-  .link-btn.secondary:hover { border-color: var(--muted); color: var(--text); background: rgba(255,255,255,.04); }
-
-  /* Live Endpoint Island */
-  .live-island {
-    margin-top: 1.1rem; padding: .85rem 1.1rem;
-    background: #080b12; border: 1px solid var(--border); border-radius: 8px;
-    font-size: .8rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  .live-island .island-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
-  .live-island .label { color: var(--subtle); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
-  .live-island .status-indicator { font-size: .72rem; color: var(--bull); }
-  .live-island pre { margin: 0; font: inherit; color: var(--muted); overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
-
-  footer {
-    margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
-    color: var(--subtle); font-size: .82rem; text-align: center;
-  }
-
-  @media (max-width: 600px) {
-    body { padding: 2rem 1rem 4rem; }
-    .card-footer { flex-direction: column; align-items: flex-start; }
-    .links-group { width: 100%; justify-content: flex-start; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .tag { font-size: 0.73rem; padding: 2px 7.5px; border-radius: 5px; background: var(--badge-bg); color: var(--accent); font-weight: 600; }
+  .card-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.83rem; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--border); }
+  .card-links span { color: var(--muted); font-weight: 600; }
+  .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 48px; }
+  .plat { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; display: block; color: var(--text); }
+  .plat:hover { border-color: var(--accent); text-decoration: none; }
+  .plat strong { display: block; font-size: 0.94rem; }
+  .plat span { font-size: 0.79rem; color: var(--muted); }
+  footer { border-top: 1px solid var(--border); padding: 24px 0 36px; color: var(--muted); font-size: 0.83rem; text-align: center; }
+  @media (max-width: 540px) {
+    .wrap { padding: 0 14px; }
+    .nav-links a { display: none; }
+    .hero { padding-top: 28px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .card { min-width: 0; }
   }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="badge-row">
-      <span class="status-badge">Available for Web3 QA / Systems Reliability</span>
-      <span class="test-badge">380+ Automated Tests</span>
-    </div>
-    <h1>Saman Ghorayshi</h1>
-    <p class="tag">
-      Systems & Web3 QA Reliability Engineer specializing in protocol invariants, hardware-bound cryptography (WebAuthn/Passkeys), and high-resilience async distributed pipelines in Node.js, Python, and C++.
-    </p>
-    <div class="contact-row">
-      <div class="contact-item">
-        <span class="label">GitHub</span>
-        <a href="https://github.com/Saman-ghorayshi" target="_blank" rel="noopener">github.com/Saman-ghorayshi</a>
-      </div>
-      <div class="contact-item">
-        <span class="label">Telegram</span>
-        <a href="https://t.me/saman_ghorayshi" target="_blank" rel="noopener">@saman_ghorayshi</a>
-      </div>
-      <div class="contact-item">
-        <span class="label">Twitter / X</span>
-        <a href="https://x.com/saman_ghorayshi" target="_blank" rel="noopener">@saman_ghorayshi</a>
-      </div>
-      <div class="contact-item">
-        <span class="label">Focus</span>
-        <span style="color:var(--text)">Web3 QA · Systems Verification · Cryptography</span>
-      </div>
-    </div>
-  </header>
 
-  <section class="overview-bar">
-    <div class="metric-box">
-      <div class="num">380+</div>
-      <div class="lbl">Automated Unit Tests</div>
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">Saman<span>.</span>Ghorayshi</div>
+    <div class="nav-links">
+      <a href="#projects">Systems</a>
+      <a href="#platforms">Contact</a>
+      <a href="https://github.com/Saman-ghorayshi" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn-sm" id="themeBtn" aria-label="Toggle theme">☀️ Light</button>
     </div>
-    <div class="metric-box">
-      <div class="num">100%</div>
-      <div class="lbl">Test-Driven Focus</div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="pill-row">
+      <span class="pill pill-live"><span class="dot"></span> Open to Remote Backend / AI / Web3 QA</span>
+      <span class="pill">B.Sc. CS (Final Year) @ IUST · UTC+3:30</span>
     </div>
-    <div class="metric-box">
-      <div class="num">0-Cost</div>
-      <div class="lbl">Serverless Cloud Infra</div>
+    <h1>Building verifiable, failure-tested systems—under bad networks, live chains, and real load.</h1>
+    <p class="lead">
+      Backend, distributed systems, applied AI, and adversarial QA engineer shipping end-to-end across
+      <strong>Python (FastAPI), Go, C++20, TypeScript, PostgreSQL, Redis, Cloudflare Workers, Android, and ESP32</strong>.
+      Every shipped system is backed by automated test matrices, failover tiers, and live verification.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="./Saman_Ghorayshi_Backend_AI_CV_2026.pdf" target="_blank" rel="noopener">📄 Backend / AI CV (1-Page PDF)</a>
+      <a class="btn btn-green" href="./Saman_Ghorayshi_Web3_QA_CV_2026.pdf" target="_blank" rel="noopener">🛡️ Web3 QA CV (1-Page PDF)</a>
+      <a class="btn" href="https://github.com/Saman-ghorayshi" target="_blank" rel="noopener">GitHub (18 Public Repos)</a>
+      <a class="btn" href="https://t.me/uewe5" target="_blank" rel="noopener">Telegram (@uewe5)</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-n">2,800+</div><div class="stat-l">Automated unit, E2E &amp; replay tests</div></div>
+      <div class="stat"><div class="stat-n">11 / 11</div><div class="stat-l">Multi-OS CI + Android APK pipelines</div></div>
+      <div class="stat"><div class="stat-n">0.872 vs 0.282</div><div class="stat-l">RLVR Thesis vs Qwen3-14B rank</div></div>
+      <div class="stat"><div class="stat-n" id="statWhales">112k+</div><div class="stat-l">Live on-chain whales tracked (SONAR)</div></div>
     </div>
   </section>
 
-  <div id="projects"></div>
+  <section id="projects">
+    <div class="section-head">
+      <h2>Shipped Systems &amp; Research</h2>
+      <div class="filters">
+        <button class="f-btn active" data-filter="all">All (10)</button>
+        <button class="f-btn" data-filter="systems">Systems &amp; Edge</button>
+        <button class="f-btn" data-filter="ai">Applied AI / NLP</button>
+        <button class="f-btn" data-filter="security">Security &amp; Web3</button>
+        <button class="f-btn" data-filter="hardware">Hardware &amp; Offline</button>
+      </div>
+    </div>
 
-  <footer>
-    Designed for reliability. Tested with pytest & node:test. Zero tracking.
-  </footer>
+    <div class="grid">
+      <article class="card" data-cat="systems security">
+        <div>
+          <div class="card-top"><h3>BIDAR v2.6.0</h3><span class="tag-proof">218 Tests · 11/11 CI</span></div>
+          <p>Cross-platform anti-theft &amp; censorship-resilient relay suite. Extracted <code>bidar_core</code> SDK (pooled proxy/direct failover, 6-digit pairing), dual CF Worker &amp; Node/Postgres relays, and AndroidKeyStore ECDSA P-256 biometric disarm.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Kotlin</span><span class="tag">CF Workers</span><span class="tag">APK CI</span></div>
+          <div class="card-links"><a href="https://github.com/Saman-ghorayshi/bidar" target="_blank" rel="noopener">GitHub Repo →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="systems ai">
+        <div>
+          <div class="card-top"><h3>HR Box Production Suite</h3><span class="tag-proof">291 Tests · Live</span></div>
+          <p>Production FastAPI + PostgreSQL 16 + React 19 microservices at Zitech: Protocol Reading control plane (8 Alembic migrations, 38 OpenAPI endpoints, idempotent Didar CRM outbox, 134 tests) &amp; 4-hour BigBlueButton Persian STT Meeting Minutes (157 tests).</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL 16</span><span class="tag">React 19</span><span class="tag">Docker</span></div>
+          <div class="card-links"><span>Enterprise Production (Oct 2026 – Present)</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="security">
+        <div>
+          <div class="card-top"><h3>SONAR (WhaleSignal) &amp; DeFi QA</h3><span class="tag-proof">259 Tests · ★2</span></div>
+          <p>6-chain serverless whale intelligence &amp; live RPC QA pipeline (BTC/ETH/SOL/BSC/Base/TRON), plus adversarial Solana (Marinade 1.2%–1.8% slippage &amp; 80h lockup) &amp; Arbitrum (Manic Markets Playwright) audits.</p>
+          <div class="telemetry" id="whaleTelemetry">● Live Feed: 112,000+ whales tracked · 6 chains</div>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">Solana</span><span class="tag">EVM</span><span class="tag">CF Workers</span><span class="tag">Playwright</span></div>
+          <div class="card-links">
+            <a href="https://github.com/Saman-ghorayshi/whalesignal" target="_blank" rel="noopener">GitHub →</a>
+            <a href="https://saman-ghorayshi.github.io/whalesignal/" target="_blank" rel="noopener">Live Portal →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="systems">
+        <div>
+          <div class="card-top"><h3>Rahyab Tehran Router</h3><span class="tag-proof">2,000+ Tests</span></div>
+          <p>70k-LOC real-time Tehran Bus, BRT, and Metro routing engine using time-dependent Dijkstra/RAPTOR, dated-timetable arrive-by deadline planning, and fair multi-user meeting points (<code>/meet</code>) inside Cloudflare Worker CPU budgets.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Dijkstra/RAPTOR</span><span class="tag">CF Workers</span></div>
+          <div class="card-links"><a href="https://rahyab-tehran.charonam.workers.dev/" target="_blank" rel="noopener">Live Engine →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="security systems">
+        <div>
+          <div class="card-top"><h3>VaultTab (Chrome MV3)</h3><span class="tag-proof">60 Tests · Live</span></div>
+          <p>Zero-knowledge encrypted tab vault with raw COSE/CBOR WebAuthn hardware passkeys, client-side AES-256-GCM + PBKDF2 (600k iterations), and an on-device int8-quantized Word2Vec semantic search engine in pure JS.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">WebAuthn</span><span class="tag">AES-256-GCM</span><span class="tag">Word2Vec</span></div>
+          <div class="card-links">
+            <a href="https://github.com/Saman-ghorayshi/vault-tab" target="_blank" rel="noopener">GitHub →</a>
+            <a href="https://saman-ghorayshi.github.io/vault-tab/" target="_blank" rel="noopener">Live Demo →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="security ai">
+        <div>
+          <div class="card-top"><h3>KeeperHub Sentinel</h3><span class="tag-proof">233 Tests · Live</span></div>
+          <p>Autonomous Aave V3 health-factor monitor &amp; auto-rebalancer via KeeperHub MCP using SHA3-256 Intent-Commit-Verify hashing, kill switches, and a 22-point technical friction audit.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Aave V3</span><span class="tag">MCP</span><span class="tag">Pytest</span></div>
+          <div class="card-links">
+            <a href="https://github.com/Saman-ghorayshi/keeperhub-sentinel" target="_blank" rel="noopener">GitHub →</a>
+            <a href="https://saman-ghorayshi.github.io/keeperhub-sentinel/" target="_blank" rel="noopener">Live Site →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ai">
+        <div>
+          <div class="card-top"><h3>Persian Poetry RLVR (Thesis)</h3><span class="tag-proof">0.9864 F1</span></div>
+          <p>IUST B.Sc. thesis: audited 1.61M Ganjoor couplets; deterministic rhyme/radif verifiers (0.9864/0.9593 F1 on Chaame); Kaggle Dual-T4 Stage-3 RLVR-v2 reached <strong>7/10 V3 rhyme &amp; 0.8720 rank</strong> vs 0.2820 for frontier Qwen3-14B.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">RLVR / GRPO</span><span class="tag">Kaggle Dual-T4</span></div>
+          <div class="card-links"><span>IUST CS B.Sc. Thesis (Active)</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="security">
+        <div>
+          <div class="card-top"><h3>text-steganography &amp; undetect</h3><span class="tag-proof">142 + 60 Tests</span></div>
+          <p>5-layer encrypted steganography across text, PNG LSB &amp; 16-bit PCM WAV with zero-dependency Web Crypto browser demo, plus 6-stage AI-detector robustness &amp; FFT evaluation research (<code>97% AI → 22.9%</code>).</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Web Crypto</span><span class="tag">FFT / CV</span></div>
+          <div class="card-links">
+            <a href="https://saman-ghorayshi.github.io/text-steganography/" target="_blank" rel="noopener">Stego Demo →</a>
+            <a href="https://saman-ghorayshi.github.io/undetect/" target="_blank" rel="noopener">Undetect →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="systems">
+        <div>
+          <div class="card-top"><h3>EntropyEngine &amp; edge-gateway</h3><span class="tag-proof">C++20 · Go 1.22+</span></div>
+          <p>Modern C++20 + raylib A* solver cutting search space by ~100× via custom <code>std::hash&lt;GameState&gt;</code> canonicalization, plus Go WAN/satellite reverse proxy with isolated failover pools and atomic Redis Lua limiters.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">C++20</span><span class="tag">Go 1.22+</span><span class="tag">Redis Lua</span><span class="tag">PostgreSQL</span></div>
+          <div class="card-links"><a href="https://github.com/Saman-ghorayshi/EntropyEngine" target="_blank" rel="noopener">EntropyEngine →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hardware systems ai">
+        <div>
+          <div class="card-top"><h3>Offline Konkur PWA, JobFiner &amp; ESP32</h3><span class="tag-proof">139 + 141 Tests</span></div>
+          <p>Zero-internet IndexedDB exam PWA (+3/−1 scoring, UUID sync outbox), multi-board AI job matcher (<code>jobfiner</code>), <code>webmcp-evals</code> behavioral CI, and ESP32-S3 TinyUSB/OpenVINO hardware builds w/ SolidWorks collaboration.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">IndexedDB</span><span class="tag">ESP32-S3</span><span class="tag">OpenVINO</span><span class="tag">Selenium</span></div>
+          <div class="card-links">
+            <a href="https://konkur-bot.charonam.workers.dev/app" target="_blank" rel="noopener">Live Offline PWA →</a>
+            <a href="https://github.com/Saman-ghorayshi/jobfiner" target="_blank" rel="noopener">JobFiner →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="section-head"><h2>Direct Contact &amp; Profiles</h2></div>
+    <div class="platforms">
+      <a class="plat" href="https://github.com/Saman-ghorayshi" target="_blank" rel="noopener"><strong>GitHub</strong><span>github.com/Saman-ghorayshi · 18 Public Repos</span></a>
+      <a class="plat" href="https://t.me/uewe5" target="_blank" rel="noopener"><strong>Telegram</strong><span>@uewe5 · Direct engineering contact</span></a>
+      <a class="plat" href="https://x.com/uewe5" target="_blank" rel="noopener"><strong>X (Twitter)</strong><span>@uewe5 · Releases &amp; benchmarks</span></a>
+      <a class="plat" href="mailto:saman12382usp@gmail.com"><strong>Email</strong><span>saman12382usp@gmail.com</span></a>
+    </div>
+  </section>
 </main>
 
+<footer>
+  <div class="wrap">Built with zero external dependencies · Saman Ghorayshi · 2026</div>
+</footer>
+
 <script>
-const PROJECTS_DATA = [
-  {
-    title: "VaultTab 🛡️",
-    stats: "38 tests · WebAuthn Passkeys · AES-256-GCM · In-Browser Neural Embeddings",
-    tagline: "Zero-knowledge cryptographic tab & session vault with hardware-bound Passkey authentication and client-side semantic search.",
-    highlights: [
-      "Client-side end-to-end encryption using AES-256-GCM with hardware-backed WebAuthn PRF key derivation; zero plaintext leaves device.",
-      "In-browser Word2Vec skip-gram neural embedder with negative sampling and int8 quantization for offline semantic tab search.",
-      "Custom binary parsing of WebAuthn authenticatorData (attestation flag bitmasks, authData extension slices, and CBOR/COSE ECDSA pubkey decoding).",
-      "Automated Node.js test harness (38 tests) covering cryptanalysis, vector cosine similarity ranking, and state machine resilience."
-    ],
-    stack: ["WebAuthn / Passkeys", "AES-256-GCM", "Neural Embedder (Word2Vec)", "IndexedDB", "Node.js"],
-    repo: "https://github.com/Saman-ghorayshi/vault-tab",
-    live: ""
-  },
-  {
-    title: "WhaleSignal 🐳",
-    stats: "67 tests · Cloudflare Workers · Queues · D1",
-    tagline: "Event-driven on-chain transaction intelligence pipeline running 100% on free-tier serverless infrastructure.",
-    highlights: [
-      "Designed a 3-worker pipeline (Scanner → Analyst → Bot) using Cloudflare Queues to decouple 60s block scanning from slow AI calls.",
-      "Engineered an 'interestingness scoring' algorithm and template engine, reducing AI execution costs by ~80%.",
-      "Integrated Gemini & Groq multi-provider fallback with automated 24h prediction accountability evaluation.",
-      "Zero-dependency test suite covering queue throughput, schema migrations, and prompt building."
-    ],
-    stack: ["Cloudflare Workers", "D1 (SQLite)", "Queues", "Groq / Gemini", "Node.js"],
-    repo: "https://github.com/saman-ghorayshi/whalesignal",
-    live: "https://whalesignal-bot.sthidontknow.workers.dev/stats"
-  },
-  {
-    title: "Battery Music Notifier & Intruder Guard 🔋🚨",
-    stats: "80+ tests · Python · Sockets · Windows API",
-    tagline: "Cross-platform anti-theft and device integrity monitor with multi-tier network failover.",
-    highlights: [
-      "Engineered a 4-tier network discovery fallback: USB ADB reverse tunnel → UDP beacon → Cloudflare HTTPS relay → Telegram polling.",
-      "Auto-probes local SOCKS5 proxy ports (v2ray, Clash, Hiddify) with protocol handshakes to ensure connectivity under strict network censorship.",
-      "Watches Windows Event 4625 (failed sign-in) to trigger webcam intruder capture and local DPAPI face verification.",
-      "Comprehensive test suite covering ACK/PING-PONG protocols, brute-force shields, and thread safety."
-    ],
-    stack: ["Python", "AsyncIO", "Sockets", "Cloudflare D1", "OpenCV", "pytest"],
-    repo: "https://github.com/saman-ghorayshi/battery-music-notifier",
-    live: ""
-  },
-  {
-    title: "text-steganography 🕵️",
-    stats: "pytest suite · AES-128 Fernet · Web Crypto",
-    tagline: "Multi-format encryption and bitwise steganography engine across text, images, and audio.",
-    highlights: [
-      "Injects encrypted payloads into LSB of PNG pixels (R,G,B) and 16-bit signed PCM WAV audio samples with zero audible degradation.",
-      "Designed a 4-byte big-endian framing length header for deterministic payload extraction.",
-      "Implemented strict lossy-format rejection guards (rejecting MP3/JPEG) to prevent silent payload corruption.",
-      "Self-contained zero-dependency Web Crypto browser demo with SHA-256 key derivation."
-    ],
-    stack: ["Python", "Cryptography", "Pillow", "Binary I/O", "Web Crypto API"],
-    repo: "https://github.com/saman-ghorayshi/text-steganography",
-    live: "https://saman-ghorayshi.github.io/text-steganography/"
-  },
-  {
-    title: "JobFiner 🔍",
-    stats: "141 tests · Python · Selenium · Scrapy",
-    tagline: "High-resilience scraping pipeline and semantic matching engine for tech job listings.",
-    highlights: [
-      "Extracts and normalizes unstructured listings across 5 major job boards with anti-bot measures (human typing cadence, proxy rotation).",
-      "Implements TF-IDF and semantic similarity matching to automatically score applicant CVs against job criteria.",
-      "141 automated tests verifying parser resilience against unexpected DOM mutations and network drops."
-    ],
-    stack: ["Python", "Selenium", "TF-IDF / NLP", "SQLite", "pytest"],
-    repo: "https://github.com/saman-ghorayshi/jobfiner",
-    live: ""
-  },
-  {
-    title: "Entropy Engine 🧩",
-    stats: "C++20 · raylib · State-Space Search",
-    tagline: "High-performance water-sort puzzle solver using canonical state hashing.",
-    highlights: [
-      "Implemented A* graph search over dynamic board state spaces with canonical permutation hashing.",
-      "Eliminated redundant state re-expansions, cutting explored nodes by ~100x on 5-color boards.",
-      "Built with modern C++20 and visualized in real-time with raylib."
-    ],
-    stack: ["C++20", "Algorithms", "A* Search", "raylib"],
-    repo: "https://github.com/saman-ghorayshi/EntropyEngine",
-    live: ""
-  }
-];
-
-function renderProjects(projects) {
-  const root = document.getElementById('projects');
-  root.innerHTML = projects.map(p => {
-    const chips = p.stack.map(s => `<span class="chip">${s}</span>`).join('');
-    const repoLink = p.repo ? `<a class="link-btn" href="${p.repo}" target="_blank" rel="noopener">GitHub Repo &nearr;</a>` : '';
-    const liveLink = p.live ? `<a class="link-btn secondary" href="${p.live}" target="_blank" rel="noopener">Live Demo &nearr;</a>` : '';
-    const liveIsland = p.live && p.live.includes('workers.dev') ? `
-      <div class="live-island" data-live-url="${p.live}">
-        <div class="island-header">
-          <span class="label">Live API Telemetry</span>
-          <span class="status-indicator">● Online</span>
-        </div>
-        <pre class="data">Connecting to endpoint...</pre>
-      </div>` : '';
-    const items = p.highlights.map(h => `<li>${h}</li>`).join('');
-    
-    return `
-      <article class="card">
-        <div class="card-head">
-          <h2>${p.title}</h2>
-          <span class="stats">${p.stats}</span>
-        </div>
-        <p class="tagline">${p.tagline}</p>
-        <ul class="highlights">${items}</ul>
-        <div class="card-footer">
-          <div class="chips">${chips}</div>
-          <div class="links-group">${repoLink}${liveLink}</div>
-        </div>
-        ${liveIsland}
-      </article>`;
-  }).join('');
-
-  // Fetch live telemetry if available
-  document.querySelectorAll('.live-island').forEach(async el => {
-    const url = el.dataset.liveUrl;
-    const dataEl = el.querySelector('.data');
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      dataEl.textContent = JSON.stringify(json, null, 2).slice(0, 350);
-    } catch (e) {
-      el.remove(); // Hide island cleanly if offline or blocked
-    }
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
   });
-}
-
-// Render immediately using built-in data
-renderProjects(PROJECTS_DATA);
+  document.querySelectorAll('.f-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.f-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.dataset.filter;
+      document.querySelectorAll('.card').forEach(c => {
+        c.classList.toggle('hidden', f !== 'all' && !c.dataset.cat.includes(f));
+      });
+    });
+  });
+  (async () => {
+    try {
+      const res = await fetch('https://whalesignal-bot.sthidontknow.workers.dev/stats');
+      if (!res.ok) return;
+      const d = await res.json();
+      if (d && d.ok && typeof d.total_whales === 'number') {
+        const fmt = n => n.toLocaleString('en-US');
+        document.getElementById('statWhales').textContent = fmt(d.total_whales);
+        document.getElementById('whaleTelemetry').textContent =
+          `● Live: ${fmt(d.total_whales)} whales tracked · ${fmt(d.count_24h || 0)} in 24h · ${fmt(d.count_7d || 0)} in 7d`;
+      }
+    } catch (_) {}
+  })();
 </script>
 </body>
 </html>
