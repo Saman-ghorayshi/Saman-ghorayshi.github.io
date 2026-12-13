@@ -177,7 +177,7 @@
     <div class="section-head">
       <h2>Shipped Systems &amp; Research</h2>
       <div class="filters">
-        <button class="f-btn active" data-filter="all">All (10)</button>
+        <button class="f-btn active" data-filter="all">All (12)</button>
         <button class="f-btn" data-filter="systems">Systems &amp; Edge</button>
         <button class="f-btn" data-filter="ai">Applied AI / NLP</button>
         <button class="f-btn" data-filter="security">Security &amp; Web3</button>
@@ -289,26 +289,48 @@
 
       <article class="card" data-cat="systems">
         <div>
-          <div class="card-top"><h3>EntropyEngine &amp; edge-gateway</h3><span class="tag-proof">C++20 · Go 1.22+</span></div>
-          <p>Modern C++20 + raylib A* solver cutting search space by ~100× via custom <code>std::hash&lt;GameState&gt;</code> canonicalization, plus Go WAN/satellite reverse proxy with isolated failover pools and atomic Redis Lua limiters.</p>
+          <div class="card-top"><h3>edge-gateway (Go 1.22+)</h3><span class="tag-proof">Race-Clean Go</span></div>
+          <p>Distributed API gateway &amp; reverse proxy designed for satellite, LTE, and flaky WAN links: isolated primary/backup transport pools, strict per-hop deadlines (fast 504s), health-check hysteresis, atomic Redis Lua limiters, and PostgreSQL <code>pgx</code> routing.</p>
         </div>
         <div>
-          <div class="tags"><span class="tag">C++20</span><span class="tag">Go 1.22+</span><span class="tag">Redis Lua</span><span class="tag">PostgreSQL</span></div>
-          <div class="card-links"><a href="https://github.com/Saman-ghorayshi/EntropyEngine" target="_blank" rel="noopener">EntropyEngine →</a></div>
+          <div class="tags"><span class="tag">Go 1.22+</span><span class="tag">Redis Lua</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
+          <div class="card-links"><span>WAN Reverse Proxy &amp; Benchmarks</span></div>
         </div>
       </article>
 
-      <article class="card" data-cat="hardware systems ai">
+      <article class="card" data-cat="systems">
         <div>
-          <div class="card-top"><h3>Offline Konkur PWA, JobFiner &amp; ESP32</h3><span class="tag-proof">139 + 141 Tests</span></div>
-          <p>Zero-internet IndexedDB exam PWA (+3/−1 scoring, UUID sync outbox), multi-board AI job matcher (<code>jobfiner</code>), <code>webmcp-evals</code> behavioral CI, and ESP32-S3 TinyUSB/OpenVINO hardware builds w/ SolidWorks collaboration.</p>
+          <div class="card-top"><h3>EntropyEngine (C++20)</h3><span class="tag-proof">~100× Dedup · ★1</span></div>
+          <p>Interactive A* state-space search solver &amp; visualizer in modern C++20 and raylib. Custom <code>std::hash&lt;GameState&gt;</code> canonicalization eliminates permutation-equivalent boards (~100× fewer explored nodes), verified with CMake/CTest.</p>
         </div>
         <div>
-          <div class="tags"><span class="tag">IndexedDB</span><span class="tag">ESP32-S3</span><span class="tag">OpenVINO</span><span class="tag">Selenium</span></div>
+          <div class="tags"><span class="tag">C++20</span><span class="tag">A* Search</span><span class="tag">CMake / CTest</span><span class="tag">raylib</span></div>
+          <div class="card-links"><a href="https://github.com/Saman-ghorayshi/EntropyEngine" target="_blank" rel="noopener">GitHub Repo →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hardware systems">
+        <div>
+          <div class="card-top"><h3>Offline Konkur PWA &amp; JobFiner</h3><span class="tag-proof">139 + 141 Tests</span></div>
+          <p>Zero-internet IndexedDB exam PWA (+3/−1 scoring, idempotent UUID sync outbox, Telegram deep-link auth) alongside JobFiner, a multi-board Persian job scraper &amp; TF-IDF/LLM CV matcher with 141 resilience tests.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">IndexedDB</span><span class="tag">PWA</span><span class="tag">Python</span><span class="tag">Selenium</span></div>
           <div class="card-links">
             <a href="https://konkur-bot.charonam.workers.dev/app" target="_blank" rel="noopener">Live Offline PWA →</a>
             <a href="https://github.com/Saman-ghorayshi/jobfiner" target="_blank" rel="noopener">JobFiner →</a>
           </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hardware ai">
+        <div>
+          <div class="card-top"><h3>webmcp-evals &amp; ESP32-S3 Edge AI</h3><span class="tag-proof">0-Dep CI · HW</span></div>
+          <p>Zero-dependency Behavioral CI testing LLM agent WebMCP tool-selection &amp; refusal regressions (CF Worker + D1 viewer), plus compact ESP32-S3 TinyUSB/IMU &amp; offline OpenVINO hardware builds with SolidWorks industrial design.</p>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">WebMCP CI</span><span class="tag">ESP32-S3</span><span class="tag">OpenVINO</span><span class="tag">SolidWorks</span></div>
+          <div class="card-links"><span>AI Agent CI &amp; Build-in-Public Hardware</span></div>
         </div>
       </article>
     </div>
