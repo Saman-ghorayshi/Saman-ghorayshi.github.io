@@ -133,14 +133,33 @@
   }
   .stage-vignette {
     position: absolute; inset: 0; pointer-events: none;
+    transition: opacity 260ms var(--ease-out);
     background:
-      radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(11, 9, 7, 0.36) 72%, rgba(11, 9, 7, 0.82) 100%),
-      linear-gradient(90deg, rgba(11, 9, 7, 0.84) 0%, rgba(11, 9, 7, 0.42) 44%, transparent 74%);
+      radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(11, 9, 7, 0.32) 74%, rgba(11, 9, 7, 0.78) 100%),
+      linear-gradient(90deg, rgba(11, 9, 7, 0.84) 0%, rgba(11, 9, 7, 0.42) 44%, transparent 72%);
+  }
+  #story-stage[data-ch="2"] .stage-vignette {
+    background:
+      radial-gradient(62% 72% at 28% 50%, transparent 0%, rgba(11, 9, 7, 0.28) 74%, rgba(11, 9, 7, 0.76) 100%),
+      linear-gradient(270deg, rgba(11, 9, 7, 0.86) 0%, rgba(11, 9, 7, 0.46) 44%, transparent 72%);
+  }
+  #story-stage[data-ch="3"] .stage-vignette {
+    background:
+      linear-gradient(0deg, rgba(11, 9, 7, 0.88) 0%, rgba(11, 9, 7, 0.48) 38%, transparent 66%);
   }
   [data-theme="light"] .stage-vignette {
     background:
-      radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(245, 241, 232, 0.44) 72%, rgba(245, 241, 232, 0.88) 100%),
-      linear-gradient(90deg, rgba(245, 241, 232, 0.90) 0%, rgba(245, 241, 232, 0.56) 46%, transparent 76%);
+      radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(245, 241, 232, 0.40) 74%, rgba(245, 241, 232, 0.86) 100%),
+      linear-gradient(90deg, rgba(245, 241, 232, 0.90) 0%, rgba(245, 241, 232, 0.56) 46%, transparent 74%);
+  }
+  [data-theme="light"] #story-stage[data-ch="2"] .stage-vignette {
+    background:
+      radial-gradient(65% 75% at 28% 50%, transparent 0%, rgba(245, 241, 232, 0.36) 74%, rgba(245, 241, 232, 0.84) 100%),
+      linear-gradient(270deg, rgba(245, 241, 232, 0.92) 0%, rgba(245, 241, 232, 0.56) 46%, transparent 74%);
+  }
+  [data-theme="light"] #story-stage[data-ch="3"] .stage-vignette {
+    background:
+      linear-gradient(0deg, rgba(245, 241, 232, 0.92) 0%, rgba(245, 241, 232, 0.52) 38%, transparent 68%);
   }
 
   .scene-layer {
@@ -453,6 +472,99 @@
   }
   .card-proof strong { color: var(--ink); font-weight: 500; }
 
+  /* Interactive CAS / Concurrency Failure Replay Lab */
+  .sim-panel {
+    margin-top: 22px;
+    background: var(--bg-elev);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .sim-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--hairline);
+  }
+  .sim-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; color: var(--ink); line-height: 1.15; }
+  .sim-sub { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .sim-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sim-btn {
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--hairline-strong); background: var(--bg-sub); color: var(--ink);
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 500; cursor: pointer;
+    transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out), transform 100ms;
+  }
+  .sim-btn:hover { border-color: var(--accent); }
+  .sim-btn:active { transform: scale(0.97); }
+  .sim-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-bright); }
+  [data-theme="light"] .sim-btn.active { color: var(--accent); }
+  .sim-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px;
+  }
+  .sim-col {
+    background: var(--bg-sub); border: 1px solid var(--hairline);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .sim-col-hd {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--hairline);
+  }
+  .sim-tag-bad { color: var(--bad); }
+  .sim-tag-ok { color: var(--ok); }
+  .sim-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; min-height: 126px; }
+  .sim-step {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    font-family: var(--mono); font-size: 0.76rem; color: var(--ink-2);
+    opacity: 0.28; transform: translateX(-4px);
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), color 220ms;
+  }
+  .sim-step.lit { opacity: 1; transform: translateX(0); color: var(--ink); }
+  .sim-step.lit.fail { color: var(--bad); font-weight: 600; }
+  .sim-step.lit.pass { color: var(--ok); font-weight: 600; }
+  .sim-step small { color: var(--ink-3); font-size: 0.7rem; white-space: nowrap; }
+  .sim-verdict {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hairline);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 0.74rem; color: var(--ink-3);
+  }
+  .sim-verdict strong { font-weight: 600; color: var(--ink); }
+
+  /* Forensic D1 Outage Before/After Toggle */
+  .forensic-box {
+    margin-top: 16px; padding: 18px 20px;
+    background: var(--bg-elev); border: 1px solid var(--hairline); border-radius: 14px;
+  }
+  .forensic-hd {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .forensic-lbl {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .seg-toggle {
+    display: inline-flex; padding: 2px; border-radius: 999px;
+    background: var(--bg-sub); border: 1px solid var(--hairline);
+  }
+  .seg-btn {
+    padding: 5px 11px; border-radius: 999px; border: none; background: transparent;
+    font-family: var(--mono); font-size: 0.71rem; color: var(--ink-2); cursor: pointer;
+    transition: background 150ms, color 150ms;
+  }
+  .seg-btn.active { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .forensic-stat {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .forensic-num { font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--ink); }
+  .forensic-badge { font-family: var(--mono); font-size: 0.73rem; font-weight: 600; }
+  .forensic-badge.bad { color: var(--bad); }
+  .forensic-badge.ok { color: var(--ok); }
+  .forensic-path {
+    margin-top: 10px; font-family: var(--mono); font-size: 0.74rem; line-height: 1.55;
+    color: var(--ink-2); padding: 9px 12px; background: var(--bg-sub); border-radius: 7px;
+  }
+
   /* Case Study 3: Live Multi-Chain Telemetry Showcase */
   .telemetry-shell {
     display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(24px, 4vw, 48px);
@@ -567,7 +679,7 @@
 
   /* ── Responsive ─────────────────────────────────────────────────── */
   @media (max-width: 960px) {
-    .split-feature, .telemetry-shell, .closing-grid { grid-template-columns: 1fr; }
+    .split-feature, .telemetry-shell, .closing-grid, .sim-grid { grid-template-columns: 1fr; }
     .prod-trio { grid-template-columns: 1fr; }
     .proof-ledger { grid-template-columns: repeat(2, 1fr); }
     .proof-cell:nth-child(2) { border-inline-end: none; }
@@ -875,6 +987,45 @@
             </div>
           </article>
         </div>
+
+        <!-- Interactive Failure Replay: Blind Retry vs CAS Outbox / FOR UPDATE -->
+        <div class="sim-panel" id="concurrencySim" aria-label="Interactive concurrency and idempotency failure simulator">
+          <div class="sim-head">
+            <div>
+              <div class="sim-sub">Interactive Mechanism · Failure Injection Replay</div>
+              <h3 class="sim-title">Poke the failure mode: see what breaks without invariants.</h3>
+            </div>
+            <div class="sim-controls" role="group" aria-label="Failure scenarios">
+              <button class="sim-btn active" data-scenario="timeout" type="button">Drop ACK After Commit</button>
+              <button class="sim-btn" data-scenario="race" type="button">2ms Double-Spend Race</button>
+              <button class="sim-btn" id="simReplayBtn" type="button">Replay ↻</button>
+            </div>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-col">
+              <div class="sim-col-hd">
+                <span>Naive Implementation</span>
+                <span class="sim-tag-bad" id="simBadStatus">CORRUPTED</span>
+              </div>
+              <ol class="sim-steps" id="simBadSteps"></ol>
+              <div class="sim-verdict">
+                <span>Ledger Outcome</span>
+                <strong id="simBadVerdict">-$200 (Double Charge)</strong>
+              </div>
+            </div>
+            <div class="sim-col">
+              <div class="sim-col-hd">
+                <span>Production Invariant (CAS / FOR UPDATE)</span>
+                <span class="sim-tag-ok" id="simOkStatus">EXACTLY-ONCE</span>
+              </div>
+              <ol class="sim-steps" id="simOkSteps"></ol>
+              <div class="sim-verdict">
+                <span>Ledger Outcome</span>
+                <strong id="simOkVerdict">-$100 (Verified)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -907,6 +1058,7 @@
             </ul>
           </div>
 
+          <div>
           <div class="live-board" aria-label="Live SONAR worker telemetry">
             <div class="live-board-hd">
               <span class="status-badge"><span class="status-led" id="sonarLed"></span><span id="sonarStatus">Connecting to whalesignal-bot…</span></span>
@@ -926,6 +1078,24 @@
                 <div class="live-row-amt">LIVE</div>
               </div>
             </div>
+          </div>
+
+          <!-- Forensic D1 Outage Before/After Inspector -->
+          <div class="forensic-box" aria-label="SONAR D1 outage forensic before and after">
+            <div class="forensic-hd">
+              <span class="forensic-lbl">Forensic D1 Audit · Dec 2026</span>
+              <div class="seg-toggle" role="tablist" aria-label="Outage before and after">
+                <button class="seg-btn" role="tab" aria-selected="false" data-d1="before" type="button">Oct 16 · Outage</button>
+                <button class="seg-btn active" role="tab" aria-selected="true" data-d1="after" type="button">Dec 26 · Fixed</button>
+              </div>
+            </div>
+            <div class="forensic-stat">
+              <span class="forensic-num" id="d1Num">~150K reads / 48h</span>
+              <span class="forensic-badge ok" id="d1Badge">~90x CUT · LIVE</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill ok" id="d1Bar" style="width:3.5%"></div></div>
+            <div class="forensic-path" id="d1Path">INSERT OR IGNORE dedup first → shared per-tick loadWalletMap() → covering index idx_whales_from_chain_det (34.6ms) → KV-cached /latest &amp; zero-D1 /health.</div>
+          </div>
           </div>
         </div>
       </div>
@@ -1147,33 +1317,28 @@
   }
   const rng = mulberry32(20261226);
 
-  const STRAND_COUNT = 128;
+  const STRAND_COUNT = 96;
   const strands = Array.from({ length: STRAND_COUNT }, (_, i) => {
     const u = i / (STRAND_COUNT - 1);
-    const band = Math.floor(u * 7) / 6;
     return {
       u,
-      angle: ((rng() < 0.55 ? band : rng()) - 0.5) * 1.95,
-      amp: 0.05 + rng() * 0.16,
-      freq: 1.5 + rng() * 2.2,
+      lane: (u - 0.5) * 2,
+      jitterAmp: 0.45 + rng() * 1.15,
+      freq: 2.2 + rng() * 3.4,
       phase: rng() * Math.PI * 2,
-      speed: 0.45 + rng() * 0.95,
-      weight: 0.55 + rng() * 1.15,
-      bright: 0.35 + rng() * 0.65,
-      wallOffset: (rng() - 0.5) * 0.045,
-      ringAngle: (i / STRAND_COUNT) * Math.PI * 2,
+      speed: 0.7 + rng() * 1.1,
+      weight: 0.55 + rng() * 0.95,
+      bright: 0.32 + rng() * 0.68,
+      chainIdx: i % 6,
+      beamIdx: i % 4, // 0,1,2 rejected BoN4 beams; 3 = verified winner
+      isRetry: i % 3 === 0,
       depth: rng(),
     };
   });
 
-  const bokeh = Array.from({ length: 24 }, () => ({
-    x: 0.36 + rng() * 0.62,
-    y: 0.12 + rng() * 0.78,
-    r: 6 + rng() * rng() * 44,
-    speed: 0.008 + rng() * 0.018,
-    phase: rng() * Math.PI * 2,
-    a: 0.05 + rng() * 0.13,
-  }));
+  // Calibrated Aruz quantitative pattern (— = long, ∪ = short) for Chapter 02
+  const ARUZ_PATTERN = [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1];
+  const CHAINS = ["BTC", "ETH", "SOL", "TRON", "BSC", "BASE"];
 
   let W = 0, H = 0, dpr = 1;
   function resizeCanvas() {
@@ -1256,199 +1421,373 @@
     const isLight = root.getAttribute("data-theme") === "light";
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle ambient glow core that shifts smoothly with scenes
-    const b01 = smoothstep(0.15, 0.95, tau); // Fan -> Lattice
-    const b12 = smoothstep(1.12, 1.95, tau); // Lattice -> Hourglass/Wave
-    const b23 = smoothstep(2.12, 2.95, tau); // Wave -> Radial Iris
+    // Chapter morph weights: 0=Signal Gate, 1=CAS Lock, 2=Aruz BoN-4, 3=6-Chain Mesh
+    const b01 = smoothstep(0.15, 0.95, tau);
+    const b12 = smoothstep(1.12, 1.95, tau);
+    const b23 = smoothstep(2.12, 2.95, tau);
+
+    const w0 = 1 - b01;
+    const w1 = b01 * (1 - b12);
+    const w2 = b12 * (1 - b23);
+    const w3 = b23;
 
     const isNarrow = W < 680;
-    const cx = lerp(isNarrow ? W * 0.55 : W * 0.72, isNarrow ? W * 0.5 : W * 0.66, b01);
-    const cx2 = lerp(cx, isNarrow ? W * 0.5 : W * 0.34, b12);
-    const cx3 = lerp(cx2, W * 0.5, b23);
-    const cy = lerp(isNarrow ? H * 0.31 : H * 0.52, isNarrow ? H * 0.30 : H * 0.44, b23);
+    const minDim = Math.min(W, H);
 
-    const glow = ctx.createRadialGradient(cx3, cy, 8, cx3, cy, Math.min(W, H) * (0.44 + b23 * 0.14));
+    // Subtle focal radial illumination tracking each mechanism's center of gravity
+    const f0x = isNarrow ? W * 0.54 : W * 0.72, f0y = isNarrow ? H * 0.27 : H * 0.50;
+    const f1x = isNarrow ? W * 0.50 : W * 0.72, f1y = isNarrow ? H * 0.28 : H * 0.48;
+    const f2x = isNarrow ? W * 0.50 : W * 0.27, f2y = isNarrow ? H * 0.27 : H * 0.50;
+    const f3x = W * 0.50,                       f3y = isNarrow ? H * 0.26 : H * 0.31;
+
+    const fx = f0x * w0 + f1x * w1 + f2x * w2 + f3x * w3;
+    const fy = f0y * w0 + f1y * w1 + f2y * w2 + f3y * w3;
+
+    const glow = ctx.createRadialGradient(fx, fy, 10, fx, fy, minDim * 0.48);
     if (isLight) {
-      glow.addColorStop(0, "rgba(180, 114, 34, 0.17)");
-      glow.addColorStop(0.5, "rgba(154, 91, 19, 0.06)");
+      glow.addColorStop(0, "rgba(180, 114, 34, 0.14)");
+      glow.addColorStop(0.55, "rgba(154, 91, 19, 0.04)");
       glow.addColorStop(1, "rgba(245, 241, 232, 0)");
     } else {
-      glow.addColorStop(0, "rgba(243, 217, 164, 0.18)");
-      glow.addColorStop(0.45, "rgba(214, 161, 84, 0.07)");
+      glow.addColorStop(0, "rgba(243, 217, 164, 0.14)");
+      glow.addColorStop(0.5, "rgba(214, 161, 84, 0.05)");
       glow.addColorStop(1, "rgba(11, 9, 7, 0)");
     }
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.save();
-    ctx.globalCompositeOperation = isLight ? "source-over" : "lighter";
+    // Theme-aware architectural colors
+    const inkStroke = (a) => isLight ? `rgba(154, 91, 19, ${a.toFixed(3)})` : `rgba(214, 161, 84, ${a.toFixed(3)})`;
+    const hiStroke  = (a) => isLight ? `rgba(110, 58, 6, ${a.toFixed(3)})`  : `rgba(243, 217, 164, ${a.toFixed(3)})`;
+    const mutedLine = (a) => isLight ? `rgba(82, 75, 66, ${a.toFixed(3)})`  : `rgba(185, 177, 163, ${a.toFixed(3)})`;
+    const okStroke  = (a) => isLight ? `rgba(21, 128, 61, ${a.toFixed(3)})` : `rgba(74, 222, 128, ${a.toFixed(3)})`;
+    const badStroke = (a) => isLight ? `rgba(185, 28, 28, ${a.toFixed(3)})` : `rgba(248, 113, 113, ${a.toFixed(3)})`;
 
-    // Draw drifting soft bokeh in opening scene (fades out into lattice)
-    const bokehAlpha = (1 - smoothstep(0.05, 0.8, tau));
-    if (bokehAlpha > 0.01) {
-      for (const bk of bokeh) {
-        const bx = ((bk.x - timeSec * bk.speed) % 0.75 + 0.75) % 0.75 + 0.28;
-        const by = bk.y + Math.sin(timeSec * 0.7 + bk.phase) * 0.025;
-        const px = bx * W + pointerX * 14 * (bk.r / 45);
-        const py = by * H + pointerY * 10 * (bk.r / 45);
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, bk.r);
-        const col = isLight ? `rgba(154,91,19,${bk.a * bokehAlpha * 0.9})` : `rgba(243,217,164,${bk.a * bokehAlpha})`;
-        grad.addColorStop(0, col);
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
+    // Mechanism geometry anchors
+    // ── M0: Signal-to-Noise Gate (right -> left across vertical Invariant Meridian)
+    const m0Right = W * 1.01;
+    const m0Left  = W * (isNarrow ? 0.08 : 0.48);
+    const m0Gate  = lerp(m0Left, m0Right, 0.34);
+    const m0SpanY = H * (isNarrow ? 0.34 : 0.56);
+    const m0MidY  = isNarrow ? H * 0.27 : H * 0.52;
+
+    // ── M1: Atomic CAS / FOR UPDATE Transaction Pipeline (right half)
+    const m1Left  = W * (isNarrow ? 0.08 : 0.49);
+    const m1Right = W * (isNarrow ? 0.92 : 0.94);
+    const m1GateX = lerp(m1Left, m1Right, 0.46);
+    const m1MidY  = isNarrow ? H * 0.28 : H * 0.48;
+    const m1SpanY = minDim * (isNarrow ? 0.22 : 0.26);
+
+    // ── M2: Shaer-Fa 9B Aruz Cadence Grid + Best-of-4 Filter (left half)
+    const m2Left  = W * (isNarrow ? 0.08 : 0.05);
+    const m2Right = W * (isNarrow ? 0.92 : 0.47);
+    const m2GateX = lerp(m2Left, m2Right, 0.64);
+    const m2MidY  = isNarrow ? H * 0.26 : H * 0.50;
+    const m2SpanY = minDim * (isNarrow ? 0.20 : 0.26);
+
+    // ── M3: Directed 6-Chain & Failover Topology (upper center, strictly above Chapter 03 copy)
+    const m3Cx = W * 0.50;
+    const m3Cy = isNarrow ? H * 0.26 : H * 0.30;
+    const m3Rx = isNarrow ? W * 0.38 : Math.min(W * 0.32, 410);
+    const m3Ry = isNarrow ? H * 0.14 : Math.min(H * 0.21, 185);
+    const chainCoords = CHAINS.map((name, idx) => {
+      const ang = (idx / CHAINS.length) * Math.PI * 2 - Math.PI / 2 + Math.PI / 6;
+      return {
+        name,
+        x: m3Cx + Math.cos(ang) * m3Rx,
+        y: m3Cy + Math.sin(ang) * m3Ry,
+      };
+    });
+
+    // Subtle calibrated drafting backdrop lines (mechanism-specific, zero clutter)
+    ctx.save();
+    if (w0 > 0.04) {
+      // Vertical Invariant Meridian + calibrated ruler ticks
+      ctx.strokeStyle = hiStroke(0.32 * w0);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      ctx.moveTo(m0Gate, m0MidY - m0SpanY * 0.56);
+      ctx.lineTo(m0Gate, m0MidY + m0SpanY * 0.56);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      for (let t = -4; t <= 4; t++) {
+        const ty = m0MidY + (t / 4) * m0SpanY * 0.5;
+        ctx.strokeStyle = inkStroke(0.24 * w0);
         ctx.beginPath();
-        ctx.arc(px, py, bk.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(m0Gate - 5, ty);
+        ctx.lineTo(m0Gate + 5, ty);
+        ctx.stroke();
+      }
+      if (!isNarrow) {
+        ctx.font = '500 9.5px "JetBrains Mono", ui-monospace, monospace';
+        ctx.textAlign = "left";
+        ctx.fillStyle = hiStroke(0.62 * w0);
+        ctx.fillText("INVARIANT MERIDIAN", m0Gate + 8, m0MidY - m0SpanY * 0.53);
+        ctx.fillStyle = mutedLine(0.55 * w0);
+        ctx.fillText("RAW PACKET LOSS / JITTER →", lerp(m0Gate, m0Right, 0.34), m0MidY + m0SpanY * 0.56);
       }
     }
 
-    // Evaluate each filament across 20 segments, morphing seamlessly across all 4 states
-    const SEGS = 20;
-    const minDim = Math.min(W, H);
-    const fanOriginX = W * 1.03;
-    const fanOriginY = isNarrow ? H * 0.30 : H * 0.54;
-    const fanLen = W * (isNarrow ? 0.86 : 0.53);
-    const wallX = W * (isNarrow ? 0.22 : 0.51);
+    if (w1 > 0.04) {
+      // Atomic CAS Lock Chamber Box + Rails Schematic
+      const boxW = (m1Right - m1Left) * 0.24;
+      const boxH = m1SpanY * 0.86;
+      ctx.strokeStyle = hiStroke(0.38 * w1);
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(m1GateX - boxW * 0.5, m1MidY - boxH * 0.5, boxW, boxH);
+      // Corner L-ticks on Lock Chamber
+      const bx0 = m1GateX - boxW * 0.5, by0 = m1MidY - boxH * 0.5;
+      ctx.fillStyle = inkStroke(0.06 * w1);
+      ctx.fillRect(bx0, by0, boxW, boxH);
 
-    const latOriginX = isNarrow ? W * 0.5 : W * 0.66;
-    const latOriginY = isNarrow ? H * 0.30 : H * 0.48;
-    const latSpan = minDim * 0.34;
+      // Animated lock bar pulse
+      const lockPulse = 0.5 + 0.5 * Math.sin(timeSec * 2.4);
+      ctx.strokeStyle = okStroke((0.28 + 0.25 * lockPulse) * w1);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(m1GateX, by0 + 10);
+      ctx.lineTo(m1GateX, by0 + boxH - 10);
+      ctx.stroke();
 
-    const waveCenterX = isNarrow ? W * 0.5 : W * 0.30;
-    const waveCenterY = isNarrow ? H * 0.30 : H * 0.50;
-    const waveRad = minDim * 0.28;
+      ctx.font = `500 ${isNarrow ? 8.5 : 10}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.textAlign = "center";
+      ctx.fillStyle = hiStroke(0.82 * w1);
+      ctx.fillText("CAS v2 · FOR UPDATE", m1GateX, by0 - 10);
+      ctx.textAlign = "left";
+      ctx.fillStyle = okStroke(0.75 * w1);
+      ctx.fillText("TX #1 → COMMIT (140ms)", m1GateX + boxW * 0.62, m1MidY - m1SpanY * 0.28);
+      ctx.fillStyle = mutedLine(0.72 * w1);
+      ctx.fillText("RETRY #2 → IDEMPOTENT NO-OP", m1GateX + boxW * 0.56, m1MidY + m1SpanY * 0.72);
+      ctx.fillStyle = badStroke(0.68 * w1);
+      ctx.fillText("TIMEOUT RETRY", m1Left, m1MidY + m1SpanY * 0.46);
+    }
 
-    const irisX = W * 0.5;
-    const irisY = isNarrow ? H * 0.28 : H * 0.33;
-    const irisInner = minDim * (0.065 + 0.03 * Math.sin(timeSec * 0.8));
-    const irisOuter = minDim * (isNarrow ? 0.27 : 0.30);
+    if (w2 > 0.04) {
+      // Classical Persian Aruz Meter Cadence Bars (— ∪ — — | — ∪ — — | — ∪ —)
+      const slotW = (m2Right - m2Left) / ARUZ_PATTERN.length;
+      const barY = m2MidY - m2SpanY * 0.72;
+      ctx.font = `500 ${isNarrow ? 8.5 : 9.5}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.textAlign = "left";
+      ctx.fillStyle = hiStroke(0.75 * w2);
+      ctx.fillText("ARUZ CADENCE · — ∪ — — | — ∪ — — | — ∪ —", m2Left, barY - 14);
+
+      ARUZ_PATTERN.forEach((isLong, idx) => {
+        const sx = m2Left + idx * slotW + slotW * 0.14;
+        const sw = slotW * (isLong ? 0.72 : 0.34);
+        ctx.strokeStyle = inkStroke((isLong ? 0.45 : 0.32) * w2);
+        ctx.lineWidth = isLong ? 2.2 : 1.4;
+        ctx.beginPath();
+        if (isLong) {
+          ctx.moveTo(sx, barY);
+          ctx.lineTo(sx + sw, barY);
+        } else {
+          ctx.arc(sx + sw * 0.65, barY - 2, sw * 0.55, 0.15 * Math.PI, 0.85 * Math.PI);
+        }
+        ctx.stroke();
+
+        // Faint vertical syllable guide hairlines
+        ctx.strokeStyle = inkStroke(0.08 * w2);
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(sx + sw * 0.5, barY + 8);
+        ctx.lineTo(sx + sw * 0.5, m2MidY + m2SpanY * 0.62);
+        ctx.stroke();
+      });
+
+      // Verifier Gate vertical reticle
+      ctx.strokeStyle = hiStroke(0.45 * w2);
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(m2GateX, barY + 6);
+      ctx.lineTo(m2GateX, m2MidY + m2SpanY * 0.68);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = hiStroke(0.84 * w2);
+      ctx.fillText("ARUZ DP · 5ms + LEXICON", m2GateX, m2MidY + m2SpanY * 0.82);
+      ctx.textAlign = "right";
+      ctx.fillStyle = okStroke(0.88 * w2);
+      ctx.fillText("BoN-4 WINNER · 0.982", m2Right, m2MidY - m2SpanY * 0.30);
+      ctx.fillStyle = mutedLine(0.68 * w2);
+      ctx.fillText("3 OFF-METER PRUNED", m2GateX - 10, m2MidY + m2SpanY * 0.56);
+    }
+
+    if (w3 > 0.04) {
+      // Directed 6-Chain Outer & Failover Rings (nodes drawn AFTER strands for crisp foreground legibility)
+      ctx.strokeStyle = inkStroke(0.24 * w3);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(m3Cx, m3Cy, m3Rx, m3Ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = okStroke(0.32 * w3);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.ellipse(m3Cx, m3Cy, m3Rx * 0.42, m3Ry * 0.42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+
+    // ── Evaluate & Morph All 96 Continuous Signal Traces Across All 4 Mechanisms ─
+    ctx.save();
+    ctx.globalCompositeOperation = isLight ? "source-over" : "lighter";
+    const SEGS = 36;
 
     for (let i = 0; i < STRAND_COUNT; i++) {
       const st = strands[i];
       ctx.beginPath();
-      let wallDotX = 0, wallDotY = 0;
+      let tipX = 0, tipY = 0;
+
+      // Packet pulse phase along the trace
+      const pulsePos = ((timeSec * (0.28 + st.speed * 0.14) + st.u * 1.7) % 1);
+      let pxPulse = 0, pyPulse = 0;
 
       for (let k = 0; k <= SEGS; k++) {
         const f = k / SEGS;
 
-        // State 0: Flowing Hero Fan (right edge -> shimmering particle wall)
-        const wave = Math.sin(f * st.freq * 2.1 + st.phase - timeSec * st.speed * 1.15) * st.amp * f * minDim * 0.32;
-        const bend = st.angle * (1 - Math.exp(-f * 2.4)) * minDim * 0.34;
-        const x0 = fanOriginX - f * fanLen + st.wallOffset * W * f + pointerX * 16 * f * (0.3 + st.depth);
-        const y0 = fanOriginY + bend + wave + f * f * 26 + pointerY * 12 * f;
+        // ── State 0: Raw jitter on right -> dampened laminar signal past Invariant Meridian
+        const x0 = lerp(m0Right, m0Left, f) + pointerX * 10 * st.depth;
+        const pastGate = smoothstep(0.56, 0.72, f);
+        const rawNoise = (
+          Math.sin(f * st.freq * 7.2 - timeSec * st.speed * 2.4 + st.phase) * 0.65 +
+          Math.sin(f * 19.0 + st.phase * 2.1 - timeSec * 4.2) * 0.35
+        ) * (1 - pastGate) * 26 * st.jitterAmp;
+        const fanSpread = st.lane * m0SpanY * 0.5 * lerp(1.0, 0.58, pastGate);
+        const y0 = m0MidY + fanSpread + rawNoise + pointerY * 8 * st.depth;
 
-        // State 1: Deterministic Perspective Lattice (horizontal + vertical braided grid)
-        const isRow = i % 2 === 0;
-        const lane = ((Math.floor(i / 2) / (STRAND_COUNT / 2 - 1)) - 0.5) * 2;
-        const pulse = Math.sin(f * 6.0 - timeSec * 1.8 + st.phase) * 5;
-        const lx = isRow
-          ? latOriginX + (f - 0.5) * latSpan * 1.9
-          : latOriginX + lane * latSpan * 0.95 + Math.sin(f * Math.PI) * lane * 18;
-        const ly = isRow
-          ? latOriginY + lane * latSpan * 0.72 + pulse * 0.55
-          : latOriginY + (f - 0.5) * latSpan * 1.45;
-        const rot = 0.24;
-        const x1 = latOriginX + (lx - latOriginX) * Math.cos(rot) - (ly - latOriginY) * Math.sin(rot) + pointerX * 14 * st.depth;
-        const y1 = latOriginY + (lx - latOriginX) * Math.sin(rot) + (ly - latOriginY) * Math.cos(rot) + pointerY * 10 * st.depth;
+        // ── State 1: CAS Lock & Retry Deflection Pipeline
+        const x1 = lerp(m1Left, m1Right, f) + pointerX * 8 * st.depth;
+        const gatePass = smoothstep(0.42, 0.62, f);
+        let y1;
+        if (!st.isRetry) {
+          // Primary TX #1: converges tightly through CAS chamber -> laminar commit rail
+          const entryY = m1MidY - m1SpanY * 0.35 + st.lane * 16;
+          const commitY = m1MidY - m1SpanY * 0.14 + st.lane * 7;
+          y1 = lerp(entryY, commitY, gatePass) + Math.sin(f * 8 - timeSec * 2 + st.phase) * 1.4;
+        } else {
+          // Duplicate Retry #2: approaches lock, cleanly deflects downward into Idempotent No-Op
+          const retryIn = m1MidY + m1SpanY * 0.32 + st.lane * 14;
+          const deflected = m1MidY + m1SpanY * 0.64 + st.lane * 10;
+          y1 = lerp(retryIn, deflected, gatePass) + Math.sin(f * 10 - timeSec * 1.5 + st.phase) * (1 - gatePass) * 4;
+        }
+        y1 += pointerY * 6 * st.depth;
 
-        // State 2: Ruled Hourglass Twist / Harmonic Prosody Ribbon
-        const aTop = st.ringAngle + timeSec * 0.22;
-        const aBot = st.ringAngle + 2.55 + timeSec * 0.22;
-        const topX = waveCenterX + Math.cos(aTop) * waveRad * 0.82;
-        const topY = waveCenterY - waveRad * 0.92 + Math.sin(aTop) * waveRad * 0.22;
-        const botX = waveCenterX + Math.cos(aBot) * waveRad * 0.82;
-        const botY = waveCenterY + waveRad * 0.92 + Math.sin(aBot) * waveRad * 0.22;
-        const x2 = lerp(topX, botX, f) + Math.sin(f * Math.PI * 2 + st.phase) * 7 + pointerX * 12 * st.depth;
-        const y2 = lerp(topY, botY, f) + pointerY * 10 * st.depth;
+        // ── State 2: Shaer-Fa 9B Aruz Cadence + BoN-4 Candidate Beams
+        const isWinner = st.beamIdx === 3;
+        const fClamped = isWinner ? f : Math.min(f, 0.64 + (st.beamIdx * 0.02));
+        const x2 = lerp(m2Left, m2Right, fClamped) + pointerX * 8 * st.depth;
+        // Exact Aruz prosodic wave matching ARUZ_PATTERN crests
+        const slotPos = fClamped * (ARUZ_PATTERN.length - 1);
+        const sIdx = Math.min(ARUZ_PATTERN.length - 1, Math.floor(slotPos));
+        const sFrac = slotPos - sIdx;
+        const crestH = ARUZ_PATTERN[sIdx] ? -18 : -6;
+        const aruzWave = Math.sin(sFrac * Math.PI) * crestH;
+        let y2;
+        if (isWinner) {
+          y2 = m2MidY - m2SpanY * 0.08 + aruzWave + (st.u - 0.5) * 10;
+        } else {
+          // 3 Off-meter / OOV candidates drift away before hitting Verifier Gate
+          const drift = (st.beamIdx - 1) * m2SpanY * 0.28 + Math.sin(fClamped * 9 + st.phase + timeSec * 0.9) * 14 * fClamped;
+          y2 = m2MidY + m2SpanY * 0.14 + drift + (st.u - 0.5) * 8;
+        }
+        y2 += pointerY * 6 * st.depth;
 
-        // State 3: Radial 6-Chain Orbital Iris
-        const ia = st.ringAngle - timeSec * 0.15 + f * 0.22 * (i % 2 ? 1 : -1);
-        const r = lerp(irisInner, irisOuter * (0.82 + 0.26 * st.bright), f);
-        const x3 = irisX + Math.cos(ia) * r * 1.15 + pointerX * 10 * f;
-        const y3 = irisY + Math.sin(ia) * r * 0.88 + pointerY * 8 * f;
+        // ── State 3: Directed 6-Chain Curved Ingress Arcs -> Central Edge Hub
+        const ch = chainCoords[st.chainIdx];
+        const midAngle = Math.atan2(ch.y - m3Cy, ch.x - m3Cx) + (st.lane * 0.38);
+        const ctrlR = 0.54;
+        const ctrlX = m3Cx + Math.cos(midAngle) * m3Rx * ctrlR;
+        const ctrlY = m3Cy + Math.sin(midAngle) * m3Ry * ctrlR;
+        const inv = 1 - f;
+        const x3 = inv * inv * ch.x + 2 * inv * f * ctrlX + f * f * m3Cx + pointerX * 6 * f;
+        const y3 = inv * inv * ch.y + 2 * inv * f * ctrlY + f * f * m3Cy + pointerY * 5 * f;
 
-        // Blend continuously across beats
+        // Continuous weighted blend across all 4 mechanisms
         const xa = lerp(x0, x1, b01);
         const ya = lerp(y0, y1, b01);
         const xb = lerp(xa, x2, b12);
         const yb = lerp(ya, y2, b12);
-        const x = lerp(xb, x3, b23);
-        const y = lerp(yb, y3, b23);
+        const x  = lerp(xb, x3, b23);
+        const y  = lerp(yb, y3, b23);
 
         if (k === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
-        if (k === SEGS) { wallDotX = x; wallDotY = y; }
+        if (k === SEGS) { tipX = x; tipY = y; }
+        if (Math.abs(f - pulsePos) <= 0.5 / SEGS) { pxPulse = x; pyPulse = y; }
       }
 
-      const alphaBase = isLight ? (0.14 + st.bright * 0.22) : (0.12 + st.bright * 0.26);
-      ctx.lineWidth = st.weight * (isLight ? 0.95 : 1.05);
-      ctx.strokeStyle = isLight
-        ? `rgba(154, 91, 19, ${alphaBase.toFixed(3)})`
-        : (st.bright > 0.72
-            ? `rgba(243, 217, 164, ${(alphaBase * 0.92).toFixed(3)})`
-            : `rgba(214, 161, 84, ${alphaBase.toFixed(3)})`);
-      ctx.stroke();
+      // Highlight semantic winners (Commit TX #1, BoN-4 winner) and quiet down pruned/deflected traces
+      let emphasis = st.bright;
+      if (w1 > 0.3 && st.isRetry) emphasis *= 0.42;
+      if (w2 > 0.3 && st.beamIdx !== 3) emphasis *= 0.34;
+      if (w2 > 0.3 && st.beamIdx === 3) emphasis = Math.min(1, emphasis * 1.45);
 
-      // Particle Wall / Terminal Node Bead
-      const dotR = (1.3 + st.bright * 2.1) * (1 - 0.25 * b12);
-      ctx.fillStyle = isLight
-        ? `rgba(120, 66, 8, ${(0.25 + st.bright * 0.35).toFixed(3)})`
-        : `rgba(247, 230, 196, ${(0.28 + st.bright * 0.45).toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(wallDotX, wallDotY, dotR, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Subtle golden orbital ring + 6-chain orbital beacons in Scene 3
-    if (b23 > 0.08) {
-      ctx.strokeStyle = isLight
-        ? `rgba(154, 91, 19, ${(0.22 * b23).toFixed(3)})`
-        : `rgba(243, 217, 164, ${(0.24 * b23).toFixed(3)})`;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.ellipse(irisX, irisY, irisInner * 1.15, irisInner * 0.88, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // 6 live chains orbiting the outer iris rim
-      const CHAINS = ["BTC", "ETH", "SOL", "TRON", "BSC", "BASE"];
-      ctx.font = `500 ${isNarrow ? 9.5 : 10.5}px "JetBrains Mono", ui-monospace, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const labelAlpha = Math.max(0, (b23 - 0.35) / 0.65);
-      if (labelAlpha > 0.02) {
-        CHAINS.forEach((ch, idx) => {
-          const ang = (idx / CHAINS.length) * Math.PI * 2 - Math.PI / 2 + timeSec * 0.09;
-          const bx = irisX + Math.cos(ang) * irisOuter * 1.07;
-          const by = irisY + Math.sin(ang) * irisOuter * 0.81;
-          ctx.fillStyle = isLight
-            ? `rgba(154, 91, 19, ${(0.62 * labelAlpha).toFixed(3)})`
-            : `rgba(243, 217, 164, ${(0.72 * labelAlpha).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(bx, by, 2.3, 0, Math.PI * 2);
-          ctx.fill();
-          const tx = irisX + Math.cos(ang) * (irisOuter * 1.18 + (isNarrow ? 6 : 12));
-          const ty = irisY + Math.sin(ang) * (irisOuter * 0.90 + (isNarrow ? 6 : 10));
-          ctx.fillStyle = isLight
-            ? `rgba(82, 75, 66, ${(0.72 * labelAlpha).toFixed(3)})`
-            : `rgba(185, 177, 163, ${(0.78 * labelAlpha).toFixed(3)})`;
-          ctx.fillText(ch, tx, ty);
-        });
+      const alphaBase = (isLight ? 0.14 : 0.12) + emphasis * (isLight ? 0.24 : 0.28);
+      ctx.lineWidth = st.weight * (w2 > 0.3 && st.beamIdx === 3 ? 1.25 : 0.95);
+      if (w2 > 0.45 && st.beamIdx === 3) {
+        ctx.strokeStyle = hiStroke(alphaBase * 1.15);
+      } else if (w1 > 0.45 && st.isRetry) {
+        ctx.strokeStyle = mutedLine(alphaBase * 0.9);
+      } else {
+        ctx.strokeStyle = emphasis > 0.72 ? hiStroke(alphaBase) : inkStroke(alphaBase);
       }
-    }
-
-    // Subtle prosody symmetry ellipses on Hourglass in Scene 2
-    const waveOnly = b12 * (1 - b23);
-    if (waveOnly > 0.15) {
-      ctx.strokeStyle = isLight
-        ? `rgba(154, 91, 19, ${(0.20 * waveOnly).toFixed(3)})`
-        : `rgba(243, 217, 164, ${(0.22 * waveOnly).toFixed(3)})`;
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      ctx.ellipse(waveCenterX, waveCenterY, waveRad * 0.25, waveRad * 0.08, 0, 0, Math.PI * 2);
       ctx.stroke();
+
+      // Traveling signal packet bead (sparsely on every 3rd strand for crisp clarity)
+      if (i % 3 === 0 && pxPulse !== 0) {
+        const isHot = (w2 > 0.4 && st.beamIdx === 3) || (w1 > 0.4 && !st.isRetry) || w3 > 0.4 || w0 > 0.4;
+        ctx.fillStyle = isHot ? hiStroke(isLight ? 0.65 : 0.82) : mutedLine(0.38);
+        ctx.beginPath();
+        ctx.arc(pxPulse, pyPulse, isHot ? 2.1 : 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.restore();
+
+    // Foreground Scene 3 Hub & 6-Chain Nodes (drawn cleanly ABOVE strands for razor-sharp labels)
+    if (w3 > 0.08) {
+      ctx.save();
+      const hubR = isNarrow ? 23 : 29;
+      ctx.fillStyle = isLight ? `rgba(245,241,232,${(0.98 * w3).toFixed(3)})` : `rgba(11,9,7,${(0.98 * w3).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(m3Cx, m3Cy, hubR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = hiStroke(0.78 * w3);
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      ctx.font = `600 ${isNarrow ? 8 : 9.2}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = hiStroke(0.96 * w3);
+      ctx.fillText("EDGE", m3Cx, m3Cy - 5);
+      ctx.fillStyle = mutedLine(0.86 * w3);
+      ctx.fillText("DEDUP", m3Cx, m3Cy + 7);
+
+      chainCoords.forEach((c) => {
+        ctx.fillStyle = isLight ? `rgba(245,241,232,${(0.98 * w3).toFixed(3)})` : `rgba(11,9,7,${(0.98 * w3).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, isNarrow ? 15 : 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = hiStroke(0.68 * w3);
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+
+        ctx.font = `600 ${isNarrow ? 8 : 9.6}px "JetBrains Mono", ui-monospace, monospace`;
+        ctx.fillStyle = hiStroke(0.95 * w3);
+        ctx.fillText(c.name, c.x, c.y);
+      });
+      ctx.restore();
+    }
   }
+
+  const storyStage = document.getElementById("story-stage");
 
   const scrollCue = document.getElementById("scrollCue");
   const hudLabel = document.getElementById("hudLabel");
@@ -1464,6 +1803,7 @@
     if (reducedMotion) return;
     // Determine chapter purely from monotonic s thresholds so rail never flickers back to Opening
     const activeIdx = s < 0.24 ? 0 : s < 0.53 ? 1 : s < 0.80 ? 2 : 3;
+    if (storyStage) storyStage.setAttribute("data-ch", String(activeIdx));
     for (let i = 0; i < scenes.length; i++) {
       const w = WINDOWS[i];
       const alphaIn = w.in1 <= w.in0 ? 1 : smoothstep(w.in0, w.in1, s);
@@ -1593,6 +1933,127 @@
       });
     });
   }
+
+  // ── 4b. Interactive CAS / FOR UPDATE Failure Replay Simulator ───────
+  const SCENARIOS = {
+    timeout: {
+      badStatus: "DOUBLE WRITE",
+      okStatus: "EXACTLY-ONCE",
+      badVerdict: "2 CRM Deals / -$200",
+      okVerdict: "1 Deal / -$100 (Verified)",
+      bad: [
+        { t: "T+0ms",  txt: "Worker #1 commits deal to CRM" },
+        { t: "T+42ms", txt: "NAT drop: HTTP 200 ACK lost in transit" },
+        { t: "T+90ms", txt: "Caller times out → fires blind retry" },
+        { t: "T+135ms", txt: "No idempotency gate → duplicate write!", cls: "fail" },
+      ],
+      ok: [
+        { t: "T+0ms",  txt: "Acquire versioned CAS lease (v1 → v2)" },
+        { t: "T+42ms", txt: "Commit + persist idempotency key; ACK lost" },
+        { t: "T+90ms", txt: "Retry arrives with same key / stale CAS v1" },
+        { t: "T+104ms", txt: "CAS rejects duplicate → return cached 200 OK", cls: "pass" },
+      ],
+    },
+    race: {
+      badStatus: "OVERDRAFT RACE",
+      okStatus: "SERIALIZED LOCK",
+      badVerdict: "-$100 Balance (Overdraft)",
+      okVerdict: "$0 Balance · 2nd Rejected",
+      bad: [
+        { t: "T+0ms", txt: "Req A reads wallet balance = $100" },
+        { t: "T+2ms", txt: "Req B reads stale balance = $100" },
+        { t: "T+18ms", txt: "Req A deducts $100 → balance = $0" },
+        { t: "T+21ms", txt: "Req B deducts $100 → double-spend!", cls: "fail" },
+      ],
+      ok: [
+        { t: "T+0ms", txt: "Req A locks row: SELECT ... FOR UPDATE" },
+        { t: "T+2ms", txt: "Req B blocks cleanly on row lock" },
+        { t: "T+14ms", txt: "Req A freezes tariff snapshot & commits ($0)" },
+        { t: "T+16ms", txt: "Req B reads $0 → HTTP 409 Insufficient Funds", cls: "pass" },
+      ],
+    },
+  };
+  let simTimers = [];
+  let activeScenario = "timeout";
+  function runScenario(key) {
+    activeScenario = key;
+    simTimers.forEach((id) => clearTimeout(id));
+    simTimers = [];
+    const sc = SCENARIOS[key];
+    if (!sc) return;
+    document.querySelectorAll(".sim-btn[data-scenario]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.scenario === key);
+    });
+    document.getElementById("simBadStatus").textContent = sc.badStatus;
+    document.getElementById("simOkStatus").textContent = sc.okStatus;
+    document.getElementById("simBadVerdict").textContent = sc.badVerdict;
+    document.getElementById("simOkVerdict").textContent = sc.okVerdict;
+
+    const badEl = document.getElementById("simBadSteps");
+    const okEl = document.getElementById("simOkSteps");
+    badEl.innerHTML = sc.bad.map((s) => `<li class="sim-step ${s.cls || ""}"><span>${s.txt}</span><small>${s.t}</small></li>`).join("");
+    okEl.innerHTML = sc.ok.map((s) => `<li class="sim-step ${s.cls || ""}"><span>${s.txt}</span><small>${s.t}</small></li>`).join("");
+
+    const badLis = [...badEl.querySelectorAll(".sim-step")];
+    const okLis = [...okEl.querySelectorAll(".sim-step")];
+    if (reducedMotion) {
+      badLis.forEach((li) => li.classList.add("lit"));
+      okLis.forEach((li) => li.classList.add("lit"));
+      return;
+    }
+    for (let idx = 0; idx < 4; idx++) {
+      simTimers.push(setTimeout(() => {
+        badLis[idx]?.classList.add("lit");
+        okLis[idx]?.classList.add("lit");
+      }, idx * 240 + 60));
+    }
+  }
+  document.querySelectorAll(".sim-btn[data-scenario]").forEach((btn) => {
+    btn.addEventListener("click", () => runScenario(btn.dataset.scenario));
+  });
+  document.getElementById("simReplayBtn")?.addEventListener("click", () => runScenario(activeScenario));
+  runScenario("timeout");
+
+  // ── 4c. Forensic SONAR D1 Outage Before/After Toggle ───────────────
+  const D1_MODES = {
+    before: {
+      num: "13,649,672 reads / 48h",
+      badge: "503 LOCKED @ 03:27 UTC",
+      badgeCls: "forensic-badge bad",
+      barPct: "100%",
+      barCls: "bar-fill",
+      barColor: "var(--bad)",
+      path: "recentWhalesFromWallet() ran 40,470× BEFORE INSERT OR IGNORE dedup (only 193 new whales) on an index missing detected_at DESC → exhausted 5M/day D1 free cap (code 7500).",
+    },
+    after: {
+      num: "~150K reads / 48h",
+      badge: "~90x CUT · LIVE",
+      badgeCls: "forensic-badge ok",
+      barPct: "3.5%",
+      barCls: "bar-fill ok",
+      barColor: "var(--ok)",
+      path: "INSERT OR IGNORE dedup first → shared per-tick loadWalletMap() → covering index idx_whales_from_chain_det (34.6ms) → KV-cached /latest & zero-D1 /health (335 tests).",
+    },
+  };
+  document.querySelectorAll(".seg-btn[data-d1]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const m = D1_MODES[btn.dataset.d1];
+      if (!m) return;
+      document.querySelectorAll(".seg-btn[data-d1]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      document.getElementById("d1Num").textContent = m.num;
+      const bg = document.getElementById("d1Badge");
+      bg.textContent = m.badge;
+      bg.className = m.badgeCls;
+      const bar = document.getElementById("d1Bar");
+      bar.style.width = m.barPct;
+      bar.style.background = m.barColor;
+      document.getElementById("d1Path").textContent = m.path;
+    });
+  });
 
   // ── 5. Project Archive Filter ───────────────────────────────────────
   const filterBtns = [...document.querySelectorAll(".filter-btn")];
