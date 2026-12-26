@@ -230,6 +230,50 @@
   }
   .btn-quiet:hover { color: var(--ink); border-color: var(--hairline-strong); }
 
+  /* Bottom Scroll Cue & Story Reel HUD (inside sticky #story-stage) */
+  .scroll-cue {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    pointer-events: none; transition: opacity 280ms var(--ease-out);
+  }
+  .scroll-cue span {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .scroll-cue-line {
+    width: 1px; height: 28px; background: var(--hairline-strong);
+    position: relative; overflow: hidden;
+  }
+  .scroll-cue-line::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 55%;
+    background: var(--accent);
+    animation: cueDrop 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @keyframes cueDrop {
+    0% { transform: translateY(-100%); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(220%); opacity: 0; }
+  }
+  .story-hud {
+    position: absolute; bottom: 26px; left: clamp(20px, 4vw, 48px);
+    z-index: 20; display: flex; align-items: center; gap: 14px;
+    pointer-events: none;
+  }
+  .hud-bars { display: flex; gap: 5px; align-items: center; }
+  .hud-bar {
+    width: 24px; height: 2px; background: var(--hairline-strong);
+    border-radius: 999px; overflow: hidden; position: relative;
+  }
+  .hud-bar i {
+    display: block; height: 100%; width: 0%; background: var(--accent);
+    transition: width 120ms linear;
+  }
+  .hud-label {
+    font-family: var(--mono); font-size: 0.69rem; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .hud-label strong { color: var(--accent); font-weight: 600; }
+
   /* Chapter Rail (Right Edge) */
   .chapter-rail {
     position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
@@ -544,9 +588,12 @@
     .live-kpis { grid-template-columns: 1fr; }
     .live-kpi { border-inline-end: none; border-bottom: 1px solid var(--hairline); }
     .live-kpi:last-child { border-bottom: none; }
+    .scroll-cue { display: none; }
+    .story-hud { bottom: 14px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .scroll-cue, .story-hud { display: none; }
     html { scroll-behavior: auto; }
     #story-track { height: auto; }
     #story-stage { position: relative; height: auto; display: block; padding-bottom: 32px; }
@@ -608,10 +655,10 @@
       <!-- Scene 0: Opening Hero -->
       <div class="scene-layer scene-0 active-pointer" data-scene="0">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>Backend · Distributed Systems · Applied AI · IUST</div>
+          <div class="kicker"><span class="kicker-ring"></span>Tehran · 35.69° N · Backend, Distributed Systems &amp; Applied AI</div>
           <h1 class="hero-title">Systems that hold under <em>bad networks</em>, live chains, and real load.</h1>
           <p class="scene-copy">
-            I engineer verifiable production platforms across Python, Go, .NET 10, C++20, PostgreSQL, and Cloudflare Workers—backed by replay suites, formal verifiers, and rollback-safe deploys.
+            Building from a harsh network teaches one habit early: naive defaults fail. Scroll through four chapters of failure-tested engineering—from live VoIP concurrency and formal Persian prosody to six blockchains.
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" href="./Saman_Ghorayshi_Backend_AI_CV_2026.pdf" target="_blank" rel="noopener">
@@ -623,7 +670,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
             <a class="btn btn-quiet" href="#dossier">
-              <span>Systems Index</span>
+              <span>Skip to Proof</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
           </div>
@@ -633,10 +680,10 @@
       <!-- Scene 1: Production Under Fire -->
       <div class="scene-layer scene-1" data-scene="1">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>01 · Production Reliability</div>
+          <div class="kicker"><span class="kicker-ring"></span>Chapter 01 · Under Fire</div>
           <h2 class="scene-heading">When a timeout hits after the commit, blind retries double-charge.</h2>
           <p class="scene-copy">
-            From live Asterisk/SIP Persian voice receptionists with versioned CAS outbox leases to multi-tenant .NET 10 / PostgreSQL 17 e-signature wallets locked with <code>FOR UPDATE</code> and <code>SKIP LOCKED</code>.
+            That rule shaped three live enterprise platforms—Asterisk/SIP Persian voice receptionists guarded by versioned CAS outbox leases, and multi-tenant .NET 10 / PostgreSQL 17 e-signature wallets locked with <code>FOR UPDATE</code> and <code>SKIP LOCKED</code>.
           </p>
           <div class="scene-metrics">
             <span><strong>2,796 + 239</strong> VoIP &amp; Analytics tests</span>
@@ -649,10 +696,10 @@
       <!-- Scene 2: Applied AI & Formal Prosody Verification -->
       <div class="scene-layer scene-2" data-scene="2">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>02 · Formal Verification &amp; RLVR</div>
+          <div class="kicker"><span class="kicker-ring"></span>Chapter 02 · Formal Verification</div>
           <h2 class="scene-heading">Fluent output that breaks the rules is not intelligence.</h2>
           <p class="scene-copy">
-            For my B.Sc. thesis (Shaer-Fa 9B), I audited 1.61M classical couplets, caught split leaks and RL fake-word hacking, and trained a 9-stage Qwen3.5-9B Dual-Adapter DDPO pipeline grounded in deterministic Aruz verifiers.
+            So for my IUST thesis (Shaer-Fa 9B), I built deterministic Aruz verifiers before touching the weights—auditing 1.61M classical couplets, catching RL fake-word hacking, and guiding a 9-stage Qwen3.5-9B Dual-Adapter DDPO run to 0.982 rank with zero copied lines.
           </p>
           <div class="scene-metrics">
             <span><strong>0.9864</strong> Rhyme F1</span>
@@ -666,10 +713,10 @@
       <!-- Scene 3: Edge, Hardware & Multi-Chain Mesh -->
       <div class="scene-layer scene-3" data-scene="3">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>03 · Censorship-Resilient Edge &amp; Web3 QA</div>
+          <div class="kicker"><span class="kicker-ring"></span>Chapter 03 · Owned End-to-End</div>
           <h2 class="scene-heading">Six blockchains, 70k lines of transit routing, and hardware-key relays.</h2>
           <p class="scene-copy">
-            Go WAN gateways built for flaky links, AndroidKeyStore P-256 device relays, 8-worker Cloudflare D1 whale telemetry, and zero-internet PWAs—every one verified live.
+            Every system below runs in the open—Go WAN gateways for flaky links, AndroidKeyStore P-256 relays, 8 Cloudflare Workers tracking six chains, and offline PWAs. Keep scrolling to inspect the live telemetry and proof.
           </p>
           <div class="scene-metrics">
             <span><strong>6,000+</strong> automated tests</span>
@@ -677,6 +724,21 @@
             <span><strong>~90x</strong> D1 read reduction</span>
           </div>
         </div>
+      </div>
+
+      <!-- Bottom-left Cinema Reel HUD + Center Scroll Prompt -->
+      <div class="story-hud" id="storyHud" aria-hidden="true">
+        <div class="hud-bars">
+          <div class="hud-bar"><i data-hb="0"></i></div>
+          <div class="hud-bar"><i data-hb="1"></i></div>
+          <div class="hud-bar"><i data-hb="2"></i></div>
+          <div class="hud-bar"><i data-hb="3"></i></div>
+        </div>
+        <div class="hud-label" id="hudLabel"><strong>00 / 04</strong> · PROLOGUE</div>
+      </div>
+      <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+        <span>Scroll to read the story</span>
+        <div class="scroll-cue-line"></div>
       </div>
     </div>
   </section>
@@ -1020,9 +1082,9 @@
               <small>Direct Message</small>
               <strong>Telegram · @uewe5</strong>
             </a>
-            <a class="c-link" href="https://x.com/uewe5" target="_blank" rel="noopener">
+            <a class="c-link" href="https://x.com/euewe5" target="_blank" rel="noopener">
               <small>Releases &amp; Notes</small>
-              <strong>X · @uewe5</strong>
+              <strong>X · @euewe5</strong>
             </a>
             <button class="c-link" id="copyEmailBtn" type="button">
               <small>Click to copy email</small>
@@ -1257,9 +1319,9 @@
     const waveRad = minDim * 0.28;
 
     const irisX = W * 0.5;
-    const irisY = isNarrow ? H * 0.32 : H * 0.40;
-    const irisInner = minDim * (0.07 + 0.04 * Math.sin(timeSec * 0.8));
-    const irisOuter = minDim * (isNarrow ? 0.32 : 0.38);
+    const irisY = isNarrow ? H * 0.28 : H * 0.33;
+    const irisInner = minDim * (0.065 + 0.03 * Math.sin(timeSec * 0.8));
+    const irisOuter = minDim * (isNarrow ? 0.27 : 0.30);
 
     for (let i = 0; i < STRAND_COUNT; i++) {
       const st = strands[i];
@@ -1337,7 +1399,7 @@
       ctx.fill();
     }
 
-    // Subtle golden orbital ring in Scene 3
+    // Subtle golden orbital ring + 6-chain orbital beacons in Scene 3
     if (b23 > 0.08) {
       ctx.strokeStyle = isLight
         ? `rgba(154, 91, 19, ${(0.22 * b23).toFixed(3)})`
@@ -1346,9 +1408,57 @@
       ctx.beginPath();
       ctx.ellipse(irisX, irisY, irisInner * 1.15, irisInner * 0.88, 0, 0, Math.PI * 2);
       ctx.stroke();
+
+      // 6 live chains orbiting the outer iris rim
+      const CHAINS = ["BTC", "ETH", "SOL", "TRON", "BSC", "BASE"];
+      ctx.font = `500 ${isNarrow ? 9.5 : 10.5}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const labelAlpha = Math.max(0, (b23 - 0.35) / 0.65);
+      if (labelAlpha > 0.02) {
+        CHAINS.forEach((ch, idx) => {
+          const ang = (idx / CHAINS.length) * Math.PI * 2 - Math.PI / 2 + timeSec * 0.09;
+          const bx = irisX + Math.cos(ang) * irisOuter * 1.07;
+          const by = irisY + Math.sin(ang) * irisOuter * 0.81;
+          ctx.fillStyle = isLight
+            ? `rgba(154, 91, 19, ${(0.62 * labelAlpha).toFixed(3)})`
+            : `rgba(243, 217, 164, ${(0.72 * labelAlpha).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(bx, by, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+          const tx = irisX + Math.cos(ang) * (irisOuter * 1.18 + (isNarrow ? 6 : 12));
+          const ty = irisY + Math.sin(ang) * (irisOuter * 0.90 + (isNarrow ? 6 : 10));
+          ctx.fillStyle = isLight
+            ? `rgba(82, 75, 66, ${(0.72 * labelAlpha).toFixed(3)})`
+            : `rgba(185, 177, 163, ${(0.78 * labelAlpha).toFixed(3)})`;
+          ctx.fillText(ch, tx, ty);
+        });
+      }
+    }
+
+    // Subtle prosody symmetry ellipses on Hourglass in Scene 2
+    const waveOnly = b12 * (1 - b23);
+    if (waveOnly > 0.15) {
+      ctx.strokeStyle = isLight
+        ? `rgba(154, 91, 19, ${(0.20 * waveOnly).toFixed(3)})`
+        : `rgba(243, 217, 164, ${(0.22 * waveOnly).toFixed(3)})`;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.ellipse(waveCenterX, waveCenterY, waveRad * 0.25, waveRad * 0.08, 0, 0, Math.PI * 2);
+      ctx.stroke();
     }
     ctx.restore();
   }
+
+  const scrollCue = document.getElementById("scrollCue");
+  const hudLabel = document.getElementById("hudLabel");
+  const hudBars = [...document.querySelectorAll("[data-hb]")];
+  const HUD_TITLES = [
+    "<strong>00 / 04</strong> · PROLOGUE",
+    "<strong>01 / 04</strong> · CONCURRENCY",
+    "<strong>02 / 04</strong> · VERIFICATION",
+    "<strong>03 / 04</strong> · LIVE MESH",
+  ];
 
   function updateScenes(s) {
     if (reducedMotion) return;
@@ -1368,6 +1478,13 @@
       const isDossier = d.dataset.jump === "dossier";
       d.classList.toggle("active", isDossier ? s >= 0.995 : idx === activeIdx && s < 0.995);
     });
+    if (scrollCue) scrollCue.style.opacity = clamp01(1 - s / 0.06).toFixed(3);
+    if (hudLabel) hudLabel.innerHTML = HUD_TITLES[activeIdx];
+    const segs = [[0, 0.24], [0.24, 0.53], [0.53, 0.80], [0.80, 1.0]];
+    hudBars.forEach((bar, i) => {
+      const [a, b] = segs[i];
+      bar.style.width = `${(clamp01((s - a) / (b - a)) * 100).toFixed(1)}%`;
+    });
   }
 
   function tick(now) {
@@ -1383,7 +1500,7 @@
     if (reducedMotion) {
       sSm = goal;
     } else {
-      sSm += (goal - sSm) * (1 - Math.exp(-dt / 120));
+      sSm += (goal - sSm) * (1 - Math.exp(-dt / 82));
     }
 
     if (stageVisible) {
