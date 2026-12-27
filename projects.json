@@ -30,14 +30,14 @@
       "Python",
       "Gemini"
     ],
-    "stats": "67 tests, live CF Worker, paper-trading on HL testnet",
+    "stats": "271 Node + 67 Pytest, 8 live CF Workers (D1+KV+Queues), Liquid Glass portal",
     "repo": "https://github.com/Saman-ghorayshi/whalesignal",
-    "live": "",
+    "live": "https://saman-ghorayshi.github.io/whalesignal/",
     "highlights": [
-      "Scanner worker polls BTC/ETH blocks every minute, detects large wallet moves",
-      "Analyst worker calls Gemini for per-signal interpretation, writes D1",
-      "Bot worker routes to Telegram + public /latest JSON endpoint",
-      "Python trade loop on GitHub Actions paper-trades on HL testnet"
+      "Scanner worker polls BTC, ETH, SOL, TRON, BSC & Base every minute with dedup-first D1 quota guards",
+      "Covering indexes + incremental candles cut D1 reads ~28x (7.27M -> 252k/day)",
+      "Analyst & eval workers fuse TA, news, LLM synthesis, and 1h/6h/24h accuracy scoring",
+      "Liquid Glass Deep-Sea Sonar 6-page portal with KV-cache safe-mode fallback"
     ]
   },
   {
