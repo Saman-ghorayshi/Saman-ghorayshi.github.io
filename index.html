@@ -5,48 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Saman Ghorayshi — Backend, Distributed Systems &amp; Applied AI</title>
 <meta name="description" content="Backend, distributed systems, applied AI, and adversarial QA engineer (B.Sc. CS @ IUST). Production VoIP AI, .NET 10/PostgreSQL 17, Go WAN gateways, RLVR thesis, and 6-chain telemetry." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0907'/><path d='M8 22L16 8L24 22' stroke='%23d6a154' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='16' cy='21' r='2.2' fill='%23f3d9a4'/></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080c14'/><path d='M8 22L16 8L24 22' stroke='%2338bdf8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='16' cy='21' r='2.2' fill='%23818cf8'/></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0b0907;
-    --bg-elev: #14110e;
-    --bg-sub: #1c1814;
-    --ink: #f4efe6;
-    --ink-2: #b9b1a3;
-    --ink-3: #7f776a;
-    --accent: #d6a154;
-    --accent-bright: #f3d9a4;
-    --accent-soft: rgba(214, 161, 84, 0.12);
-    --ok: #4ade80;
-    --warn: #f59e0b;
+    --bg: #080c14;
+    --bg-elev: #0f1623;
+    --bg-sub: #162032;
+    --ink: #f1f5f9;
+    --ink-2: #a0aec0;
+    --ink-3: #64748b;
+    --accent: #38bdf8;
+    --accent-bright: #bae6fd;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --ok: #34d399;
+    --warn: #fbbf24;
     --bad: #f87171;
-    --hairline: rgba(244, 239, 230, 0.10);
-    --hairline-strong: rgba(244, 239, 230, 0.19);
-    --nav-bg: rgba(11, 9, 7, 0.78);
+    --hairline: rgba(241, 245, 249, 0.10);
+    --hairline-strong: rgba(241, 245, 249, 0.20);
+    --nav-bg: rgba(8, 12, 20, 0.80);
     --serif: "Instrument Serif", Georgia, "Iowan Old Style", "Times New Roman", serif;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
   [data-theme="light"] {
-    --bg: #f5f1e8;
-    --bg-elev: #fffdf9;
-    --bg-sub: #ece5d8;
-    --ink: #171411;
-    --ink-2: #524b42;
-    --ink-3: #7d7468;
-    --accent: #9a5b13;
-    --accent-bright: #784208;
-    --accent-soft: rgba(154, 91, 19, 0.09);
-    --ok: #15803d;
+    --bg: #f8fafc;
+    --bg-elev: #ffffff;
+    --bg-sub: #eef2f7;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    --accent: #1d4ed8;
+    --accent-bright: #1e40af;
+    --accent-soft: rgba(29, 78, 216, 0.09);
+    --ok: #059669;
     --warn: #b45309;
     --bad: #b91c1c;
-    --hairline: rgba(23, 20, 17, 0.11);
-    --hairline-strong: rgba(23, 20, 17, 0.22);
-    --nav-bg: rgba(245, 241, 232, 0.86);
+    --hairline: rgba(15, 23, 42, 0.10);
+    --hairline-strong: rgba(15, 23, 42, 0.20);
+    --nav-bg: rgba(248, 250, 252, 0.88);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -135,31 +135,31 @@
     position: absolute; inset: 0; pointer-events: none;
     transition: opacity 260ms var(--ease-out);
     background:
-      radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(11, 9, 7, 0.32) 74%, rgba(11, 9, 7, 0.78) 100%),
-      linear-gradient(90deg, rgba(11, 9, 7, 0.84) 0%, rgba(11, 9, 7, 0.42) 44%, transparent 72%);
+      radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(8, 12, 20, 0.32) 74%, rgba(8, 12, 20, 0.80) 100%),
+      linear-gradient(90deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.44) 44%, transparent 72%);
   }
   #story-stage[data-ch="2"] .stage-vignette {
     background:
-      radial-gradient(62% 72% at 28% 50%, transparent 0%, rgba(11, 9, 7, 0.28) 74%, rgba(11, 9, 7, 0.76) 100%),
-      linear-gradient(270deg, rgba(11, 9, 7, 0.86) 0%, rgba(11, 9, 7, 0.46) 44%, transparent 72%);
+      radial-gradient(62% 72% at 28% 50%, transparent 0%, rgba(8, 12, 20, 0.28) 74%, rgba(8, 12, 20, 0.78) 100%),
+      linear-gradient(270deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.46) 44%, transparent 72%);
   }
   #story-stage[data-ch="3"] .stage-vignette {
     background:
-      linear-gradient(0deg, rgba(11, 9, 7, 0.88) 0%, rgba(11, 9, 7, 0.48) 38%, transparent 66%);
+      linear-gradient(0deg, rgba(8, 12, 20, 0.88) 0%, rgba(8, 12, 20, 0.48) 38%, transparent 66%);
   }
   [data-theme="light"] .stage-vignette {
     background:
-      radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(245, 241, 232, 0.40) 74%, rgba(245, 241, 232, 0.86) 100%),
-      linear-gradient(90deg, rgba(245, 241, 232, 0.90) 0%, rgba(245, 241, 232, 0.56) 46%, transparent 74%);
+      radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(248, 250, 252, 0.40) 74%, rgba(248, 250, 252, 0.86) 100%),
+      linear-gradient(90deg, rgba(248, 250, 252, 0.90) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
   }
   [data-theme="light"] #story-stage[data-ch="2"] .stage-vignette {
     background:
-      radial-gradient(65% 75% at 28% 50%, transparent 0%, rgba(245, 241, 232, 0.36) 74%, rgba(245, 241, 232, 0.84) 100%),
-      linear-gradient(270deg, rgba(245, 241, 232, 0.92) 0%, rgba(245, 241, 232, 0.56) 46%, transparent 74%);
+      radial-gradient(65% 75% at 28% 50%, transparent 0%, rgba(248, 250, 252, 0.36) 74%, rgba(248, 250, 252, 0.84) 100%),
+      linear-gradient(270deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
   }
   [data-theme="light"] #story-stage[data-ch="3"] .stage-vignette {
     background:
-      linear-gradient(0deg, rgba(245, 241, 232, 0.92) 0%, rgba(245, 241, 232, 0.52) 38%, transparent 68%);
+      linear-gradient(0deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.52) 38%, transparent 68%);
   }
 
   .scene-layer {
@@ -448,11 +448,11 @@
   }
   .tilt-card::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(243, 217, 164, 0.09), transparent 65%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.10), transparent 65%);
     opacity: 0; transition: opacity 220ms var(--ease-out);
   }
   [data-theme="light"] .tilt-card::before {
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(154, 91, 19, 0.08), transparent 65%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(29, 78, 216, 0.08), transparent 65%);
   }
   .tilt-card:hover { border-color: var(--hairline-strong); }
   .tilt-card:hover::before { opacity: 1; }
@@ -717,6 +717,75 @@
     .scene-1, .scene-2, .scene-3 { padding-top: 24px; align-items: flex-start; text-align: left; }
     .chapter-rail { display: none; }
   }
+  /* ── Paper-Folds Project Architecture Dossiers ─────────────────── */
+  .pf-band { border-top: 1px solid var(--hairline); }
+  .pf-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin-top: 24px; }
+  .pf-card-wrap { filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.24)); }
+  .pf-sheet { perspective: 1100px; background: var(--bg-elev); border: 1px solid var(--hairline-strong); border-radius: 10px; overflow: hidden; }
+  .pf-cover {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    width: 100%; padding: 18px 20px; background: var(--bg-sub); border: none;
+    border-bottom: 1px solid var(--hairline); color: var(--ink); text-align: left;
+    cursor: pointer; font-family: inherit;
+  }
+  .pf-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .pf-cover-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .pf-cover-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; font-family: var(--mono); }
+  .pf-chev {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent);
+    padding: 4px 9px; border-radius: 999px; border: 1px solid var(--hairline-strong);
+    background: var(--accent-soft); white-space: nowrap;
+  }
+  .pf-leaf {
+    display: grid; grid-template-rows: 0fr; opacity: 0; transform: rotateX(-85deg);
+    transform-origin: top center;
+    transition: grid-template-rows 760ms var(--ease-out), transform 760ms var(--ease-out), opacity 420ms var(--ease-out);
+  }
+  .pf-leaf-in { overflow: hidden; }
+  .pf-leaf-body {
+    padding: 13px 20px; font-size: 13px; color: var(--ink-2);
+    border-bottom: 1px dashed var(--hairline); position: relative; background: var(--bg-elev);
+  }
+  .pf-leaf-body::before {
+    content: ""; position: absolute; inset-inline: 0; top: 0; height: 9px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.14), transparent); pointer-events: none;
+  }
+  .pf-leaf[data-i="2"] .pf-leaf-body { background: color-mix(in srgb, var(--bg-sub) 65%, var(--bg-elev)); }
+  .pf-leaf[data-i="1"] { transition-delay: 0ms; }
+  .pf-leaf[data-i="2"] { transition-delay: 110ms; }
+  .pf-leaf[data-i="3"] { transition-delay: 220ms; }
+  .pf-sheet.is-open .pf-leaf { grid-template-rows: 1fr; opacity: 1; transform: rotateX(0deg); }
+  .pf-sheet:not(.is-open) .pf-leaf { transition-duration: 420ms; }
+  .pf-sheet:not(.is-open) .pf-leaf[data-i="1"] { transition-delay: 100ms; }
+  .pf-sheet:not(.is-open) .pf-leaf[data-i="2"] { transition-delay: 50ms; }
+  .pf-sheet:not(.is-open) .pf-leaf[data-i="3"] { transition-delay: 0ms; }
+  .pf-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 2px; }
+  /* ── Visual Systems Showcase Gallery ───────────────────────────── */
+  .visual-band { border-top: 1px solid var(--hairline); }
+  .visual-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+  .visual-card {
+    background: var(--bg-elev); border: 1px solid var(--hairline-strong); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+  }
+  .visual-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .visual-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-sub); border-bottom: 1px solid var(--hairline); }
+  .visual-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 420ms var(--ease-out); }
+  .visual-card:hover .visual-media img { transform: scale(1.03); }
+  .visual-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .visual-kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .visual-title { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .visual-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; flex: 1; }
+  .visual-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-family: var(--mono); font-size: 11.5px; }
+  .visual-links a {
+    padding: 5px 10px; border-radius: 6px; border: 1px solid var(--hairline-strong);
+    background: var(--bg-sub); color: var(--ink); transition: border-color 150ms, color 150ms;
+  }
+  .visual-links a:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 900px) { .visual-grid { grid-template-columns: 1fr; } }
+
+  @media (max-width: 820px) { .pf-stack { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .pf-leaf { transition: none !important; transform: none !important; } }
 </style>
 </head>
 <body>
@@ -1234,6 +1303,158 @@
       </div>
     </section>
 
+    <!-- VISUAL SYSTEMS GALLERY (Bespoke Obsidian/Cobalt/Emerald Renders) -->
+    <section class="band visual-band" id="gallery">
+      <div class="wrap">
+        <div class="band-head">
+          <div class="kicker"><span class="kicker-ring"></span>Live Edge Deployments</div>
+          <h2>Three distinct products, built to stay fast under pressure</h2>
+          <p class="band-sub">Each system owns its own visual language and runs live on Cloudflare Workers + D1 with verified test suites.</p>
+        </div>
+        <div class="visual-grid">
+          <article class="visual-card">
+            <div class="visual-media">
+              <img src="assets/hero-systems.jpg" alt="Distributed systems optical architecture" loading="lazy" />
+            </div>
+            <div class="visual-body">
+              <div class="visual-kicker">Edge Fleet · 11 Workers · 5 D1 DBs</div>
+              <div class="visual-title">Cloudflare Production Fleet</div>
+              <div class="visual-desc">Multi-service Workers topology spanning transit telemetry, offline exams, AI chat relay, and payment verification with fail-closed admin gates.</div>
+              <div class="visual-links">
+                <a href="#dossiers">Inspect dossiers</a>
+                <a href="https://github.com/samsha" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="visual-card">
+            <div class="visual-media">
+              <img src="assets/project-konkur.jpg" alt="Konkur Offline v2 cryptographic exam sheets" loading="lazy" />
+            </div>
+            <div class="visual-body">
+              <div class="visual-kicker">Ed25519 · AES-256-GCM · Offline KaTeX</div>
+              <div class="visual-title">Konkur Offline v2</div>
+              <div class="visual-desc">Shutdown-proof 4-option exam PWA with Commit-Reveal manifests, 44-char SMS Time-Lock decryption, non-extractable ECDSA P-256 signing, and 484 zero-error KaTeX expressions.</div>
+              <div class="visual-links">
+                <a href="https://konkur-bot.charonam.workers.dev/app" target="_blank" rel="noopener">Live PWA</a>
+                <a href="https://konkur-bot.charonam.workers.dev/studio" target="_blank" rel="noopener">Studio</a>
+              </div>
+            </div>
+          </article>
+          <article class="visual-card">
+            <div class="visual-media">
+              <img src="assets/project-rahyab.jpg" alt="Rahyab Tehran real-time transit network map" loading="lazy" />
+            </div>
+            <div class="visual-body">
+              <div class="visual-kicker">25 D1 Tables · Live BusETA · 296 Routes</div>
+              <div class="visual-title">Rahyab Tehran Transit</div>
+              <div class="visual-desc">Live bus, BRT, and metro arrival times with 3,773 indexed stops, 45s edge caching, fuzzy Persian station resolution, and bundled Leaflet routing maps.</div>
+              <div class="visual-links">
+                <a href="https://rahyab-tehran.charonam.workers.dev/" target="_blank" rel="noopener">Live App</a>
+                <a href="https://rahyab-tehran.charonam.workers.dev/map" target="_blank" rel="noopener">Transit Map</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAPER-FOLDS ARCHITECTURE DOSSIERS -->
+    <section class="band pf-band" id="dossiers">
+      <div class="wrap">
+        <div class="band-head">
+          <div class="kicker"><span class="kicker-ring"></span>Interactive Architecture Sheets</div>
+          <h2>System dossiers — click to unfold each crease</h2>
+          <p class="band-sub">Every flagship tool ships with its own distinct visual identity, verified automated suite, and live telemetry.</p>
+        </div>
+        <div class="pf-stack">
+          <div class="pf-card-wrap">
+            <article class="pf-sheet is-open">
+              <button type="button" class="pf-cover" aria-expanded="true">
+                <div>
+                  <div class="pf-cover-title">HR ATS v2 · Bilingual Matcher</div>
+                  <div class="pf-cover-sub">Precision Instrument · Braun / TE Lab</div>
+                </div>
+                <span class="pf-chev">FOLD</span>
+              </button>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Core Engine</span>TF-IDF / BM25 / Char N-gram + 2-hop skill graph (58 nodes, hop-2 gate ≥ 0.68) + circuit-broken LLM fallback.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Interface &amp; Showcase</span>FLIP spring rank-shuffle, gliding magnetic pills, 4-axis SVG radar &amp; 5-act scroll showcase at <code>/showcase.html</code>.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>124/124 pytest · AST clean-architecture checks · Playwright desktop &amp; 390px E2E green.</div></div></div>
+            </article>
+          </div>
+          <div class="pf-card-wrap">
+            <article class="pf-sheet">
+              <button type="button" class="pf-cover" aria-expanded="false">
+                <div>
+                  <div class="pf-cover-title">WhaleSignal · SONAR</div>
+                  <div class="pf-cover-sub">Liquid Glass · Deep-Sea Hydrophone</div>
+                </div>
+                <span class="pf-chev">UNFOLD</span>
+              </button>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Cloudflare Topology</span>8 decoupled Workers across BTC, ETH, SOL, TRON, BSC &amp; Base sharing D1, KV &amp; 2 Queues.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">D1 Quota Engineering</span>Covering indexes cut reads ~28× (7.27M → 252k/day); incremental candles &amp; KV dedup guard daily write caps.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>271/271 Node + 67/67 Pytest (338 total) · 6-page Hybrid Glass portal with KV-cache fallback.</div></div></div>
+            </article>
+          </div>
+          <div class="pf-card-wrap">
+            <article class="pf-sheet">
+              <button type="button" class="pf-cover" aria-expanded="false">
+                <div>
+                  <div class="pf-cover-title">NewsCurator v10.0.0</div>
+                  <div class="pf-cover-sub">Editorial Broadsheet · Paper Folds</div>
+                </div>
+                <span class="pf-chev">UNFOLD</span>
+              </button>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Pipeline</span>RSS + GitHub fast-starring radar → dedupe/clustering → Gemini 3.1 Flash Lite Persian editorial pass.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Public Hygiene</span>Open defaults only; custom feeds injected strictly via <code>NEWS_SOURCES_JSON</code>.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>98/98 offline tests · live CF Worker <code>/health</code> returning <code>ok: true, v10.0.0</code>.</div></div></div>
+            </article>
+          </div>
+          <div class="pf-card-wrap">
+            <article class="pf-sheet">
+              <button type="button" class="pf-cover" aria-expanded="false">
+                <div>
+                  <div class="pf-cover-title">CryptoPay v10.1 &amp; BIDAR</div>
+                  <div class="pf-cover-sub">Swiss Vault · Tactical Signal Deck</div>
+                </div>
+                <span class="pf-chev">UNFOLD</span>
+              </button>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">CryptoPay v10.1</span>Exact Solana memo + native SOL guard, zero baked wallets, DLQ outbox, 252/252 tests pass.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">BIDAR Anti-Theft</span>Cross-device Python/Android/CF relay (D1+R2), live prod &amp; staging relays HTTP 200 OK.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>CryptoPay 252/252 · BIDAR worker 10/10 · dual live CF relays healthy.</div></div></div>
+            </article>
+          </div>
+          <div class="pf-card-wrap">
+            <article class="pf-sheet">
+              <button type="button" class="pf-cover" aria-expanded="false">
+                <div>
+                  <div class="pf-cover-title">Konkur Offline v2 · Anti-Cheat</div>
+                  <div class="pf-cover-sub">Archival Exam Paper · Emerald Seal</div>
+                </div>
+                <span class="pf-chev">UNFOLD</span>
+              </button>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">4-Layer WebCrypto</span>Ed25519 Commit–Reveal, AES-256-GCM 44-char SMS Time-Lock, non-extractable ECDSA P-256 hash chain, and HMAC zero-width canary watermarks.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Offline Engine</span>Bundled Vazirmatn + 20-font KaTeX woff2 (572.4 KB gzipped), interactive bubble sheet, SM-2 Leitner queue &amp; Teacher Studio (<code>/studio</code>).</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified Live</span>183/183 local · 24/24 live CF API · 11/11 live Chromium · 484/484 strict KaTeX expressions green.</div></div></div>
+            </article>
+          </div>
+          <div class="pf-card-wrap">
+            <article class="pf-sheet">
+              <button type="button" class="pf-cover" aria-expanded="false">
+                <div>
+                  <div class="pf-cover-title">Rahyab · Tehran Live Transit</div>
+                  <div class="pf-cover-sub">Dark-Glass Telemetry · 296 Routes</div>
+                </div>
+                <span class="pf-chev">UNFOLD</span>
+              </button>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Network Graph</span>296 routes, 3,773 stations, 6,311 stop-orders, fuzzy Persian gazetteer &amp; live ECF BusETA feed with 45s per-stop edge caching.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Storage &amp; Maps</span>25-table D1 database (<code>rahyab-db</code>) powering alerts, outing shares, saved places, and bundled Leaflet maps (<code>/map</code>, <code>/routemap</code>).</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified Live</span><code>/health</code> 200 OK · live <code>/api/eta?q=آزادی</code> returning real BusETA arrivals (<code>code: 2887, live: true</code>).</div></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ACT IV: DIRECT CONTACT -->
     <section class="closing" id="contact">
       <div class="wrap">
@@ -1445,22 +1666,22 @@
 
     const glow = ctx.createRadialGradient(fx, fy, 10, fx, fy, minDim * 0.48);
     if (isLight) {
-      glow.addColorStop(0, "rgba(180, 114, 34, 0.14)");
-      glow.addColorStop(0.55, "rgba(154, 91, 19, 0.04)");
-      glow.addColorStop(1, "rgba(245, 241, 232, 0)");
+      glow.addColorStop(0, "rgba(29, 78, 216, 0.14)");
+      glow.addColorStop(0.55, "rgba(2, 132, 199, 0.05)");
+      glow.addColorStop(1, "rgba(248, 250, 252, 0)");
     } else {
-      glow.addColorStop(0, "rgba(243, 217, 164, 0.14)");
-      glow.addColorStop(0.5, "rgba(214, 161, 84, 0.05)");
-      glow.addColorStop(1, "rgba(11, 9, 7, 0)");
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.16)");
+      glow.addColorStop(0.5, "rgba(99, 102, 241, 0.07)");
+      glow.addColorStop(1, "rgba(8, 12, 20, 0)");
     }
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
     // Theme-aware architectural colors
-    const inkStroke = (a) => isLight ? `rgba(154, 91, 19, ${a.toFixed(3)})` : `rgba(214, 161, 84, ${a.toFixed(3)})`;
-    const hiStroke  = (a) => isLight ? `rgba(110, 58, 6, ${a.toFixed(3)})`  : `rgba(243, 217, 164, ${a.toFixed(3)})`;
-    const mutedLine = (a) => isLight ? `rgba(82, 75, 66, ${a.toFixed(3)})`  : `rgba(185, 177, 163, ${a.toFixed(3)})`;
-    const okStroke  = (a) => isLight ? `rgba(21, 128, 61, ${a.toFixed(3)})` : `rgba(74, 222, 128, ${a.toFixed(3)})`;
+    const inkStroke = (a) => isLight ? `rgba(29, 78, 216, ${a.toFixed(3)})` : `rgba(56, 189, 248, ${a.toFixed(3)})`;
+    const hiStroke  = (a) => isLight ? `rgba(30, 64, 175, ${a.toFixed(3)})`  : `rgba(186, 230, 253, ${a.toFixed(3)})`;
+    const mutedLine = (a) => isLight ? `rgba(71, 85, 105, ${a.toFixed(3)})`  : `rgba(148, 163, 184, ${a.toFixed(3)})`;
+    const okStroke  = (a) => isLight ? `rgba(5, 150, 105, ${a.toFixed(3)})` : `rgba(52, 211, 153, ${a.toFixed(3)})`;
     const badStroke = (a) => isLight ? `rgba(185, 28, 28, ${a.toFixed(3)})` : `rgba(248, 113, 113, ${a.toFixed(3)})`;
 
     // Mechanism geometry anchors
@@ -2162,13 +2383,23 @@
         document.getElementById("sonarLed").className = h.d1_safe_mode ? "status-led cached" : "status-led";
         document.getElementById("sonarStatus").textContent = h.d1_safe_mode ? "KV Market Cache Active · D1 resets 00:00 UTC" : "Online · Scanning 6 Chains";
         document.getElementById("sonarRows").innerHTML =
-          '<div class="live-row"><div><div class="live-row-hl">8 serverless workers healthy — KV market feed synced</div><div class="live-row-meta">BTC · ETH · SOL · TRON · BSC · Base · 335 passing tests</div></div><div class="live-row-amt">OK</div></div>';
+          '<div class="live-row"><div><div class="live-row-hl">8 serverless workers healthy — KV market feed synced</div><div class="live-row-meta">BTC · ETH · SOL · TRON · BSC · Base · 338 passing tests</div></div><div class="live-row-amt">OK</div></div>';
       }
     } catch (_) {
       document.getElementById("sonarLed").className = "status-led cached";
       document.getElementById("sonarStatus").textContent = "Open SONAR Portal for live feed";
     }
   })();
+  // Paper-Folds Dossier toggle
+  document.querySelectorAll(".pf-sheet .pf-cover").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sheet = btn.closest(".pf-sheet");
+      const open = sheet.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      const chev = btn.querySelector(".pf-chev");
+      if (chev) chev.textContent = open ? "FOLD" : "UNFOLD";
+    });
+  });
 })();
 </script>
 </body>
