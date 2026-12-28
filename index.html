@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080c14'/><path d='M8 22L16 8L24 22' stroke='%2338bdf8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='16' cy='21' r='2.2' fill='%23818cf8'/></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #080c14;
@@ -104,11 +104,71 @@
   }
   .theme-toggle:hover { border-color: var(--hairline-strong); color: var(--ink); }
   .theme-toggle:active { transform: scale(0.95); }
+  .lang-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 36px; padding: 0 12px; border-radius: 999px;
+    background: transparent; border: 1px solid var(--hairline);
+    cursor: pointer; color: var(--ink-2); font-size: 0.78rem; font-weight: 600;
+    transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 100ms;
+    white-space: nowrap;
+  }
+  .lang-toggle:hover { border-color: var(--hairline-strong); color: var(--ink); }
+  .lang-toggle:active { transform: scale(0.95); }
+  html[lang="fa"] body { font-family: "Vazirmatn", var(--sans); }
+  html[lang="fa"] .hero-title {
+    font-family: "Vazirmatn", var(--sans);
+    font-size: clamp(2.15rem, 4.4vw, 3.7rem);
+    letter-spacing: 0;
+    line-height: 1.32;
+  }
+  html[lang="fa"] .scene-heading,
+  html[lang="fa"] .band-title,
+  html[lang="fa"] .closing h2,
+  html[lang="fa"] .visual-band h2,
+  html[lang="fa"] .pf-band h2 {
+    font-family: "Vazirmatn", var(--sans);
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+  html[lang="fa"] .scene-0 .scene-box { max-width: 690px; }
+  html[lang="fa"] .hero-title em { font-style: normal; color: var(--accent-bright); }
+  html[lang="fa"] .kicker,
+  html[lang="fa"] .visual-kicker,
+  html[lang="fa"] .pf-k,
+  html[lang="fa"] .card-index,
+  html[lang="fa"] .hud-label { letter-spacing: 0; text-transform: none; }
+  html[dir="rtl"] .mono,
+  html[dir="rtl"] code,
+  html[dir="rtl"] .c-link strong,
+  html[dir="rtl"] .lr-stack,
+  html[dir="rtl"] .hud-label strong { direction: ltr; unicode-bidi: isolate; }
+  html[dir="rtl"] .pf-cover { text-align: right; }
+  html[dir="rtl"] .stage-vignette {
+    background:
+      radial-gradient(62% 72% at 28% 52%, transparent 0%, rgba(8, 12, 20, 0.36) 74%, rgba(8, 12, 20, 0.84) 100%),
+      linear-gradient(270deg, rgba(8, 12, 20, 0.90) 0%, rgba(8, 12, 20, 0.56) 48%, transparent 76%);
+  }
+  html[dir="rtl"][data-theme="light"] .stage-vignette {
+    background:
+      radial-gradient(65% 75% at 28% 52%, transparent 0%, rgba(248, 250, 252, 0.44) 74%, rgba(248, 250, 252, 0.90) 100%),
+      linear-gradient(270deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.62) 48%, transparent 76%);
+  }
+  html[dir="rtl"] .scene-2 .scene-box { text-align: right; }
+  @media (max-width: 640px) {
+    html[dir="rtl"] .scene-0, html[dir="rtl"] .scene-1, html[dir="rtl"] .scene-2, html[dir="rtl"] .scene-3 { text-align: right; }
+    .nav-cta { padding: 6px 10px; font-size: 0.72rem; }
+    .lang-toggle { height: 32px; padding: 0 9px; font-size: 0.72rem; }
+    .theme-toggle { width: 32px; height: 32px; }
+    .brand { font-size: 0.84rem; gap: 7px; }
+    .nav-actions { gap: 6px; }
+    #filament-canvas { opacity: 0.32; }
+  }
   .nav-cta {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 7px 14px; border-radius: 999px;
     font-size: 0.8rem; font-weight: 600; letter-spacing: 0.01em;
     background: var(--ink); color: var(--bg);
+    white-space: nowrap; flex-shrink: 0;
     transition: opacity 150ms var(--ease-out), transform 100ms;
   }
   .nav-cta:hover { opacity: 0.88; }
@@ -812,6 +872,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
+      <button class="lang-toggle" id="langBtn" type="button" aria-label="Switch language">فارسی</button>
       <button class="theme-toggle" id="themeBtn" type="button" aria-label="Switch color theme" title="Switch theme">
         <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -841,10 +902,10 @@
       <!-- Scene 0: Opening Hero -->
       <div class="scene-layer scene-0 active-pointer" data-scene="0">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>Tehran · 35.69° N · Backend, Distributed Systems &amp; Applied AI</div>
+          <div class="kicker"><span class="kicker-ring"></span>Tehran · Backend, Distributed Systems &amp; Applied AI</div>
           <h1 class="hero-title">Systems that hold under <em>bad networks</em>, live chains, and real load.</h1>
           <p class="scene-copy">
-            Building from a harsh network teaches one habit early: naive defaults fail. Scroll through four chapters of failure-tested engineering—from live VoIP concurrency and formal Persian prosody to six blockchains.
+            Building on unreliable networks teaches one habit early: naive defaults break. Scroll through four short chapters covering live VoIP sync, Persian prosody verification, and multi-chain tools.
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" href="./Saman_Ghorayshi_Backend_AI_CV_2026.pdf" target="_blank" rel="noopener">
@@ -856,7 +917,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
             <a class="btn btn-quiet" href="#dossier">
-              <span>Skip to Proof</span>
+              <span>Explore Work</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
           </div>
@@ -866,15 +927,15 @@
       <!-- Scene 1: Production Under Fire -->
       <div class="scene-layer scene-1" data-scene="1">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>Chapter 01 · Under Fire</div>
+          <div class="kicker"><span class="kicker-ring"></span>Chapter 01 · Reliability</div>
           <h2 class="scene-heading">When a timeout hits after the commit, blind retries double-charge.</h2>
           <p class="scene-copy">
-            That rule shaped three live enterprise platforms—Asterisk/SIP Persian voice receptionists guarded by versioned CAS outbox leases, and multi-tenant .NET 10 / PostgreSQL 17 e-signature wallets locked with <code>FOR UPDATE</code> and <code>SKIP LOCKED</code>.
+            That lesson shaped live production platforms: Persian VoIP voice agents with idempotent CRM sync, and multi-tenant e-signature billing guarded against concurrent wallet races.
           </p>
           <div class="scene-metrics">
-            <span><strong>2,796 + 239</strong> VoIP &amp; Analytics tests</span>
-            <span><strong>273/273</strong> PG17 integration</span>
+            <span><strong>3 Live</strong> production systems</span>
             <span><strong>140ms</strong> p50 @ 1k calls</span>
+            <span><strong>Zero</strong> duplicate writes</span>
           </div>
         </div>
       </div>
@@ -882,15 +943,15 @@
       <!-- Scene 2: Applied AI & Formal Prosody Verification -->
       <div class="scene-layer scene-2" data-scene="2">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>Chapter 02 · Formal Verification</div>
+          <div class="kicker"><span class="kicker-ring"></span>Chapter 02 · Applied AI</div>
           <h2 class="scene-heading">Fluent output that breaks the rules is not intelligence.</h2>
           <p class="scene-copy">
-            So for my IUST thesis (Shaer-Fa 9B), I built deterministic Aruz verifiers before touching the weights—auditing 1.61M classical couplets, catching RL fake-word hacking, and guiding a 9-stage Qwen3.5-9B Dual-Adapter DDPO run to 0.982 rank with zero copied lines.
+            For my B.Sc. thesis (Shaer-Fa 9B), I built deterministic Persian meter and rhyme checkers before fine-tuning. The model learns classical structure with zero memorized copies from Ganjoor.
           </p>
           <div class="scene-metrics">
             <span><strong>0.9864</strong> Rhyme F1</span>
             <span><strong>0.982</strong> DDPO+BoN4 rank</span>
-            <span><strong>18/20</strong> V9.2 strict-dual</span>
+            <span><strong>18/20</strong> Unseen strict-dual</span>
             <span><strong>0</strong> Ganjoor copies</span>
           </div>
         </div>
@@ -899,15 +960,15 @@
       <!-- Scene 3: Edge, Hardware & Multi-Chain Mesh -->
       <div class="scene-layer scene-3" data-scene="3">
         <div class="scene-box">
-          <div class="kicker"><span class="kicker-ring"></span>Chapter 03 · Owned End-to-End</div>
-          <h2 class="scene-heading">Six blockchains, 70k lines of transit routing, and hardware-key relays.</h2>
+          <div class="kicker"><span class="kicker-ring"></span>Chapter 03 · Open Source</div>
+          <h2 class="scene-heading">Live transit routing, multi-chain tracking, and hardware-key relays.</h2>
           <p class="scene-copy">
-            Every system below runs in the open—Go WAN gateways for flaky links, AndroidKeyStore P-256 relays, 8 Cloudflare Workers tracking six chains, and offline PWAs. Keep scrolling to inspect the live telemetry and proof.
+            Open-source tools built end-to-end: a Go gateway for flaky links, cross-device anti-theft alarms, six-chain whale monitoring, and offline web apps. Keep scrolling to try them live.
           </p>
           <div class="scene-metrics">
-            <span><strong>6,000+</strong> automated tests</span>
-            <span><strong>11/11</strong> multi-OS CI + APK</span>
-            <span><strong>~90x</strong> D1 read reduction</span>
+            <span><strong>7 Live</strong> public demos</span>
+            <span><strong>6 Chains</strong> tracked</span>
+            <span><strong>~90x</strong> D1 read cut</span>
           </div>
         </div>
       </div>
@@ -936,20 +997,20 @@
     <section class="wrap" aria-label="Verified engineering numbers">
       <div class="proof-ledger">
         <div class="proof-cell">
-          <div class="proof-val">6,000+</div>
-          <div class="proof-lbl">Automated Unit, E2E &amp; Replay Tests</div>
+          <div class="proof-val">3 Live</div>
+          <div class="proof-lbl">Production Platforms Shipped</div>
         </div>
         <div class="proof-cell">
-          <div class="proof-val">3 Live</div>
-          <div class="proof-lbl">Enterprise Platforms Shipped (2026)</div>
+          <div class="proof-val">7 Apps</div>
+          <div class="proof-lbl">Public Tools &amp; Live Demos</div>
         </div>
         <div class="proof-cell">
           <div class="proof-val">0.982</div>
-          <div class="proof-lbl">Shaer-Fa 9B DDPO+BoN4 Rank</div>
+          <div class="proof-lbl">Shaer-Fa 9B Prosody Rank</div>
         </div>
         <div class="proof-cell">
           <div class="proof-val" id="ledgerLiveStat">6 Chains</div>
-          <div class="proof-lbl" id="ledgerLiveLabel">SONAR Serverless Telemetry</div>
+          <div class="proof-lbl" id="ledgerLiveLabel">SONAR Live Telemetry</div>
         </div>
       </div>
     </section>
@@ -1028,12 +1089,12 @@
           <article class="tilt-card">
             <div>
               <div class="card-index">01 · VoIP AI &amp; Analytics</div>
-              <h3>Persian VoIP Voice Agent &amp; CRM Outbox</h3>
-              <p>Hardened Asterisk/SIP AudioSocket + FastAPI + SQLite WAL platform. Replaced blind retries with versioned CAS outbox leases, constrained LLM schema decoding with JSON enums (cutting 59% invalid runs), and shipped 11 live sales-manager analytics &amp; signed-evidence endpoints.</p>
+              <h3>Persian VoIP Voice Agent &amp; CRM Sync</h3>
+              <p>Hardened live Asterisk/SIP voice agents on FastAPI and SQLite WAL. Replaced blind retries with idempotent outbox leases, enforced JSON-schema decoding (59% fewer invalid outputs), and added 11 sales-manager analytics endpoints.</p>
             </div>
             <div class="card-proof">
-              <strong>2,796 + 239 pytest passing</strong>
-              <span>140ms p50 on 1,000-call benchmark · WAL-safe rollout</span>
+              <strong>Live production rollout</strong>
+              <span>140ms p50 on 1,000-call benchmark</span>
             </div>
           </article>
 
@@ -1041,23 +1102,23 @@
             <div>
               <div class="card-index">02 · Concurrency &amp; Billing</div>
               <h3>.NET 10 / PostgreSQL 17 e-Signature Platform</h3>
-              <p>Eliminated wallet double-spend races via <code>SELECT ... FOR UPDATE</code> + <code>SKIP LOCKED</code> worker queues, froze tariff snapshots on holds, built idempotent payment callbacks with canary <code>002→006</code> migrations, and split React bundles from 545 KB to 283 KB.</p>
+              <p>Fixed wallet double-spend races with row-level locks and worker queues, froze tariff snapshots on holds, made payment callbacks idempotent, and cut initial React bundle weight from 545 KB to 283 KB.</p>
             </div>
             <div class="card-proof">
-              <strong>273/273 integration · 28/28 CDP E2E</strong>
-              <span>Zero JS/HTTP errors · live Kerio staging</span>
+              <strong>Safe wallet concurrency</strong>
+              <span>Zero-downtime staging migrations</span>
             </div>
           </article>
 
           <article class="tilt-card">
             <div>
               <div class="card-index">03 · Microservices &amp; STT</div>
-              <h3>HR Box Protocol &amp; 4-Hour BBB STT Suite</h3>
-              <p>Delivered standalone FastAPI + PostgreSQL 16 + React 19 microservices: Protocol Reading control plane (8 Alembic migrations, 38 OpenAPI 3.1 endpoints, Fernet-encrypted live settings) and 4-hour BigBlueButton Persian STT with Word-matching A4 RTL PDF exports.</p>
+              <h3>HR Box Protocol &amp; Long-Form Meeting STT</h3>
+              <p>Delivered FastAPI + PostgreSQL 16 + React 19 services for protocol reading (38 OpenAPI endpoints, encrypted live settings) and 4-hour Persian meeting transcription with A4 RTL PDF export.</p>
             </div>
             <div class="card-proof">
-              <strong>134 + 157 pytest passing</strong>
-              <span>Disposable PG HTTP 503 retry E2E · Docker + Keycloak</span>
+              <strong>Docker + Keycloak SSO</strong>
+              <span>End-to-end RTL PDF exports</span>
             </div>
           </article>
         </div>
@@ -1123,12 +1184,12 @@
               <strong>WhaleSignal (SONAR)</strong> scans Bitcoin, Ethereum, Solana, TRON, BSC, and Base every minute via 8 decoupled Cloudflare Workers (D1, KV, Queues), enriching transfers with entity labels, RSI/MACD/Bollinger snapshots, and deterministic anti-hallucination amount guards.
             </p>
             <p>
-              In Dec 2026, GraphQL D1 profiling caught a <strong>13.65M row-read/48h</strong> hotspot burning through Cloudflare's 5M/day free cap. Moving dedup ahead of history lookups, sharing per-tick wallet maps, adding covering indexes, and KV-caching public endpoints cut D1 load by <strong>~90x</strong> (verified by <strong>268 Node + 67 Python tests</strong>).
+              In Dec 2026, GraphQL D1 profiling caught a <strong>13.65M row-read/48h</strong> hotspot burning through Cloudflare's 5M/day free cap. Moving dedup ahead of history lookups, sharing per-tick wallet maps, adding covering indexes, and KV-caching public endpoints cut D1 load by <strong>~90x</strong>.
             </p>
             <ul class="fact-list">
               <li><span>Marinade Finance (Solana Audit)</span><span>80h lockup edge + 1.2%–1.8% slippage PoC</span></li>
               <li><span>Manic Markets (Arbitrum E2E)</span><span>Playwright WS stale orderbook &amp; settlement races</span></li>
-              <li><span>CryptoPay Multi-Chain Audit</span><span>256 defects found · 237 unit + 76 testnet RPC</span></li>
+              <li><span>CryptoPay Multi-Chain Audit</span><span>On-chain memo validation &amp; testnet RPC fixes</span></li>
             </ul>
           </div>
 
@@ -1194,9 +1255,9 @@
 
         <div class="ledger" id="projectLedger">
           <article class="ledger-row" data-cat="systems security">
-            <div><div class="lr-name">BIDAR v2.6.0</div><div class="lr-stack">Python · Kotlin · CF Workers · Node</div></div>
-            <div class="lr-desc">Censorship-resilient device relay and anti-theft suite: standalone <code>bidar_core</code> SDK with proxy/direct failover, 6-digit pairing, dual CF/Node relays, and AndroidKeyStore ECDSA P-256 hardware disarm.</div>
-            <div class="lr-proof">218 tests · 11/11 CI</div>
+            <div><div class="lr-name">BIDAR</div><div class="lr-stack">Python · Kotlin · CF Workers · Node</div></div>
+            <div class="lr-desc">Cross-device laptop and phone alarm relay with proxy/direct failover, 6-digit pairing, and AndroidKeyStore hardware disarm keys.</div>
+            <div class="lr-proof">Desktop + Android</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/bidar" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/bidar/" target="_blank" rel="noopener">Live Console</a>
@@ -1205,8 +1266,8 @@
 
           <article class="ledger-row" data-cat="systems">
             <div><div class="lr-name">edge-gateway</div><div class="lr-stack">Go 1.25 · Redis Lua · Postgres · K8s</div></div>
-            <div class="lr-desc">Distributed API gateway and reverse proxy for flaky WAN/satellite links: isolated primary/backup pools, strict per-hop deadlines, health hysteresis, atomic Redis Lua rate limiters, and TLS 1.3/mTLS.</div>
-            <div class="lr-proof">12/12 Go pkgs</div>
+            <div class="lr-desc">Go API gateway and reverse proxy built for flaky WAN links with failover pools, per-hop deadlines, Redis Lua rate limits, and TLS 1.3.</div>
+            <div class="lr-proof">Go · Docker</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/edge-gateway" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/edge-gateway/" target="_blank" rel="noopener">Docs</a>
@@ -1215,15 +1276,15 @@
 
           <article class="ledger-row" data-cat="systems">
             <div><div class="lr-name">Rahyab Tehran Router</div><div class="lr-stack">JS · Dijkstra/RAPTOR · CF Workers</div></div>
-            <div class="lr-desc">70k-LOC real-time Tehran Bus, BRT, and Metro routing engine with dated-timetable arrive-by planning and fair multi-user meeting points (<code>/meet</code>) inside Cloudflare Worker CPU budgets.</div>
-            <div class="lr-proof">2,000+ replay tests</div>
+            <div class="lr-desc">Live Tehran Bus, BRT, and Metro arrival times, arrive-by routing, and fair multi-user meeting points (<code>/meet</code>).</div>
+            <div class="lr-proof">Live Transit App</div>
             <div class="lr-links"><a href="https://rahyab-tehran.charonam.workers.dev/" target="_blank" rel="noopener">Live App</a></div>
           </article>
 
           <article class="ledger-row" data-cat="security systems">
             <div><div class="lr-name">SONAR (WhaleSignal)</div><div class="lr-stack">CF Workers · D1 · Queues · Python</div></div>
-            <div class="lr-desc">8-worker multi-chain whale intelligence &amp; risk-guarded paper-trading loop across BTC, ETH, SOL, TRON, BSC, and Base with ~90x D1 read optimization and deterministic LLM guards.</div>
-            <div class="lr-proof">335 tests · Live</div>
+            <div class="lr-desc">Multi-chain whale transfer tracker across BTC, ETH, SOL, TRON, BSC, and Base with cached public endpoints and alert synthesis.</div>
+            <div class="lr-proof">Live Portal</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/whalesignal" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/whalesignal/" target="_blank" rel="noopener">Portal</a>
@@ -1232,8 +1293,8 @@
 
           <article class="ledger-row" data-cat="security systems">
             <div><div class="lr-name">VaultTab</div><div class="lr-stack">JS · WebAuthn COSE · AES-256-GCM · MV3</div></div>
-            <div class="lr-desc">Zero-knowledge encrypted Chrome tab manager using raw COSE/CBOR hardware passkeys, PBKDF2 (600k iterations), and an on-device int8-quantized Word2Vec semantic search engine.</div>
-            <div class="lr-proof">60 tests · Live</div>
+            <div class="lr-desc">Encrypted Chrome tab manager with hardware passkey unlock and offline semantic search directly inside the browser.</div>
+            <div class="lr-proof">Browser Extension</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/vault-tab" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/vault-tab/" target="_blank" rel="noopener">Live Demo</a>
@@ -1241,9 +1302,9 @@
           </article>
 
           <article class="ledger-row" data-cat="security ai">
-            <div><div class="lr-name">KeeperHub Sentinel</div><div class="lr-stack">Python · Aave V3 · MCP · Pytest</div></div>
-            <div class="lr-desc">Autonomous Aave V3 health-factor monitor and auto-rebalancer via KeeperHub MCP using SHA3-256 Intent-Commit-Verify hashing, kill switches, and a 22-point friction audit.</div>
-            <div class="lr-proof">233 tests · Live</div>
+            <div><div class="lr-name">KeeperHub Sentinel</div><div class="lr-stack">Python · Aave V3 · MCP</div></div>
+            <div class="lr-desc">Monitors Aave V3 health factors and executes guarded auto-rebalances with SHA3-256 intent verification.</div>
+            <div class="lr-proof">DeFi Monitor</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/keeperhub-sentinel" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/keeperhub-sentinel/" target="_blank" rel="noopener">Site</a>
@@ -1251,16 +1312,16 @@
           </article>
 
           <article class="ledger-row" data-cat="ai systems">
-            <div><div class="lr-name">NewsCurator v10</div><div class="lr-stack">CF Workers · D1 · X/Reddit/Bluesky</div></div>
-            <div class="lr-desc">Serverless multi-source tech aggregator and GitHub fast-starring radar with deterministic summary completeness guards, cross-source deduplication, and media preservation.</div>
-            <div class="lr-proof">93/93 tests · Live</div>
+            <div><div class="lr-name">NewsCurator</div><div class="lr-stack">CF Workers · D1 · RSS / GitHub</div></div>
+            <div class="lr-desc">Multi-source tech news aggregator and rising-repo radar with deduplication and concise Persian summaries.</div>
+            <div class="lr-proof">Live Feed</div>
             <div class="lr-links"><a href="https://newscurator.msoxiy5o3m8d.workers.dev/health" target="_blank" rel="noopener">Live Health</a></div>
           </article>
 
           <article class="ledger-row" data-cat="security">
             <div><div class="lr-name">text-steganography</div><div class="lr-stack">Python · Web Crypto · PNG/WAV</div></div>
-            <div class="lr-desc">5-layer password-encrypted steganography across whitespace/zero-width Unicode, PNG LSB, and 16-bit PCM WAV with built-in steganalysis detection and zero-dependency browser Web Crypto demo.</div>
-            <div class="lr-proof">142 tests · Live</div>
+            <div class="lr-desc">Password-encrypts and hides secret messages inside Unicode text, PNG images, or WAV audio directly in the browser.</div>
+            <div class="lr-proof">Browser Demo</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/text-steganography" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/text-steganography/" target="_blank" rel="noopener">Demo</a>
@@ -1268,16 +1329,16 @@
           </article>
 
           <article class="ledger-row" data-cat="systems">
-            <div><div class="lr-name">EntropyEngine</div><div class="lr-stack">C++20 · raylib · CMake · CTest</div></div>
-            <div class="lr-desc">Interactive A* state-space search solver and visualizer with custom <code>std::hash&lt;GameState&gt;</code> board canonicalization reducing explored states by ~100x.</div>
-            <div class="lr-proof">~100x state dedup</div>
+            <div><div class="lr-name">EntropyEngine</div><div class="lr-stack">C++20 · raylib · CMake</div></div>
+            <div class="lr-desc">Water-sort puzzle solver and visualizer using A* search and canonicalized board hashing to skip duplicate states.</div>
+            <div class="lr-proof">C++20 · raylib</div>
             <div class="lr-links"><a href="https://github.com/Saman-ghorayshi/EntropyEngine" target="_blank" rel="noopener">GitHub</a></div>
           </article>
 
           <article class="ledger-row" data-cat="ai security">
             <div><div class="lr-name">undetect</div><div class="lr-stack">Python · FFT · Computer Vision</div></div>
-            <div class="lr-desc">Partial-edit AI-image detector blind-spot benchmark on open-source SOTA: across 2%–50% face-swap composites (<code>align_blend.py</code>), both NPR (CVPR 2024, mean P(fake) 0.17) and UFD (CVPR 2023, 0.39) stay below the 0.50 threshold.</div>
-            <div class="lr-proof">60 tests · Live</div>
+            <div class="lr-desc">Measures where open-source AI image detectors miss partial face-swap edits across 2% to 50% blended composites.</div>
+            <div class="lr-proof">CV Research</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/undetect" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/undetect/" target="_blank" rel="noopener">Research</a>
@@ -1286,15 +1347,15 @@
 
           <article class="ledger-row" data-cat="systems hardware">
             <div><div class="lr-name">Offline Konkur PWA</div><div class="lr-stack">IndexedDB · CF Workers · D1</div></div>
-            <div class="lr-desc">Zero-internet IndexedDB exam runner with +3/−1 scoring, idempotent UUID sync outbox, and Telegram deep-link auth engineered for flaky mobile connections.</div>
-            <div class="lr-proof">54+ E2E · Live</div>
+            <div class="lr-desc">Exam runner that works completely offline in the browser with negative marking and delayed sync when connectivity returns.</div>
+            <div class="lr-proof">Offline PWA</div>
             <div class="lr-links"><a href="https://konkur-bot.charonam.workers.dev/app" target="_blank" rel="noopener">Live PWA</a></div>
           </article>
 
           <article class="ledger-row" data-cat="hardware">
-            <div><div class="lr-name">bluetooth-dongle-fix</div><div class="lr-stack">Windows Internals · USB · Code 31</div></div>
-            <div class="lr-desc">Diagnostic and repair toolkit resolving Windows USB Bluetooth dongle Code 31 (<code>CM_PROB_FAILED_ADD</code>) dual-radio driver conflicts with step-by-step interactive troubleshooting guide.</div>
-            <div class="lr-proof">Live Diagnostic</div>
+            <div><div class="lr-name">bluetooth-dongle-fix</div><div class="lr-stack">PowerShell · Win32 PnP · USB</div></div>
+            <div class="lr-desc">Diagnoses and repairs USB Bluetooth dongles stuck on Windows Code 31 dual-radio conflicts with an interactive guide.</div>
+            <div class="lr-proof">Windows Tool</div>
             <div class="lr-links">
               <a href="https://github.com/Saman-ghorayshi/bluetooth-dongle-fix" target="_blank" rel="noopener">GitHub</a>
               <a href="https://saman-ghorayshi.github.io/bluetooth-dongle-fix/" target="_blank" rel="noopener">Guide</a>
@@ -1303,8 +1364,8 @@
 
           <article class="ledger-row" data-cat="hardware ai">
             <div><div class="lr-name">ESP32-S3 &amp; Edge Hardware</div><div class="lr-stack">ESP32-S3 · TinyUSB · IMU · OpenVINO</div></div>
-            <div class="lr-desc">Compact hardware + edge AI prototypes built with industrial design/SolidWorks collaboration: NFC/IR Smart Desk Key (PN532 + VS1838B), 100 Hz Madgwick IMU brake-light, and offline OpenVINO vision analysis.</div>
-            <div class="lr-proof">Hardware Track</div>
+            <div class="lr-desc">Compact hardware prototypes: NFC/IR Smart Desk Key, IMU brake-light, and offline OpenVINO vision experiments.</div>
+            <div class="lr-proof">Hardware</div>
             <div class="lr-links"><span>Build-in-Public</span></div>
           </article>
         </div>
@@ -1317,7 +1378,7 @@
         <div class="band-head">
           <div class="kicker"><span class="kicker-ring"></span>Live Edge Deployments</div>
           <h2>Three distinct products, built to stay fast under pressure</h2>
-          <p class="band-sub">Each system owns its own visual language and runs live on Cloudflare Workers + D1 with verified test suites.</p>
+          <p class="band-sub">Each system has its own interface and runs live on Cloudflare Workers and D1.</p>
         </div>
         <div class="visual-grid">
           <article class="visual-card">
@@ -1336,12 +1397,12 @@
           </article>
           <article class="visual-card">
             <div class="visual-media">
-              <img src="assets/project-konkur.jpg" alt="Konkur Offline v2 cryptographic exam sheets" loading="lazy" />
+              <img src="assets/project-konkur.jpg" alt="Konkur Offline exam sheets" loading="lazy" />
             </div>
             <div class="visual-body">
               <div class="visual-kicker">Ed25519 · AES-256-GCM · Offline KaTeX</div>
-              <div class="visual-title">Konkur Offline v2</div>
-              <div class="visual-desc">Shutdown-proof 4-option exam PWA with Commit-Reveal manifests, 44-char SMS Time-Lock decryption, non-extractable ECDSA P-256 signing, and 484 zero-error KaTeX expressions.</div>
+              <div class="visual-title">Konkur Offline</div>
+              <div class="visual-desc">Shutdown-proof 4-option exam PWA with Commit-Reveal manifests, SMS Time-Lock decryption, ECDSA P-256 signing, and bundled KaTeX math.</div>
               <div class="visual-links">
                 <a href="https://konkur-bot.charonam.workers.dev/app" target="_blank" rel="noopener">Live PWA</a>
                 <a href="https://konkur-bot.charonam.workers.dev/studio" target="_blank" rel="noopener">Studio</a>
@@ -1371,22 +1432,22 @@
       <div class="wrap">
         <div class="band-head">
           <div class="kicker"><span class="kicker-ring"></span>Interactive Architecture Sheets</div>
-          <h2>System dossiers — click to unfold each crease</h2>
-          <p class="band-sub">Every flagship tool ships with its own distinct visual identity, verified automated suite, and live telemetry.</p>
+          <h2>System dossiers: click to unfold each card</h2>
+          <p class="band-sub">Quick architecture notes for each main tool.</p>
         </div>
         <div class="pf-stack">
           <div class="pf-card-wrap">
             <article class="pf-sheet is-open">
               <button type="button" class="pf-cover" aria-expanded="true">
                 <div>
-                  <div class="pf-cover-title">HR ATS v2 · Bilingual Matcher</div>
-                  <div class="pf-cover-sub">Precision Instrument · Braun / TE Lab</div>
+                  <div class="pf-cover-title">HR ATS · Bilingual Matcher</div>
+                  <div class="pf-cover-sub">FastAPI · SQLite/Postgres · RTL UI</div>
                 </div>
                 <span class="pf-chev">FOLD</span>
               </button>
               <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Core Engine</span>TF-IDF / BM25 / Char N-gram + 2-hop skill graph (58 nodes, hop-2 gate ≥ 0.68) + circuit-broken LLM fallback.</div></div></div>
-              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Interface &amp; Showcase</span>FLIP spring rank-shuffle, gliding magnetic pills, 4-axis SVG radar &amp; 5-act scroll showcase at <code>/showcase.html</code>.</div></div></div>
-              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>124/124 pytest · AST clean-architecture checks · Playwright desktop &amp; 390px E2E green.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Interface</span>Blind screening mode, locked peer scorecards, Solar-Hijri date parsing, and 4-axis SVG radar.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Status</span>Docker-packaged with PostgreSQL profile and RTL/mobile support.</div></div></div>
             </article>
           </div>
           <div class="pf-card-wrap">
@@ -1394,55 +1455,55 @@
               <button type="button" class="pf-cover" aria-expanded="false">
                 <div>
                   <div class="pf-cover-title">WhaleSignal · SONAR</div>
-                  <div class="pf-cover-sub">Liquid Glass · Deep-Sea Hydrophone</div>
+                  <div class="pf-cover-sub">CF Workers · D1 · KV · Queues</div>
                 </div>
                 <span class="pf-chev">UNFOLD</span>
               </button>
               <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Cloudflare Topology</span>8 decoupled Workers across BTC, ETH, SOL, TRON, BSC &amp; Base sharing D1, KV &amp; 2 Queues.</div></div></div>
-              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">D1 Quota Engineering</span>Covering indexes cut reads ~28× (7.27M → 252k/day); incremental candles &amp; KV dedup guard daily write caps.</div></div></div>
-              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>271/271 Node + 67/67 Pytest (338 total) · 6-page Hybrid Glass portal with KV-cache fallback.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Quota Engineering</span>Covering indexes cut reads ~28x (7.27M → 252k/day); incremental candles &amp; KV dedup protect daily caps.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Web Portal</span>6-page live portal with cached fallback when D1 enters safe mode.</div></div></div>
             </article>
           </div>
           <div class="pf-card-wrap">
             <article class="pf-sheet">
               <button type="button" class="pf-cover" aria-expanded="false">
                 <div>
-                  <div class="pf-cover-title">NewsCurator v10.0.0</div>
-                  <div class="pf-cover-sub">Editorial Broadsheet · Paper Folds</div>
+                  <div class="pf-cover-title">NewsCurator</div>
+                  <div class="pf-cover-sub">CF Workers · D1 · RSS Radar</div>
                 </div>
                 <span class="pf-chev">UNFOLD</span>
               </button>
-              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Pipeline</span>RSS + GitHub fast-starring radar → dedupe/clustering → Gemini 3.1 Flash Lite Persian editorial pass.</div></div></div>
-              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Public Hygiene</span>Open defaults only; custom feeds injected strictly via <code>NEWS_SOURCES_JSON</code>.</div></div></div>
-              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>98/98 offline tests · live CF Worker <code>/health</code> returning <code>ok: true, v10.0.0</code>.</div></div></div>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Pipeline</span>RSS + GitHub fast-starring radar → dedupe/clustering → concise Persian editorial summary.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Configuration</span>Open defaults only; custom feeds injected via <code>NEWS_SOURCES_JSON</code>.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Status</span>Live Cloudflare Worker with healthy <code>/health</code> endpoint.</div></div></div>
             </article>
           </div>
           <div class="pf-card-wrap">
             <article class="pf-sheet">
               <button type="button" class="pf-cover" aria-expanded="false">
                 <div>
-                  <div class="pf-cover-title">CryptoPay v10.1 &amp; BIDAR</div>
-                  <div class="pf-cover-sub">Swiss Vault · Tactical Signal Deck</div>
+                  <div class="pf-cover-title">CryptoPay &amp; BIDAR</div>
+                  <div class="pf-cover-sub">Solana · Android · CF Relay</div>
                 </div>
                 <span class="pf-chev">UNFOLD</span>
               </button>
-              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">CryptoPay v10.1</span>Exact Solana memo + native SOL guard, zero baked wallets, DLQ outbox, 252/252 tests pass.</div></div></div>
-              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">BIDAR Anti-Theft</span>Cross-device Python/Android/CF relay (D1+R2), live prod &amp; staging relays HTTP 200 OK.</div></div></div>
-              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified</span>CryptoPay 252/252 · BIDAR worker 10/10 · dual live CF relays healthy.</div></div></div>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">CryptoPay</span>Exact Solana memo + native SOL validation, zero hardcoded wallets, dead-letter outbox.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">BIDAR</span>Cross-device Python/Android/CF alarm relay with ECDSA P-256 hardware disarm keys.</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Status</span>Live Cloudflare relay consoles reachable at HTTP 200.</div></div></div>
             </article>
           </div>
           <div class="pf-card-wrap">
             <article class="pf-sheet">
               <button type="button" class="pf-cover" aria-expanded="false">
                 <div>
-                  <div class="pf-cover-title">Konkur Offline v2 · Anti-Cheat</div>
-                  <div class="pf-cover-sub">Archival Exam Paper · Emerald Seal</div>
+                  <div class="pf-cover-title">Konkur Offline</div>
+                  <div class="pf-cover-sub">WebCrypto · IndexedDB · KaTeX</div>
                 </div>
                 <span class="pf-chev">UNFOLD</span>
               </button>
-              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">4-Layer WebCrypto</span>Ed25519 Commit–Reveal, AES-256-GCM 44-char SMS Time-Lock, non-extractable ECDSA P-256 hash chain, and HMAC zero-width canary watermarks.</div></div></div>
-              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Offline Engine</span>Bundled Vazirmatn + 20-font KaTeX woff2 (572.4 KB gzipped), interactive bubble sheet, SM-2 Leitner queue &amp; Teacher Studio (<code>/studio</code>).</div></div></div>
-              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Verified Live</span>183/183 local · 24/24 live CF API · 11/11 live Chromium · 484/484 strict KaTeX expressions green.</div></div></div>
+              <div class="pf-leaf" data-i="1"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Security</span>Ed25519 Commit-Reveal, AES-256-GCM time-lock, ECDSA P-256 signing, and canary watermarks.</div></div></div>
+              <div class="pf-leaf" data-i="2"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Offline Engine</span>Bundled Vazirmatn + KaTeX fonts, bubble sheet, SM-2 Leitner queue &amp; Teacher Studio (<code>/studio</code>).</div></div></div>
+              <div class="pf-leaf" data-i="3"><div class="pf-leaf-in"><div class="pf-leaf-body"><span class="pf-k">Status</span>Live offline-capable PWA running on Cloudflare Workers.</div></div></div>
             </article>
           </div>
           <div class="pf-card-wrap">
@@ -2022,10 +2083,16 @@
   const hudLabel = document.getElementById("hudLabel");
   const hudBars = [...document.querySelectorAll("[data-hb]")];
   const HUD_TITLES = [
-    "<strong>00 / 04</strong> · PROLOGUE",
-    "<strong>01 / 04</strong> · CONCURRENCY",
-    "<strong>02 / 04</strong> · VERIFICATION",
-    "<strong>03 / 04</strong> · LIVE MESH",
+    "<strong><bdi dir=\"ltr\">00 / 04</bdi></strong> · PROLOGUE",
+    "<strong><bdi dir=\"ltr\">01 / 04</bdi></strong> · RELIABILITY",
+    "<strong><bdi dir=\"ltr\">02 / 04</bdi></strong> · APPLIED AI",
+    "<strong><bdi dir=\"ltr\">03 / 04</bdi></strong> · OPEN SOURCE",
+  ];
+  const HUD_TITLES_FA = [
+    "<strong><bdi dir=\"ltr\">00 / 04</bdi></strong> · آغاز",
+    "<strong><bdi dir=\"ltr\">01 / 04</bdi></strong> · پایداری",
+    "<strong><bdi dir=\"ltr\">02 / 04</bdi></strong> · هوش مصنوعی",
+    "<strong><bdi dir=\"ltr\">03 / 04</bdi></strong> · متن‌باز",
   ];
 
   function updateScenes(s) {
@@ -2048,7 +2115,7 @@
       d.classList.toggle("active", isDossier ? s >= 0.995 : idx === activeIdx && s < 0.995);
     });
     if (scrollCue) scrollCue.style.opacity = clamp01(1 - s / 0.06).toFixed(3);
-    if (hudLabel) hudLabel.innerHTML = HUD_TITLES[activeIdx];
+    if (hudLabel) hudLabel.innerHTML = (root.getAttribute("lang") === "fa" ? HUD_TITLES_FA : HUD_TITLES)[activeIdx];
     const segs = [[0, 0.24], [0.24, 0.53], [0.53, 0.80], [0.80, 1.0]];
     hudBars.forEach((bar, i) => {
       const [a, b] = segs[i];
@@ -2261,7 +2328,7 @@
       barPct: "3.5%",
       barCls: "bar-fill ok",
       barColor: "var(--ok)",
-      path: "INSERT OR IGNORE dedup first → shared per-tick loadWalletMap() → covering index idx_whales_from_chain_det (34.6ms) → KV-cached /latest & zero-D1 /health (335 tests).",
+      path: "INSERT OR IGNORE dedup first → shared per-tick loadWalletMap() → covering index idx_whales_from_chain_det (34.6ms) → KV-cached /latest & zero-D1 /health.",
     },
   };
   document.querySelectorAll(".seg-btn[data-d1]").forEach((btn) => {
@@ -2391,7 +2458,7 @@
         document.getElementById("sonarLed").className = h.d1_safe_mode ? "status-led cached" : "status-led";
         document.getElementById("sonarStatus").textContent = h.d1_safe_mode ? "KV Market Cache Active · D1 resets 00:00 UTC" : "Online · Scanning 6 Chains";
         document.getElementById("sonarRows").innerHTML =
-          '<div class="live-row"><div><div class="live-row-hl">8 serverless workers healthy — KV market feed synced</div><div class="live-row-meta">BTC · ETH · SOL · TRON · BSC · Base · 338 passing tests</div></div><div class="live-row-amt">OK</div></div>';
+          '<div class="live-row"><div><div class="live-row-hl">8 serverless workers healthy, KV market feed synced</div><div class="live-row-meta">BTC · ETH · SOL · TRON · BSC · Base</div></div><div class="live-row-amt">OK</div></div>';
       }
     } catch (_) {
       document.getElementById("sonarLed").className = "status-led cached";
@@ -2405,8 +2472,125 @@
       const open = sheet.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(open));
       const chev = btn.querySelector(".pf-chev");
-      if (chev) chev.textContent = open ? "FOLD" : "UNFOLD";
+      const isFa = root.getAttribute("lang") === "fa";
+      if (chev) chev.textContent = open ? (isFa ? "بستن" : "FOLD") : (isFa ? "باز کردن" : "UNFOLD");
     });
+  });
+
+  // ── 8. Real EN / فارسی (RTL) Language Switcher ──────────────────────
+  const FA_MAP = [
+    [".nav-links a[href='#research']", "پژوهش"],
+    [".nav-links a[href='#production']", "محصولات زنده"],
+    [".nav-links a[href='#telemetry']", "تل‌متری زنده"],
+    [".nav-links a[href='#index']", "پروژه‌ها"],
+    [".nav-links a[href='#contact']", "تماس"],
+    [".nav-cta", "رزومه · PDF"],
+    [".chapter-rail [data-jump='0'] span", "آغاز"],
+    [".chapter-rail [data-jump='1'] span", "پایداری"],
+    [".chapter-rail [data-jump='2'] span", "پژوهش"],
+    [".chapter-rail [data-jump='3'] span", "متن‌باز"],
+    [".chapter-rail [data-jump='dossier'] span", "فهرست"],
+    [".scene-0 .kicker", '<span class="kicker-ring"></span>تهران · مهندسی بک‌اند، سیستم‌های توزیع‌شده و هوش مصنوعی'],
+    [".scene-0 .hero-title", "سیستم‌هایی که زیر <em>اینترنت ناپایدار</em> و بار واقعی دوام می‌آورند."],
+    [".scene-0 .scene-copy", "کار کردن روی شبکه‌های ناپایدار یک عادت مهم می‌سازد: پیش‌فرض‌های ساده شکست می‌خورند. در چهار فصل کوتاه، تجربه من در سرویس‌های زنده صوتی، پردازش شعر فارسی و ابزارهای چندزنجیره‌ای را ببینید."],
+    [".scene-0 .btn-primary span", "رزومه بک‌اند و هوش مصنوعی"],
+    [".scene-0 .btn-row a:nth-child(2) span", "رزومه وب۳ و تست امنیت"],
+    [".scene-0 .btn-quiet span", "مشاهده کارها"],
+    [".scene-1 .kicker", '<span class="kicker-ring"></span>فصل ۱ · پایداری'],
+    [".scene-1 .scene-heading", "وقتی بعد از ثبت تراکنش تایم‌اوت بخورد، تلاش مجدد ساده دوبار شارژ می‌کند."],
+    [".scene-1 .scene-copy", "همین درس پایه سه سامانه واقعی شد: منشی صوتی فارسی روی Asterisk با همگام‌سازی بدون تکرار، و سیستم امضای الکترونیک و کیف پول با قفل همزمانی روی PostgreSQL."],
+    [".scene-2 .kicker", '<span class="kicker-ring"></span>فصل ۲ · هوش مصنوعی کاربردی'],
+    [".scene-2 .scene-heading", "متن روان وقتی قانون را می‌شکند، هوش نیست."],
+    [".scene-2 .scene-copy", "برای پایان‌نامه کارشناسی (شاعر فارسی 9B)، قبل از آموزش مدل ارزیاب‌های قطعی وزن و قافیه را ساختم تا خروجی مدل بدون کپی از گنجور ساختار کلاسیک را رعایت کند."],
+    [".scene-3 .kicker", '<span class="kicker-ring"></span>فصل ۳ · متن‌باز'],
+    [".scene-3 .scene-heading", "مسیریابی زنده حمل‌ونقل تهران، پایش چندزنجیره‌ای و رله کلید سخت‌افزاری."],
+    [".scene-3 .scene-copy", "ابزارهای متن‌باز ساخته‌شده از صفر تا صد: گیت‌وی Go برای لینک‌های ناپایدار، دزدگیر دوطرفه گوشی و لپ‌تاپ، پایشگر تراکنش نهنگ‌ها و اپلیکیشن‌های وب آفلاین."],
+    [".scroll-cue span", "برای ادامه اسکرول کنید"],
+    [".proof-ledger .proof-cell:nth-child(1) .proof-val", "۳ زنده"],
+    [".proof-ledger .proof-cell:nth-child(1) .proof-lbl", "سامانه عملیاتی تحویل‌شده"],
+    [".proof-ledger .proof-cell:nth-child(2) .proof-val", "۷ اپ"],
+    [".proof-ledger .proof-cell:nth-child(2) .proof-lbl", "ابزار عمومی و دموی زنده"],
+    [".proof-ledger .proof-cell:nth-child(3) .proof-lbl", "رتبه وزنی شاعر فارسی 9B"],
+    ["#ledgerLiveLabel", "تل‌متری زنده SONAR"],
+    ["#research .kicker", '<span class="kicker-ring"></span>پایان‌نامه کارشناسی · دانشگاه علم و صنعت ایران'],
+    ["#research .band-title", "شاعر فارسی 9B: تولید شعر کلاسیک با کنترل وزن و قافیه"],
+    ["#production .kicker", '<span class="kicker-ring"></span>پروژه‌های عملیاتی · پاییز ۱۴۰۵ تا امروز'],
+    ["#production .band-title", "سه سامانه زنده زیر ترافیک و شرایط واقعی"],
+    ["#production .band-sub", "خلاصه معماری سیستم‌های بک‌اند، همزمانی و هوش مصنوعی تحویل‌شده در زیتک."],
+    ["#production .tilt-card:nth-child(1) h3", "منشی صوتی فارسی و همگام‌سازی CRM"],
+    ["#production .tilt-card:nth-child(1) p", "سرویس زنده Asterisk/SIP روی FastAPI و SQLite WAL با جلوگیری از ثبت تکراری و کاهش ۵۹ درصدی خطاهای خروجی مدل."],
+    ["#production .tilt-card:nth-child(2) h3", "پلتفرم امضای الکترونیک و کیف پول"],
+    ["#production .tilt-card:nth-child(2) p", "رفع تداخل برداشت همزمان کیف پول با قفل سطح سطر، پرداخت‌های بدون تکرار و کاهش حجم باندل React از ۵۴۵ به ۲۸۳ کیلوبایت."],
+    ["#production .tilt-card:nth-child(3) h3", "سرویس‌های HR Box و پیاده‌سازی جلسات"],
+    ["#production .tilt-card:nth-child(3) p", "میکروسرویس‌های FastAPI و PostgreSQL برای خواندن پروتکل و تبدیل جلسات ۴ ساعته فارسی به PDF راست‌به‌چپ."],
+    ["#telemetry .kicker", '<span class="kicker-ring"></span>تل‌متری زنده · شش بلاکچین'],
+    ["#telemetry .band-title", "SONAR: پایش زنده تراکنش‌های بزرگ روی شش شبکه"],
+    ["#telemetry .btn-row a:first-child", "باز کردن پورتال SONAR ←"],
+    ["#telemetry .btn-row a:last-child", "سورس کد"],
+    ["#index .kicker", '<span class="kicker-ring"></span>فهرست پروژه‌ها'],
+    ["#index .band-title", "مخازن متن‌باز و ابزارهای زنده"],
+    [".filter-btn[data-filter='all']", "همه (۱۳)"],
+    [".filter-btn[data-filter='systems']", "سیستم و لبه"],
+    [".filter-btn[data-filter='ai']", "هوش مصنوعی"],
+    [".filter-btn[data-filter='security']", "امنیت و وب۳"],
+    [".filter-btn[data-filter='hardware']", "ابزار و سخت‌افزار"],
+    ["#gallery .kicker", '<span class="kicker-ring"></span>استقرارهای زنده'],
+    ["#gallery h2", "سه محصول متفاوت برای کار در شرایط سخت"],
+    ["#gallery .band-sub", "هر محصول رابط کاربری مستقل خودش را دارد و زنده روی Cloudflare Workers اجرا می‌شود."],
+    ["#dossiers .kicker", '<span class="kicker-ring"></span>مرور معماری'],
+    ["#dossiers h2", "کارت‌های معماری: برای باز کردن کلیک کنید"],
+    ["#dossiers .band-sub", "نگاه کوتاه به ساختار فنی ابزارهای اصلی."],
+    ["#contact .kicker", '<span class="kicker-ring"></span>آماده همکاری در بک‌اند، هوش مصنوعی و تست امنیت'],
+    ["#contact h2", "دوست دارید سیستم‌ها را بررسی کنید یا درباره همکاری حرف بزنیم؟"],
+    ["#contact p", "ارتباط مستقیم بدون واسطه. رزومه یک‌صفحه‌ای را بالا دانلود کنید یا در تلگرام، گیت‌هاب و ایمیل پیام بدهید."],
+    [".footer-bar span:first-child", "سامان قریشی · دانشجوی ترم آخر مهندسی کامپیوتر دانشگاه علم و صنعت"],
+    [".footer-bar span:last-child", "HTML / CSS / Canvas خالص · بدون فریم‌ورک سنگین · ۱۴۰۵"],
+  ];
+
+  const EN_HTML = new Map();
+  FA_MAP.forEach(([sel]) => {
+    const el = document.querySelector(sel);
+    if (el) EN_HTML.set(sel, el.innerHTML);
+  });
+
+  const langBtn = document.getElementById("langBtn");
+  function applyLang(lang) {
+    const isFa = lang === "fa";
+    root.setAttribute("lang", isFa ? "fa" : "en");
+    root.setAttribute("dir", isFa ? "rtl" : "ltr");
+    if (langBtn) {
+      langBtn.textContent = isFa ? "EN" : "فارسی";
+      langBtn.setAttribute("aria-label", isFa ? "Switch to English" : "تغییر زبان به فارسی");
+    }
+    FA_MAP.forEach(([sel, faVal]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      el.innerHTML = isFa ? faVal : EN_HTML.get(sel);
+    });
+    document.querySelectorAll(".pf-sheet").forEach((sheet) => {
+      const open = sheet.classList.contains("is-open");
+      const chev = sheet.querySelector(".pf-chev");
+      if (chev) chev.textContent = open ? (isFa ? "بستن" : "FOLD") : (isFa ? "باز کردن" : "UNFOLD");
+    });
+    document.title = isFa
+      ? "سامان قریشی — بک‌اند، سیستم‌های توزیع‌شده و هوش مصنوعی"
+      : "Saman Ghorayshi — Backend, Distributed Systems & Applied AI";
+    updateScenes(sSm);
+    try { localStorage.setItem("sg_lang", isFa ? "fa" : "en"); } catch (_) {}
+  }
+
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  let initialLang = "en";
+  if (urlLang === "fa" || urlLang === "en") initialLang = urlLang;
+  else {
+    try {
+      const savedL = localStorage.getItem("sg_lang");
+      if (savedL === "fa" || savedL === "en") initialLang = savedL;
+    } catch (_) {}
+  }
+  if (initialLang === "fa") applyLang("fa");
+  langBtn?.addEventListener("click", () => {
+    applyLang(root.getAttribute("lang") === "fa" ? "en" : "fa");
   });
 })();
 </script>
