@@ -143,12 +143,16 @@
   html[dir="rtl"] .lr-stack,
   html[dir="rtl"] .hud-label strong { direction: ltr; unicode-bidi: isolate; }
   html[dir="rtl"] .pf-cover { text-align: right; }
-  html[dir="rtl"] .stage-vignette {
+  html[dir="rtl"] .stage-vignette,
+  html[dir="rtl"] #story-stage[data-ch="2"] .stage-vignette,
+  html[dir="rtl"] #story-stage[data-ch="3"] .stage-vignette {
     background:
       radial-gradient(62% 72% at 28% 52%, transparent 0%, rgba(8, 12, 20, 0.36) 74%, rgba(8, 12, 20, 0.84) 100%),
       linear-gradient(270deg, rgba(8, 12, 20, 0.90) 0%, rgba(8, 12, 20, 0.56) 48%, transparent 76%);
   }
-  html[dir="rtl"][data-theme="light"] .stage-vignette {
+  html[dir="rtl"][data-theme="light"] .stage-vignette,
+  html[dir="rtl"][data-theme="light"] #story-stage[data-ch="2"] .stage-vignette,
+  html[dir="rtl"][data-theme="light"] #story-stage[data-ch="3"] .stage-vignette {
     background:
       radial-gradient(65% 75% at 28% 52%, transparent 0%, rgba(248, 250, 252, 0.44) 74%, rgba(248, 250, 252, 0.90) 100%),
       linear-gradient(270deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.62) 48%, transparent 76%);
@@ -174,10 +178,10 @@
   .nav-cta:hover { opacity: 0.88; }
   .nav-cta:active { transform: scale(0.97); }
 
-  /* ── ACT I: Cinematic Scroll Story (Pure Code, Bidirectional) ───── */
+  /* ── ACT I: Scroll-Driven 3D Sculptural Stage ───────────────────── */
   #story-track {
     position: relative;
-    height: 440svh;
+    height: 240svh;
     background: var(--bg);
   }
   #story-stage {
@@ -198,28 +202,22 @@
       radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(8, 12, 20, 0.32) 74%, rgba(8, 12, 20, 0.80) 100%),
       linear-gradient(90deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.44) 44%, transparent 72%);
   }
-  #story-stage[data-ch="2"] .stage-vignette {
-    background:
-      radial-gradient(62% 72% at 28% 50%, transparent 0%, rgba(8, 12, 20, 0.28) 74%, rgba(8, 12, 20, 0.78) 100%),
-      linear-gradient(270deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.46) 44%, transparent 72%);
-  }
+  #story-stage[data-ch="2"] .stage-vignette,
   #story-stage[data-ch="3"] .stage-vignette {
     background:
-      linear-gradient(0deg, rgba(8, 12, 20, 0.88) 0%, rgba(8, 12, 20, 0.48) 38%, transparent 66%);
+      radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(8, 12, 20, 0.32) 74%, rgba(8, 12, 20, 0.80) 100%),
+      linear-gradient(90deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.44) 44%, transparent 72%);
   }
   [data-theme="light"] .stage-vignette {
     background:
       radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(248, 250, 252, 0.40) 74%, rgba(248, 250, 252, 0.86) 100%),
       linear-gradient(90deg, rgba(248, 250, 252, 0.90) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
   }
-  [data-theme="light"] #story-stage[data-ch="2"] .stage-vignette {
-    background:
-      radial-gradient(65% 75% at 28% 50%, transparent 0%, rgba(248, 250, 252, 0.36) 74%, rgba(248, 250, 252, 0.84) 100%),
-      linear-gradient(270deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
-  }
+  [data-theme="light"] #story-stage[data-ch="2"] .stage-vignette,
   [data-theme="light"] #story-stage[data-ch="3"] .stage-vignette {
     background:
-      linear-gradient(0deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.52) 38%, transparent 68%);
+      radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(248, 250, 252, 0.40) 74%, rgba(248, 250, 252, 0.86) 100%),
+      linear-gradient(90deg, rgba(248, 250, 252, 0.90) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
   }
 
   .scene-layer {
@@ -235,14 +233,14 @@
   .scene-0 { align-items: flex-start; max-width: 1180px; }
   .scene-0 .scene-box { max-width: 610px; }
 
-  .scene-1 { align-items: flex-start; justify-content: flex-end; padding-bottom: 13svh; }
+  .scene-1 { align-items: flex-start; justify-content: center; }
   .scene-1 .scene-box { max-width: 540px; }
 
-  .scene-2 { align-items: flex-end; justify-content: center; text-align: left; }
-  .scene-2 .scene-box { max-width: 500px; }
+  .scene-2 { align-items: flex-start; justify-content: center; }
+  .scene-2 .scene-box { max-width: 540px; }
 
-  .scene-3 { align-items: center; justify-content: flex-end; padding-bottom: 11svh; text-align: center; }
-  .scene-3 .scene-box { max-width: 680px; }
+  .scene-3 { align-items: flex-start; justify-content: center; }
+  .scene-3 .scene-box { max-width: 540px; }
 
   .kicker {
     display: inline-flex; align-items: center; gap: 9px;
@@ -760,7 +758,7 @@
       padding-bottom: 7svh;
     }
     .scene-3 .scene-copy { margin-inline: 0; }
-    #story-track { height: 340svh; }
+    #story-track { height: 200svh; }
     .contact-links { grid-template-columns: 1fr; }
     .live-kpis { grid-template-columns: 1fr; }
     .live-kpi { border-inline-end: none; border-bottom: 1px solid var(--hairline); }
@@ -827,7 +825,7 @@
   .pf-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 2px; }
   /* ── Visual Systems Showcase Gallery ───────────────────────────── */
   .visual-band { border-top: 1px solid var(--hairline); }
-  .visual-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+  .visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
   .visual-card {
     background: var(--bg-elev); border: 1px solid var(--hairline-strong); border-radius: 12px;
     overflow: hidden; display: flex; flex-direction: column;
@@ -1376,33 +1374,48 @@
     <section class="band visual-band" id="gallery">
       <div class="wrap">
         <div class="band-head">
-          <div class="kicker"><span class="kicker-ring"></span>Live Edge Deployments</div>
-          <h2>Three distinct products, built to stay fast under pressure</h2>
-          <p class="band-sub">Each system has its own interface and runs live on Cloudflare Workers and D1.</p>
+          <div>
+            <div class="kicker"><span class="kicker-ring"></span>Selected Products</div>
+            <h2 class="band-title">Four flagship systems, designed to work under pressure</h2>
+            <p class="band-sub">Each system has its own interface, clear purpose, and live demo or open-source repo.</p>
+          </div>
         </div>
         <div class="visual-grid">
           <article class="visual-card">
             <div class="visual-media">
-              <img src="assets/hero-systems.jpg" alt="Distributed systems optical architecture" loading="lazy" />
+              <img src="assets/art-rahyab.jpg" alt="Minimalist dark-slate transit routing table with glowing fiber-optic arcs" loading="lazy" />
             </div>
             <div class="visual-body">
-              <div class="visual-kicker">Edge Fleet · 11 Workers · 5 D1 DBs</div>
-              <div class="visual-title">Cloudflare Production Fleet</div>
-              <div class="visual-desc">Multi-service Workers topology spanning transit telemetry, offline exams, AI chat relay, and payment verification with fail-closed admin gates.</div>
+              <div class="visual-kicker">Transit Routing · Live App</div>
+              <div class="visual-title">Rahyab Tehran Transit</div>
+              <div class="visual-desc">Live bus, BRT, and metro arrivals, arrive-by route planning, and fair multi-user meeting points across Tehran.</div>
               <div class="visual-links">
-                <a href="#dossier">Inspect dossiers</a>
-                <a href="https://github.com/Saman-ghorayshi" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://rahyab-tehran.charonam.workers.dev/" target="_blank" rel="noopener">Live App</a>
+                <a href="https://rahyab-tehran.charonam.workers.dev/map" target="_blank" rel="noopener">Transit Map</a>
               </div>
             </div>
           </article>
           <article class="visual-card">
             <div class="visual-media">
-              <img src="assets/project-konkur.jpg" alt="Konkur Offline exam sheets" loading="lazy" />
+              <img src="assets/art-shaerfa.jpg" alt="Matte obsidian slab beside brushed-brass Persian geometric astrolabe rings" loading="lazy" />
             </div>
             <div class="visual-body">
-              <div class="visual-kicker">Ed25519 · AES-256-GCM · Offline KaTeX</div>
+              <div class="visual-kicker">Applied AI · IUST Thesis</div>
+              <div class="visual-title">Shaer-Fa 9B</div>
+              <div class="visual-desc">Classical Persian poetry generation guided by deterministic meter, rhyme, and anti-copy verifiers with zero memorized lines.</div>
+              <div class="visual-links">
+                <a href="#research">Explore Results</a>
+              </div>
+            </div>
+          </article>
+          <article class="visual-card">
+            <div class="visual-media">
+              <img src="assets/project-konkur.jpg" alt="Konkur Offline exam runner" loading="lazy" />
+            </div>
+            <div class="visual-body">
+              <div class="visual-kicker">Offline PWA · WebCrypto</div>
               <div class="visual-title">Konkur Offline</div>
-              <div class="visual-desc">Shutdown-proof 4-option exam PWA with Commit-Reveal manifests, SMS Time-Lock decryption, ECDSA P-256 signing, and bundled KaTeX math.</div>
+              <div class="visual-desc">Exam runner that works without internet in the browser, with bundled math fonts, negative marking, and delayed sync.</div>
               <div class="visual-links">
                 <a href="https://konkur-bot.charonam.workers.dev/app" target="_blank" rel="noopener">Live PWA</a>
                 <a href="https://konkur-bot.charonam.workers.dev/studio" target="_blank" rel="noopener">Studio</a>
@@ -1411,15 +1424,15 @@
           </article>
           <article class="visual-card">
             <div class="visual-media">
-              <img src="assets/project-rahyab.jpg" alt="Rahyab Tehran real-time transit network map" loading="lazy" />
+              <img src="assets/hero-systems.jpg" alt="Distributed systems optical architecture" loading="lazy" />
             </div>
             <div class="visual-body">
-              <div class="visual-kicker">25 D1 Tables · Live BusETA · 296 Routes</div>
-              <div class="visual-title">Rahyab Tehran Transit</div>
-              <div class="visual-desc">Live bus, BRT, and metro arrival times with 3,773 indexed stops, 45s edge caching, fuzzy Persian station resolution, and bundled Leaflet routing maps.</div>
+              <div class="visual-kicker">Go · Cloudflare Workers</div>
+              <div class="visual-title">SONAR &amp; edge-gateway</div>
+              <div class="visual-desc">Multi-chain whale tracking portal across six blockchains alongside a Go reverse proxy built for intermittent WAN links.</div>
               <div class="visual-links">
-                <a href="https://rahyab-tehran.charonam.workers.dev/" target="_blank" rel="noopener">Live App</a>
-                <a href="https://rahyab-tehran.charonam.workers.dev/map" target="_blank" rel="noopener">Transit Map</a>
+                <a href="https://saman-ghorayshi.github.io/whalesignal/" target="_blank" rel="noopener">SONAR Portal</a>
+                <a href="https://saman-ghorayshi.github.io/edge-gateway/" target="_blank" rel="noopener">Go Gateway Docs</a>
               </div>
             </div>
           </article>
@@ -1587,7 +1600,7 @@
     applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
-  // ── 2. Cinematic Scroll Story Engine (Inspired by MotionSites Ambrel) ─
+  // ── 2. True 3D Scroll-Rotating Gyroscope & Faceted Polyhedron ──────
   const track = document.getElementById("story-track");
   const canvas = document.getElementById("filament-canvas");
   const ctx = canvas.getContext("2d");
@@ -1596,46 +1609,72 @@
   const progressLine = document.getElementById("progressLine");
   const chapterRail = document.getElementById("chapterRail");
 
-  // Deterministic pseudo-random for reproducible art geometry
-  function mulberry32(a) {
-    return () => {
-      a |= 0; a = (a + 0x6D2B79F5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  const rng = mulberry32(20261226);
-
-  const STRAND_COUNT = 96;
-  const strands = Array.from({ length: STRAND_COUNT }, (_, i) => {
-    const u = i / (STRAND_COUNT - 1);
-    return {
-      u,
-      lane: (u - 0.5) * 2,
-      jitterAmp: 0.45 + rng() * 1.15,
-      freq: 2.2 + rng() * 3.4,
-      phase: rng() * Math.PI * 2,
-      speed: 0.7 + rng() * 1.1,
-      weight: 0.55 + rng() * 0.95,
-      bright: 0.32 + rng() * 0.68,
-      chainIdx: i % 6,
-      beamIdx: i % 4, // 0,1,2 rejected BoN4 beams; 3 = verified winner
-      isRetry: i % 3 === 0,
-      depth: rng(),
-    };
+  // Build exact regular icosahedron geometry (12 vertices, 20 triangular faces)
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const RAW_VERTS = [
+    [-1,  PHI, 0], [ 1,  PHI, 0], [-1, -PHI, 0], [ 1, -PHI, 0],
+    [ 0, -1,  PHI], [ 0,  1,  PHI], [ 0, -1, -PHI], [ 0,  1, -PHI],
+    [ PHI, 0, -1], [ PHI, 0,  1], [-PHI, 0, -1], [-PHI, 0,  1],
+  ].map(([x, y, z]) => {
+    const l = Math.hypot(x, y, z);
+    return [x / l, y / l, z / l];
+  });
+  const ICO_FACES = [
+    [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
+    [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+    [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
+    [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1],
+  ].map((idx) => {
+    const [a, b, c] = idx.map((i) => RAW_VERTS[i]);
+    const cx = (a[0] + b[0] + c[0]) / 3;
+    const cy = (a[1] + b[1] + c[1]) / 3;
+    const cz = (a[2] + b[2] + c[2]) / 3;
+    const cl = Math.hypot(cx, cy, cz);
+    return { idx, verts: [a, b, c], normal: [cx / cl, cy / cl, cz / cl] };
   });
 
-  // Calibrated Aruz quantitative pattern (— = long, ∪ = short) for Chapter 02
-  const ARUZ_PATTERN = [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1];
-  const CHAINS = ["BTC", "ETH", "SOL", "TRON", "BSC", "BASE"];
+  // Precompute 3 orthogonal gimbal ring polylines + 6 satellite orbiters
+  const RING_SEGS = 72;
+  function makeRing(axis, radius) {
+    const pts = [];
+    for (let i = 0; i <= RING_SEGS; i++) {
+      const a = (i / RING_SEGS) * Math.PI * 2;
+      const c = Math.cos(a) * radius, s = Math.sin(a) * radius;
+      if (axis === "xy") pts.push([c, s, 0]);
+      else if (axis === "xz") pts.push([c, 0, s]);
+      else pts.push([0, c, s]);
+    }
+    return pts;
+  }
+  const GIMBAL_RINGS = [
+    { pts: makeRing("xy", 1.48), speed: [0.35, 0.25, 0.15], width: 1.35, dashed: false },
+    { pts: makeRing("xz", 1.72), speed: [-0.28, 0.42, -0.18], width: 1.0, dashed: true },
+    { pts: makeRing("yz", 1.94), speed: [0.18, -0.32, 0.40], width: 0.9, dashed: false },
+  ];
+  const SATELLITES = Array.from({ length: 6 }, (_, i) => ({
+    angle: (i / 6) * Math.PI * 2,
+    tilt: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.16),
+    radius: 2.08 + (i % 2) * 0.14,
+  }));
+
+  function rotVec(v, rx, ry, rz) {
+    let [x, y, z] = v;
+    const cy = Math.cos(ry), sy = Math.sin(ry);
+    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+    x = x1; z = z1;
+    const cx = Math.cos(rx), sx = Math.sin(rx);
+    const y1 = y * cx - z * sx, z2 = y * sx + z * cx;
+    y = y1; z = z2;
+    const cz = Math.cos(rz), sz = Math.sin(rz);
+    return [x * cz - y * sz, x * sz + y * cz, z];
+  }
 
   let W = 0, H = 0, dpr = 1;
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     W = Math.max(1, rect.width);
     H = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1643,46 +1682,30 @@
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas, { passive: true });
 
-  // Piecewise-linear story time τ(s): flat on reading beats, crisp between
-  const TAU_KEYS = [
-    [0.00, 0.00], [0.16, 0.12], [0.28, 0.95], [0.46, 1.08],
-    [0.58, 1.95], [0.74, 2.08], [0.86, 2.95], [1.00, 3.15],
-  ];
-  function mapTau(s) {
-    if (s <= 0) return 0;
-    if (s >= 1) return 3.15;
-    for (let i = 1; i < TAU_KEYS.length; i++) {
-      const [s0, t0] = TAU_KEYS[i - 1];
-      const [s1, t1] = TAU_KEYS[i];
-      if (s <= s1) return t0 + ((s - s0) / (s1 - s0)) * (t1 - t0);
-    }
-    return 3.15;
-  }
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function smoothstep(a, b, x) {
     const t = clamp01((x - a) / (b - a));
     return t * t * (3 - 2 * t);
   }
   function lerp(a, b, t) { return a + (b - a) * t; }
+  function mapTau(s) { return s; }
 
-  // Scene visibility windows over raw scroll fraction s in [0, 1]
-  // Crisp non-muddying handoffs with wide 100%-opacity reading plateaus
   const WINDOWS = [
-    { in0: -0.1, in1: 0.0,  out0: 0.17, out1: 0.24 }, // 0 Opening (0.00..0.17)
-    { in0: 0.24, in1: 0.31, out0: 0.46, out1: 0.53 }, // 1 Production (0.31..0.46)
-    { in0: 0.53, in1: 0.60, out0: 0.74, out1: 0.80 }, // 2 Research (0.60..0.74)
-    { in0: 0.80, in1: 0.87, out0: 1.05, out1: 1.20 }, // 3 Edge & QA (0.87..1.00)
+    { in0: -0.1, in1: 0.0,  out0: 0.17, out1: 0.24 },
+    { in0: 0.24, in1: 0.31, out0: 0.46, out1: 0.53 },
+    { in0: 0.53, in1: 0.60, out0: 0.74, out1: 0.80 },
+    { in0: 0.80, in1: 0.87, out0: 1.05, out1: 1.20 },
   ];
 
   let sSm = 0;
   let lastTs = performance.now();
   let stageVisible = true;
-  let pointerX = 0, pointerY = 0;
+  let ptrTargetX = 0, ptrTargetY = 0, ptrX = 0, ptrY = 0;
 
   if (!reducedMotion) {
     window.addEventListener("pointermove", (e) => {
-      pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      ptrTargetX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      ptrTargetY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
     }, { passive: true });
   }
 
@@ -1692,7 +1715,6 @@
   }, { threshold: 0.01 });
   stageObserver.observe(track);
 
-  // Chapter rail navigation
   chapDots.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.jump;
@@ -1707,374 +1729,174 @@
     });
   });
 
-  function drawStage(tau, timeSec) {
+  function drawStage(s, timeSec) {
     const isLight = root.getAttribute("data-theme") === "light";
+    const isRtl = root.getAttribute("dir") === "rtl";
+    const isNarrow = W < 680;
     ctx.clearRect(0, 0, W, H);
 
-    // Chapter morph weights: 0=Signal Gate, 1=CAS Lock, 2=Aruz BoN-4, 3=6-Chain Mesh
-    const b01 = smoothstep(0.15, 0.95, tau);
-    const b12 = smoothstep(1.12, 1.95, tau);
-    const b23 = smoothstep(2.12, 2.95, tau);
+    // Smooth critically-damped pointer tilt
+    ptrX += (ptrTargetX - ptrX) * 0.08;
+    ptrY += (ptrTargetY - ptrY) * 0.08;
 
-    const w0 = 1 - b01;
-    const w1 = b01 * (1 - b12);
-    const w2 = b12 * (1 - b23);
-    const w3 = b23;
+    // Anchor sculpture opposite copy (LTR -> right, RTL -> left, mobile -> upper center)
+    const cx = isNarrow ? W * 0.50 : W * (isRtl ? 0.27 : 0.73);
+    const cy = isNarrow ? H * 0.26 : H * 0.50;
+    const scale = isNarrow ? Math.min(W, H) * 0.20 : Math.min(W, H) * 0.22;
+    const fov = 4.6;
 
-    const isNarrow = W < 680;
-    const minDim = Math.min(W, H);
+    const explode = smoothstep(0.14, 0.88, s) * 0.36;
+    const rx = 0.42 + s * Math.PI * 1.45 + ptrY * 0.42 + Math.sin(timeSec * 0.45) * 0.06;
+    const ry = -0.35 + s * Math.PI * 2.8 + timeSec * 0.20 + ptrX * 0.62;
+    const rz = s * Math.PI * 0.75 + timeSec * 0.05;
 
-    // Subtle focal radial illumination tracking each mechanism's center of gravity
-    const f0x = isNarrow ? W * 0.54 : W * 0.72, f0y = isNarrow ? H * 0.27 : H * 0.50;
-    const f1x = isNarrow ? W * 0.50 : W * 0.72, f1y = isNarrow ? H * 0.28 : H * 0.48;
-    const f2x = isNarrow ? W * 0.50 : W * 0.27, f2y = isNarrow ? H * 0.27 : H * 0.50;
-    const f3x = W * 0.50,                       f3y = isNarrow ? H * 0.26 : H * 0.31;
+    const proj = (p) => {
+      const z = p[2];
+      const k = fov / (fov - z * 0.52);
+      return [cx + p[0] * scale * k, cy + p[1] * scale * k, z, k];
+    };
 
-    const fx = f0x * w0 + f1x * w1 + f2x * w2 + f3x * w3;
-    const fy = f0y * w0 + f1y * w1 + f2y * w2 + f3y * w3;
-
-    const glow = ctx.createRadialGradient(fx, fy, 10, fx, fy, minDim * 0.48);
+    // Ambient volumetric halo behind 3D sculpture
+    const halo = ctx.createRadialGradient(cx, cy, scale * 0.15, cx, cy, scale * 2.55);
     if (isLight) {
-      glow.addColorStop(0, "rgba(29, 78, 216, 0.14)");
-      glow.addColorStop(0.55, "rgba(2, 132, 199, 0.05)");
-      glow.addColorStop(1, "rgba(248, 250, 252, 0)");
+      halo.addColorStop(0, "rgba(29, 78, 216, 0.15)");
+      halo.addColorStop(0.55, "rgba(59, 130, 246, 0.05)");
+      halo.addColorStop(1, "rgba(248, 250, 252, 0)");
     } else {
-      glow.addColorStop(0, "rgba(56, 189, 248, 0.16)");
-      glow.addColorStop(0.5, "rgba(99, 102, 241, 0.07)");
-      glow.addColorStop(1, "rgba(8, 12, 20, 0)");
+      halo.addColorStop(0, "rgba(56, 189, 248, 0.20)");
+      halo.addColorStop(0.5, "rgba(99, 102, 241, 0.08)");
+      halo.addColorStop(1, "rgba(8, 12, 20, 0)");
     }
-    ctx.fillStyle = glow;
+    ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
 
-    // Theme-aware architectural colors
-    const inkStroke = (a) => isLight ? `rgba(29, 78, 216, ${a.toFixed(3)})` : `rgba(56, 189, 248, ${a.toFixed(3)})`;
-    const hiStroke  = (a) => isLight ? `rgba(30, 64, 175, ${a.toFixed(3)})`  : `rgba(186, 230, 253, ${a.toFixed(3)})`;
-    const mutedLine = (a) => isLight ? `rgba(71, 85, 105, ${a.toFixed(3)})`  : `rgba(148, 163, 184, ${a.toFixed(3)})`;
-    const okStroke  = (a) => isLight ? `rgba(5, 150, 105, ${a.toFixed(3)})` : `rgba(52, 211, 153, ${a.toFixed(3)})`;
-    const badStroke = (a) => isLight ? `rgba(185, 28, 28, ${a.toFixed(3)})` : `rgba(248, 113, 113, ${a.toFixed(3)})`;
+    // Draw 3 calibrated 3D gimbal rings
+    GIMBAL_RINGS.forEach((ring, ri) => {
+      const expand = 1 + explode * (0.28 + ri * 0.18);
+      const grx = rx * ring.speed[0] * 1.8 + ri * 0.55 + timeSec * 0.14 * (ri % 2 ? -1 : 1);
+      const gry = ry * 0.55 + ring.speed[1] * 1.4 + ri * 0.75;
+      const grz = rz * 0.6 + ring.speed[2] * 1.2;
 
-    // Mechanism geometry anchors
-    // ── M0: Signal-to-Noise Gate (right -> left across vertical Invariant Meridian)
-    const m0Right = W * 1.01;
-    const m0Left  = W * (isNarrow ? 0.08 : 0.48);
-    const m0Gate  = lerp(m0Left, m0Right, 0.34);
-    const m0SpanY = H * (isNarrow ? 0.34 : 0.56);
-    const m0MidY  = isNarrow ? H * 0.27 : H * 0.52;
+      ctx.save();
+      ctx.beginPath();
+      if (ring.dashed) ctx.setLineDash([4, 6]);
+      ring.pts.forEach((raw, idx) => {
+        const pr = proj(rotVec([raw[0] * expand, raw[1] * expand, raw[2] * expand], grx, gry, grz));
+        if (idx === 0) ctx.moveTo(pr[0], pr[1]);
+        else ctx.lineTo(pr[0], pr[1]);
+      });
+      ctx.lineWidth = ring.width;
+      ctx.strokeStyle = isLight
+        ? `rgba(29, 78, 216, ${(0.28 - ri * 0.05).toFixed(2)})`
+        : `rgba(186, 230, 253, ${(0.34 - ri * 0.06).toFixed(2)})`;
+      ctx.stroke();
 
-    // ── M1: Atomic CAS / FOR UPDATE Transaction Pipeline (right half)
-    const m1Left  = W * (isNarrow ? 0.08 : 0.49);
-    const m1Right = W * (isNarrow ? 0.92 : 0.94);
-    const m1GateX = lerp(m1Left, m1Right, 0.46);
-    const m1MidY  = isNarrow ? H * 0.28 : H * 0.48;
-    const m1SpanY = minDim * (isNarrow ? 0.22 : 0.26);
-
-    // ── M2: Shaer-Fa 9B Aruz Cadence Grid + Best-of-4 Filter (left half)
-    const m2Left  = W * (isNarrow ? 0.08 : 0.05);
-    const m2Right = W * (isNarrow ? 0.92 : 0.47);
-    const m2GateX = lerp(m2Left, m2Right, 0.64);
-    const m2MidY  = isNarrow ? H * 0.26 : H * 0.50;
-    const m2SpanY = minDim * (isNarrow ? 0.20 : 0.26);
-
-    // ── M3: Directed 6-Chain & Failover Topology (upper center, strictly above Chapter 03 copy)
-    const m3Cx = W * 0.50;
-    const m3Cy = isNarrow ? H * 0.26 : H * 0.30;
-    const m3Rx = isNarrow ? W * 0.38 : Math.min(W * 0.32, 410);
-    const m3Ry = isNarrow ? H * 0.14 : Math.min(H * 0.21, 185);
-    const chainCoords = CHAINS.map((name, idx) => {
-      const ang = (idx / CHAINS.length) * Math.PI * 2 - Math.PI / 2 + Math.PI / 6;
-      return {
-        name,
-        x: m3Cx + Math.cos(ang) * m3Rx,
-        y: m3Cy + Math.sin(ang) * m3Ry,
-      };
+      // Subtle calibration tick marks on outermost ring
+      if (ri === 0) {
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1;
+        for (let t = 0; t < RING_SEGS; t += 6) {
+          const rA = ring.pts[t];
+          const p1 = proj(rotVec([rA[0] * expand, rA[1] * expand, rA[2] * expand], grx, gry, grz));
+          const p2 = proj(rotVec([rA[0] * (expand + 0.07), rA[1] * (expand + 0.07), rA[2] * (expand + 0.07)], grx, gry, grz));
+          ctx.beginPath();
+          ctx.moveTo(p1[0], p1[1]);
+          ctx.lineTo(p2[0], p2[1]);
+          ctx.strokeStyle = isLight ? "rgba(29, 78, 216, 0.35)" : "rgba(56, 189, 248, 0.45)";
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
     });
 
-    // Subtle calibrated drafting backdrop lines (mechanism-specific, zero clutter)
-    ctx.save();
-    if (w0 > 0.04) {
-      // Vertical Invariant Meridian + calibrated ruler ticks
-      ctx.strokeStyle = hiStroke(0.32 * w0);
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 5]);
-      ctx.beginPath();
-      ctx.moveTo(m0Gate, m0MidY - m0SpanY * 0.56);
-      ctx.lineTo(m0Gate, m0MidY + m0SpanY * 0.56);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      for (let t = -4; t <= 4; t++) {
-        const ty = m0MidY + (t / 4) * m0SpanY * 0.5;
-        ctx.strokeStyle = inkStroke(0.24 * w0);
-        ctx.beginPath();
-        ctx.moveTo(m0Gate - 5, ty);
-        ctx.lineTo(m0Gate + 5, ty);
-        ctx.stroke();
-      }
-      if (!isNarrow) {
-        ctx.font = '500 9.5px "JetBrains Mono", ui-monospace, monospace';
-        ctx.textAlign = "left";
-        ctx.fillStyle = hiStroke(0.62 * w0);
-        ctx.fillText("INVARIANT MERIDIAN", m0Gate + 8, m0MidY - m0SpanY * 0.53);
-        ctx.fillStyle = mutedLine(0.55 * w0);
-        ctx.fillText("RAW PACKET LOSS / JITTER →", lerp(m0Gate, m0Right, 0.34), m0MidY + m0SpanY * 0.56);
-      }
+    // Subtle luminous inner core exposed as outer shell explodes on scroll
+    const corePulse = 0.85 + 0.15 * Math.sin(timeSec * 2.1);
+    const coreR = scale * (0.28 + explode * 0.42) * corePulse;
+    const coreGlow = ctx.createRadialGradient(cx, cy, 1, cx, cy, coreR * 1.4);
+    if (isLight) {
+      coreGlow.addColorStop(0, "rgba(29, 78, 216, 0.55)");
+      coreGlow.addColorStop(0.55, "rgba(59, 130, 246, 0.14)");
+      coreGlow.addColorStop(1, "rgba(29, 78, 216, 0)");
+    } else {
+      coreGlow.addColorStop(0, "rgba(186, 230, 253, 0.78)");
+      coreGlow.addColorStop(0.5, "rgba(56, 189, 248, 0.22)");
+      coreGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
     }
+    ctx.fillStyle = coreGlow;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 1.4, 0, Math.PI * 2);
+    ctx.fill();
 
-    if (w1 > 0.04) {
-      // Atomic CAS Lock Chamber Box + Rails Schematic
-      const boxW = (m1Right - m1Left) * 0.24;
-      const boxH = m1SpanY * 0.86;
-      ctx.strokeStyle = hiStroke(0.38 * w1);
-      ctx.lineWidth = 1.1;
-      ctx.strokeRect(m1GateX - boxW * 0.5, m1MidY - boxH * 0.5, boxW, boxH);
-      // Corner L-ticks on Lock Chamber
-      const bx0 = m1GateX - boxW * 0.5, by0 = m1MidY - boxH * 0.5;
-      ctx.fillStyle = inkStroke(0.06 * w1);
-      ctx.fillRect(bx0, by0, boxW, boxH);
+    // Directional studio lighting vector
+    const L = [-0.45, -0.58, 0.68];
+    const Llen = Math.hypot(L[0], L[1], L[2]);
+    L[0] /= Llen; L[1] /= Llen; L[2] /= Llen;
 
-      // Animated lock bar pulse
-      const lockPulse = 0.5 + 0.5 * Math.sin(timeSec * 2.4);
-      ctx.strokeStyle = okStroke((0.28 + 0.25 * lockPulse) * w1);
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(m1GateX, by0 + 10);
-      ctx.lineTo(m1GateX, by0 + boxH - 10);
-      ctx.stroke();
-
-      ctx.font = `500 ${isNarrow ? 8.5 : 10}px "JetBrains Mono", ui-monospace, monospace`;
-      ctx.textAlign = "center";
-      ctx.fillStyle = hiStroke(0.82 * w1);
-      ctx.fillText("CAS v2 · FOR UPDATE", m1GateX, by0 - 10);
-      ctx.textAlign = "left";
-      ctx.fillStyle = okStroke(0.75 * w1);
-      ctx.fillText("TX #1 → COMMIT (140ms)", m1GateX + boxW * 0.62, m1MidY - m1SpanY * 0.28);
-      ctx.fillStyle = mutedLine(0.72 * w1);
-      ctx.fillText("RETRY #2 → IDEMPOTENT NO-OP", m1GateX + boxW * 0.56, m1MidY + m1SpanY * 0.72);
-      ctx.fillStyle = badStroke(0.68 * w1);
-      ctx.fillText("TIMEOUT RETRY", m1Left, m1MidY + m1SpanY * 0.46);
-    }
-
-    if (w2 > 0.04) {
-      // Classical Persian Aruz Meter Cadence Bars (— ∪ — — | — ∪ — — | — ∪ —)
-      const slotW = (m2Right - m2Left) / ARUZ_PATTERN.length;
-      const barY = m2MidY - m2SpanY * 0.72;
-      ctx.font = `500 ${isNarrow ? 8.5 : 9.5}px "JetBrains Mono", ui-monospace, monospace`;
-      ctx.textAlign = "left";
-      ctx.fillStyle = hiStroke(0.75 * w2);
-      ctx.fillText("ARUZ CADENCE · — ∪ — — | — ∪ — — | — ∪ —", m2Left, barY - 14);
-
-      ARUZ_PATTERN.forEach((isLong, idx) => {
-        const sx = m2Left + idx * slotW + slotW * 0.14;
-        const sw = slotW * (isLong ? 0.72 : 0.34);
-        ctx.strokeStyle = inkStroke((isLong ? 0.45 : 0.32) * w2);
-        ctx.lineWidth = isLong ? 2.2 : 1.4;
-        ctx.beginPath();
-        if (isLong) {
-          ctx.moveTo(sx, barY);
-          ctx.lineTo(sx + sw, barY);
-        } else {
-          ctx.arc(sx + sw * 0.65, barY - 2, sw * 0.55, 0.15 * Math.PI, 0.85 * Math.PI);
-        }
-        ctx.stroke();
-
-        // Faint vertical syllable guide hairlines
-        ctx.strokeStyle = inkStroke(0.08 * w2);
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.moveTo(sx + sw * 0.5, barY + 8);
-        ctx.lineTo(sx + sw * 0.5, m2MidY + m2SpanY * 0.62);
-        ctx.stroke();
+    // Transform, depth-sort, and shade all 20 faceted icosahedron plates
+    const drawFaces = ICO_FACES.map((f) => {
+      const nRot = rotVec(f.normal, rx, ry, rz);
+      const offset = explode * 0.92;
+      const pts = f.verts.map((v) => {
+        const rv = rotVec([v[0] + f.normal[0] * offset, v[1] + f.normal[1] * offset, v[2] + f.normal[2] * offset], rx, ry, rz);
+        return proj(rv);
       });
+      const avgZ = (pts[0][2] + pts[1][2] + pts[2][2]) / 3;
+      return { pts, nRot, avgZ };
+    }).sort((a, b) => a.avgZ - b.avgZ);
 
-      // Verifier Gate vertical reticle
-      ctx.strokeStyle = hiStroke(0.45 * w2);
-      ctx.lineWidth = 1.1;
-      ctx.setLineDash([3, 4]);
+    drawFaces.forEach(({ pts, nRot }) => {
+      // Backface dimming (translucent smoked-glass back plates when exploded)
+      const isFront = nRot[2] > -0.05;
+      if (!isFront && explode < 0.04) return;
+
+      const diff = Math.max(0, nRot[0] * L[0] + nRot[1] * L[1] + nRot[2] * L[2]);
+      const rim = Math.pow(1 - Math.max(0, nRot[2]), 2.2);
+      const spec = Math.pow(Math.max(0, nRot[2] * 0.8 + diff * 0.35), 10);
+
       ctx.beginPath();
-      ctx.moveTo(m2GateX, barY + 6);
-      ctx.lineTo(m2GateX, m2MidY + m2SpanY * 0.68);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[1][0], pts[1][1]);
+      ctx.lineTo(pts[2][0], pts[2][1]);
+      ctx.closePath();
 
-      ctx.textAlign = "center";
-      ctx.fillStyle = hiStroke(0.84 * w2);
-      ctx.fillText("ARUZ DP · 5ms + LEXICON", m2GateX, m2MidY + m2SpanY * 0.82);
-      ctx.textAlign = "right";
-      ctx.fillStyle = okStroke(0.88 * w2);
-      ctx.fillText("BoN-4 WINNER · 0.982", m2Right, m2MidY - m2SpanY * 0.30);
-      ctx.fillStyle = mutedLine(0.68 * w2);
-      ctx.fillText("3 OFF-METER PRUNED", m2GateX - 10, m2MidY + m2SpanY * 0.56);
-    }
-
-    if (w3 > 0.04) {
-      // Directed 6-Chain Outer & Failover Rings (nodes drawn AFTER strands for crisp foreground legibility)
-      ctx.strokeStyle = inkStroke(0.24 * w3);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.ellipse(m3Cx, m3Cy, m3Rx, m3Ry, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = okStroke(0.32 * w3);
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.ellipse(m3Cx, m3Cy, m3Rx * 0.42, m3Ry * 0.42, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-    ctx.restore();
-
-    // ── Evaluate & Morph All 96 Continuous Signal Traces Across All 4 Mechanisms ─
-    ctx.save();
-    ctx.globalCompositeOperation = isLight ? "source-over" : "lighter";
-    const SEGS = 36;
-
-    for (let i = 0; i < STRAND_COUNT; i++) {
-      const st = strands[i];
-      ctx.beginPath();
-      let tipX = 0, tipY = 0;
-
-      // Packet pulse phase along the trace
-      const pulsePos = ((timeSec * (0.28 + st.speed * 0.14) + st.u * 1.7) % 1);
-      let pxPulse = 0, pyPulse = 0;
-
-      for (let k = 0; k <= SEGS; k++) {
-        const f = k / SEGS;
-
-        // ── State 0: Raw jitter on right -> dampened laminar signal past Invariant Meridian
-        const x0 = lerp(m0Right, m0Left, f) + pointerX * 10 * st.depth;
-        const pastGate = smoothstep(0.56, 0.72, f);
-        const rawNoise = (
-          Math.sin(f * st.freq * 7.2 - timeSec * st.speed * 2.4 + st.phase) * 0.65 +
-          Math.sin(f * 19.0 + st.phase * 2.1 - timeSec * 4.2) * 0.35
-        ) * (1 - pastGate) * 26 * st.jitterAmp;
-        const fanSpread = st.lane * m0SpanY * 0.5 * lerp(1.0, 0.58, pastGate);
-        const y0 = m0MidY + fanSpread + rawNoise + pointerY * 8 * st.depth;
-
-        // ── State 1: CAS Lock & Retry Deflection Pipeline
-        const x1 = lerp(m1Left, m1Right, f) + pointerX * 8 * st.depth;
-        const gatePass = smoothstep(0.42, 0.62, f);
-        let y1;
-        if (!st.isRetry) {
-          // Primary TX #1: converges tightly through CAS chamber -> laminar commit rail
-          const entryY = m1MidY - m1SpanY * 0.35 + st.lane * 16;
-          const commitY = m1MidY - m1SpanY * 0.14 + st.lane * 7;
-          y1 = lerp(entryY, commitY, gatePass) + Math.sin(f * 8 - timeSec * 2 + st.phase) * 1.4;
-        } else {
-          // Duplicate Retry #2: approaches lock, cleanly deflects downward into Idempotent No-Op
-          const retryIn = m1MidY + m1SpanY * 0.32 + st.lane * 14;
-          const deflected = m1MidY + m1SpanY * 0.64 + st.lane * 10;
-          y1 = lerp(retryIn, deflected, gatePass) + Math.sin(f * 10 - timeSec * 1.5 + st.phase) * (1 - gatePass) * 4;
-        }
-        y1 += pointerY * 6 * st.depth;
-
-        // ── State 2: Shaer-Fa 9B Aruz Cadence + BoN-4 Candidate Beams
-        const isWinner = st.beamIdx === 3;
-        const fClamped = isWinner ? f : Math.min(f, 0.64 + (st.beamIdx * 0.02));
-        const x2 = lerp(m2Left, m2Right, fClamped) + pointerX * 8 * st.depth;
-        // Exact Aruz prosodic wave matching ARUZ_PATTERN crests
-        const slotPos = fClamped * (ARUZ_PATTERN.length - 1);
-        const sIdx = Math.min(ARUZ_PATTERN.length - 1, Math.floor(slotPos));
-        const sFrac = slotPos - sIdx;
-        const crestH = ARUZ_PATTERN[sIdx] ? -18 : -6;
-        const aruzWave = Math.sin(sFrac * Math.PI) * crestH;
-        let y2;
-        if (isWinner) {
-          y2 = m2MidY - m2SpanY * 0.08 + aruzWave + (st.u - 0.5) * 10;
-        } else {
-          // 3 Off-meter / OOV candidates drift away before hitting Verifier Gate
-          const drift = (st.beamIdx - 1) * m2SpanY * 0.28 + Math.sin(fClamped * 9 + st.phase + timeSec * 0.9) * 14 * fClamped;
-          y2 = m2MidY + m2SpanY * 0.14 + drift + (st.u - 0.5) * 8;
-        }
-        y2 += pointerY * 6 * st.depth;
-
-        // ── State 3: Directed 6-Chain Curved Ingress Arcs -> Central Edge Hub
-        const ch = chainCoords[st.chainIdx];
-        const midAngle = Math.atan2(ch.y - m3Cy, ch.x - m3Cx) + (st.lane * 0.38);
-        const ctrlR = 0.54;
-        const ctrlX = m3Cx + Math.cos(midAngle) * m3Rx * ctrlR;
-        const ctrlY = m3Cy + Math.sin(midAngle) * m3Ry * ctrlR;
-        const inv = 1 - f;
-        const x3 = inv * inv * ch.x + 2 * inv * f * ctrlX + f * f * m3Cx + pointerX * 6 * f;
-        const y3 = inv * inv * ch.y + 2 * inv * f * ctrlY + f * f * m3Cy + pointerY * 5 * f;
-
-        // Continuous weighted blend across all 4 mechanisms
-        const xa = lerp(x0, x1, b01);
-        const ya = lerp(y0, y1, b01);
-        const xb = lerp(xa, x2, b12);
-        const yb = lerp(ya, y2, b12);
-        const x  = lerp(xb, x3, b23);
-        const y  = lerp(yb, y3, b23);
-
-        if (k === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-        if (k === SEGS) { tipX = x; tipY = y; }
-        if (Math.abs(f - pulsePos) <= 0.5 / SEGS) { pxPulse = x; pyPulse = y; }
-      }
-
-      // Highlight semantic winners (Commit TX #1, BoN-4 winner) and quiet down pruned/deflected traces
-      let emphasis = st.bright;
-      if (w1 > 0.3 && st.isRetry) emphasis *= 0.42;
-      if (w2 > 0.3 && st.beamIdx !== 3) emphasis *= 0.34;
-      if (w2 > 0.3 && st.beamIdx === 3) emphasis = Math.min(1, emphasis * 1.45);
-
-      const alphaBase = (isLight ? 0.14 : 0.12) + emphasis * (isLight ? 0.24 : 0.28);
-      ctx.lineWidth = st.weight * (w2 > 0.3 && st.beamIdx === 3 ? 1.25 : 0.95);
-      if (w2 > 0.45 && st.beamIdx === 3) {
-        ctx.strokeStyle = hiStroke(alphaBase * 1.15);
-      } else if (w1 > 0.45 && st.isRetry) {
-        ctx.strokeStyle = mutedLine(alphaBase * 0.9);
+      if (isLight) {
+        const shade = Math.round(238 - diff * 36 - (isFront ? 0 : 18));
+        const blue = Math.round(248 - diff * 18);
+        const alpha = isFront ? (0.78 + diff * 0.16) : 0.24;
+        ctx.fillStyle = `rgba(${shade - 10}, ${shade}, ${blue}, ${alpha.toFixed(2)})`;
+        ctx.fill();
+        ctx.lineWidth = isFront ? 1.1 : 0.65;
+        ctx.strokeStyle = isFront
+          ? `rgba(29, 78, 216, ${(0.22 + rim * 0.42).toFixed(2)})`
+          : "rgba(100, 116, 139, 0.2)";
+        ctx.stroke();
       } else {
-        ctx.strokeStyle = emphasis > 0.72 ? hiStroke(alphaBase) : inkStroke(alphaBase);
-      }
-      ctx.stroke();
-
-      // Traveling signal packet bead (sparsely on every 3rd strand for crisp clarity)
-      if (i % 3 === 0 && pxPulse !== 0) {
-        const isHot = (w2 > 0.4 && st.beamIdx === 3) || (w1 > 0.4 && !st.isRetry) || w3 > 0.4 || w0 > 0.4;
-        ctx.fillStyle = isHot ? hiStroke(isLight ? 0.65 : 0.82) : mutedLine(0.38);
-        ctx.beginPath();
-        ctx.arc(pxPulse, pyPulse, isHot ? 2.1 : 1.3, 0, Math.PI * 2);
+        const r = Math.round(14 + diff * 46 + spec * 72);
+        const g = Math.round(24 + diff * 68 + spec * 88);
+        const b = Math.round(42 + diff * 96 + rim * 55 + spec * 90);
+        const alpha = isFront ? (0.72 + diff * 0.20) : 0.22;
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
         ctx.fill();
-      }
-    }
-    ctx.restore();
-
-    // Foreground Scene 3 Hub & 6-Chain Nodes (drawn cleanly ABOVE strands for razor-sharp labels)
-    if (w3 > 0.08) {
-      ctx.save();
-      const hubR = isNarrow ? 23 : 29;
-      ctx.fillStyle = isLight ? `rgba(245,241,232,${(0.98 * w3).toFixed(3)})` : `rgba(11,9,7,${(0.98 * w3).toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(m3Cx, m3Cy, hubR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = hiStroke(0.78 * w3);
-      ctx.lineWidth = 1.3;
-      ctx.stroke();
-
-      ctx.font = `600 ${isNarrow ? 8 : 9.2}px "JetBrains Mono", ui-monospace, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = hiStroke(0.96 * w3);
-      ctx.fillText("EDGE", m3Cx, m3Cy - 5);
-      ctx.fillStyle = mutedLine(0.86 * w3);
-      ctx.fillText("DEDUP", m3Cx, m3Cy + 7);
-
-      chainCoords.forEach((c) => {
-        ctx.fillStyle = isLight ? `rgba(245,241,232,${(0.98 * w3).toFixed(3)})` : `rgba(11,9,7,${(0.98 * w3).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, isNarrow ? 15 : 19, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = hiStroke(0.68 * w3);
-        ctx.lineWidth = 1.15;
+        ctx.lineWidth = isFront ? 1.05 : 0.6;
+        ctx.strokeStyle = isFront
+          ? `rgba(186, 230, 253, ${(0.18 + rim * 0.46).toFixed(2)})`
+          : "rgba(56, 189, 248, 0.16)";
         ctx.stroke();
+      }
+    });
 
-        ctx.font = `600 ${isNarrow ? 8 : 9.6}px "JetBrains Mono", ui-monospace, monospace`;
-        ctx.fillStyle = hiStroke(0.95 * w3);
-        ctx.fillText(c.name, c.x, c.y);
-      });
-      ctx.restore();
-    }
+    // 6 orbiting metallic satellite nodes
+    SATELLITES.forEach((sat, idx) => {
+      const a = sat.angle + s * Math.PI * 2.2 + timeSec * 0.28;
+      const rr = sat.radius * (1 + explode * 0.26);
+      const raw = [Math.cos(a) * rr, Math.sin(a) * rr * Math.sin(sat.tilt), Math.sin(a) * rr * Math.cos(sat.tilt)];
+      const p = proj(rotVec(raw, rx * 0.4, ry * 0.3, 0));
+      const nr = Math.max(1.8, (idx % 2 === 0 ? 3.8 : 2.8) * p[3]);
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], nr, 0, Math.PI * 2);
+      ctx.fillStyle = isLight ? "rgba(29, 78, 216, 0.85)" : "rgba(186, 230, 253, 0.92)";
+      ctx.fill();
+    });
   }
 
   const storyStage = document.getElementById("story-stage");
@@ -2534,9 +2356,21 @@
     [".filter-btn[data-filter='ai']", "هوش مصنوعی"],
     [".filter-btn[data-filter='security']", "امنیت و وب۳"],
     [".filter-btn[data-filter='hardware']", "ابزار و سخت‌افزار"],
-    ["#gallery .kicker", '<span class="kicker-ring"></span>استقرارهای زنده'],
-    ["#gallery h2", "سه محصول متفاوت برای کار در شرایط سخت"],
-    ["#gallery .band-sub", "هر محصول رابط کاربری مستقل خودش را دارد و زنده روی Cloudflare Workers اجرا می‌شود."],
+    ["#gallery .kicker", '<span class="kicker-ring"></span>پروژه‌های شاخص'],
+    ["#gallery h2", "چهار محصول اصلی، طراحی‌شده برای شرایط واقعی"],
+    ["#gallery .band-sub", "هر محصول رابط کاربری مستقل، کاربرد روشن و نسخه زنده یا مخزن باز دارد."],
+    ["#gallery .visual-card:nth-child(1) .visual-kicker", "مسیریابی · اپلیکیشن زنده"],
+    ["#gallery .visual-card:nth-child(1) .visual-title", "رهیاب: حمل‌ونقل زنده تهران"],
+    ["#gallery .visual-card:nth-child(1) .visual-desc", "زمان‌بندی زنده اتوبوس و مترو، مسیریابی با زمان رسیدن و پیشنهاد نقطه ملاقات منصفانه در تهران."],
+    ["#gallery .visual-card:nth-child(2) .visual-kicker", "هوش مصنوعی · پایان‌نامه کارشناسی"],
+    ["#gallery .visual-card:nth-child(2) .visual-title", "شاعر فارسی 9B"],
+    ["#gallery .visual-card:nth-child(2) .visual-desc", "تولید شعر کلاسیک فارسی با ارزیاب‌های قطعی وزن و قافیه و بدون کپی از اشعار گنجور."],
+    ["#gallery .visual-card:nth-child(3) .visual-kicker", "وب‌اپ آفلاین · رمزنگاری مرورگر"],
+    ["#gallery .visual-card:nth-child(3) .visual-title", "کنکور آفلاین"],
+    ["#gallery .visual-card:nth-child(3) .visual-desc", "آزمون‌ساز آفلاین در مرورگر با فونت‌های ریاضی داخلی، نمره منفی و همگام‌سازی خودکار."],
+    ["#gallery .visual-card:nth-child(4) .visual-kicker", "گیت‌وی Go · زیرساخت ابری"],
+    ["#gallery .visual-card:nth-child(4) .visual-title", "SONAR و edge-gateway"],
+    ["#gallery .visual-card:nth-child(4) .visual-desc", "پایشگر چندزنجیره‌ای تراکنش‌های بزرگ کنار یک ریورس‌پراکسی Go برای لینک‌های ناپایدار."],
     ["#dossiers .kicker", '<span class="kicker-ring"></span>مرور معماری'],
     ["#dossiers h2", "کارت‌های معماری: برای باز کردن کلیک کنید"],
     ["#dossiers .band-sub", "نگاه کوتاه به ساختار فنی ابزارهای اصلی."],
