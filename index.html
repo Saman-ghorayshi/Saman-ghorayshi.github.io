@@ -308,6 +308,11 @@
   .chap-dot span {
     font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
     text-transform: uppercase; color: var(--ink-3);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(6px);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
     opacity: 0; transform: translateX(4px);
     transition: opacity 150ms, transform 150ms, color 150ms;
   }
@@ -1192,7 +1197,10 @@
             <div><div class="lr-name">BIDAR v2.6.0</div><div class="lr-stack">Python · Kotlin · CF Workers · Node</div></div>
             <div class="lr-desc">Censorship-resilient device relay and anti-theft suite: standalone <code>bidar_core</code> SDK with proxy/direct failover, 6-digit pairing, dual CF/Node relays, and AndroidKeyStore ECDSA P-256 hardware disarm.</div>
             <div class="lr-proof">218 tests · 11/11 CI</div>
-            <div class="lr-links"><a href="https://github.com/Saman-ghorayshi/bidar" target="_blank" rel="noopener">GitHub</a></div>
+            <div class="lr-links">
+              <a href="https://github.com/Saman-ghorayshi/bidar" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://saman-ghorayshi.github.io/bidar/" target="_blank" rel="noopener">Live Console</a>
+            </div>
           </article>
 
           <article class="ledger-row" data-cat="systems">
@@ -1321,8 +1329,8 @@
               <div class="visual-title">Cloudflare Production Fleet</div>
               <div class="visual-desc">Multi-service Workers topology spanning transit telemetry, offline exams, AI chat relay, and payment verification with fail-closed admin gates.</div>
               <div class="visual-links">
-                <a href="#dossiers">Inspect dossiers</a>
-                <a href="https://github.com/samsha" target="_blank" rel="noopener">GitHub</a>
+                <a href="#dossier">Inspect dossiers</a>
+                <a href="https://github.com/Saman-ghorayshi" target="_blank" rel="noopener">GitHub</a>
               </div>
             </div>
           </article>
