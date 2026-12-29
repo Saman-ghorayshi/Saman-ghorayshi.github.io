@@ -1,9 +1,22 @@
 [
   {
+    "title": "BIDAR",
+    "tagline": "Cross-device laptop and Android anti-theft alarm relay with hardware disarm keys",
+    "stack": ["Python", "Kotlin", "Cloudflare Workers", "D1 / R2"],
+    "stats": "Desktop + Android",
+    "repo": "https://github.com/Saman-ghorayshi/bidar",
+    "live": "https://saman-ghorayshi.github.io/bidar/",
+    "highlights": [
+      "Rotating 6-digit device pairing over a zero-account Cloudflare relay",
+      "AndroidKeyStore ECDSA P-256 disarm signing with wrong-PIN lockout",
+      "Reusable bidar_core Python SDK and GitHub Actions Android APK build"
+    ]
+  },
+  {
     "title": "VaultTab",
     "tagline": "Encrypted browser tab manager with passkey unlock and offline semantic search",
     "stack": ["WebAuthn / Passkeys", "AES-256-GCM", "IndexedDB", "JavaScript"],
-    "stats": "Browser Extension",
+    "stats": "Chrome Extension",
     "repo": "https://github.com/Saman-ghorayshi/vault-tab",
     "live": "https://saman-ghorayshi.github.io/vault-tab/",
     "highlights": [
@@ -39,23 +52,23 @@
     ]
   },
   {
-    "title": "Employee Attrition ROI Optimizer",
-    "tagline": "Predicts employee churn risk and estimates retention intervention ROI",
-    "stack": ["Python", "scikit-learn", "SHAP"],
-    "stats": "ML Notebook",
-    "repo": "https://github.com/Saman-ghorayshi/Employee_Attrition_ROI_Optimizer",
-    "live": "",
+    "title": "KeeperHub Sentinel",
+    "tagline": "Aave V3 health-factor monitor and guarded rebalancer with SHA3-256 intent checks",
+    "stack": ["Python", "Aave V3", "MCP"],
+    "stats": "Aave V3 Script",
+    "repo": "https://github.com/Saman-ghorayshi/keeperhub-sentinel",
+    "live": "https://saman-ghorayshi.github.io/keeperhub-sentinel/",
     "highlights": [
-      "Logistic regression with SMOTE for imbalanced churn datasets",
-      "K-Means segmentation paired with SHAP feature explanations",
-      "Cost-benefit threshold tuning for practical retention budgets"
+      "Seven policy gates including cooldowns, allowlists, and max amount caps",
+      "SHA3-256 intent commitment verified before and after execution",
+      "Sepolia proof transactions via KeeperHub MCP"
     ]
   },
   {
     "title": "undetect",
     "tagline": "Benchmark measuring how well AI image detectors catch partial edits",
     "stack": ["Python", "NumPy", "PIL", "SciPy"],
-    "stats": "Research Page",
+    "stats": "CV Research",
     "repo": "https://github.com/Saman-ghorayshi/undetect",
     "live": "https://saman-ghorayshi.github.io/undetect/",
     "highlights": [
@@ -80,7 +93,7 @@
     "title": "text-steganography",
     "tagline": "Encrypts and hides secret messages inside text, PNG images, or WAV audio",
     "stack": ["Python", "Web Crypto API"],
-    "stats": "Browser Demo",
+    "stats": "Browser Tool",
     "repo": "https://github.com/Saman-ghorayshi/text-steganography",
     "live": "https://saman-ghorayshi.github.io/text-steganography/",
     "highlights": [
