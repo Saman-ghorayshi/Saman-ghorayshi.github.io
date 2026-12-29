@@ -114,10 +114,10 @@
   }
   .lang-toggle:hover { border-color: var(--hairline-strong); color: var(--ink); }
   .lang-toggle:active { transform: scale(0.95); }
-  html[lang="fa"] body { font-family: "Vazirmatn", var(--sans); }
+  html[lang="fa"] body { font-family: "Vazirmatn", var(--sans); line-height: 1.75; }
   html[lang="fa"] .hero-title {
     font-family: "Vazirmatn", var(--sans);
-    font-size: clamp(2.15rem, 4.4vw, 3.7rem);
+    font-size: clamp(2.15rem, 4.4vw, 3.65rem);
     letter-spacing: 0;
     line-height: 1.32;
   }
@@ -125,39 +125,103 @@
   html[lang="fa"] .band-title,
   html[lang="fa"] .closing h2,
   html[lang="fa"] .visual-band h2,
-  html[lang="fa"] .pf-band h2 {
+  html[lang="fa"] .pf-band h2,
+  html[lang="fa"] .tilt-card h3,
+  html[lang="fa"] .sim-title,
+  html[lang="fa"] .forensic-num,
+  html[lang="fa"] .proof-val {
     font-family: "Vazirmatn", var(--sans);
     letter-spacing: 0;
-    line-height: 1.35;
+    line-height: 1.38;
   }
-  html[lang="fa"] .scene-0 .scene-box { max-width: 690px; }
+  html[lang="fa"] .scene-0 .scene-box { max-width: 660px; }
   html[lang="fa"] .hero-title em { font-style: normal; color: var(--accent-bright); }
   html[lang="fa"] .kicker,
   html[lang="fa"] .visual-kicker,
+  html[lang="fa"] .visual-links,
+  html[lang="fa"] .visual-links a,
   html[lang="fa"] .pf-k,
   html[lang="fa"] .card-index,
-  html[lang="fa"] .hud-label { letter-spacing: 0; text-transform: none; }
+  html[lang="fa"] .hud-label,
+  html[lang="fa"] .proof-lbl,
+  html[lang="fa"] .specimen-lbl,
+  html[lang="fa"] .sim-sub,
+  html[lang="fa"] .forensic-lbl,
+  html[lang="fa"] .c-link small,
+  html[lang="fa"] .scroll-cue span,
+  html[lang="fa"] .chap-dot span,
+  html[lang="fa"] .live-kpi small,
+  html[lang="fa"] .lr-proof,
+  html[lang="fa"] .lab-tab,
+  html[lang="fa"] .sim-btn,
+  html[lang="fa"] .seg-btn,
+  html[lang="fa"] .pf-chev { font-family: "Vazirmatn", var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  html[lang="fa"] .scene-3 { padding-bottom: 6.5svh; }
+  html[lang="fa"] .scene-3 .scene-box { max-width: 820px; }
+  html[lang="fa"] .scene-3 .scene-heading { font-size: clamp(1.7rem, 3.0vw, 2.55rem); }
+  html[lang="fa"] .nav-cta,
+  html[lang="fa"] .btn { letter-spacing: 0; }
+  html[lang="fa"] .forensic-badge,
+  html[lang="fa"] .sim-tag-bad,
+  html[lang="fa"] .sim-tag-ok,
+  html[lang="fa"] .scene-metrics,
+  html[lang="fa"] .sim-step,
+  html[lang="fa"] .sim-verdict,
+  html[lang="fa"] .card-proof,
+  html[lang="fa"] .specimen-meta,
+  html[lang="fa"] .forensic-path,
+  html[lang="fa"] .live-board-hd,
+  html[lang="fa"] .live-row-meta,
+  html[lang="fa"] .pf-cover-sub,
+  html[lang="fa"] .footer-bar,
+  html[lang="fa"] .fact-list li span:last-child,
+  html[lang="fa"] .toast { font-family: "Vazirmatn", var(--sans); }
   html[dir="rtl"] .mono,
   html[dir="rtl"] code,
-  html[dir="rtl"] .c-link strong,
   html[dir="rtl"] .lr-stack,
+  html[dir="rtl"] .visual-url,
+  html[dir="rtl"] .live-kpi b,
+  html[dir="rtl"] .live-row-amt,
   html[dir="rtl"] .hud-label strong { direction: ltr; unicode-bidi: isolate; }
-  html[dir="rtl"] .pf-cover { text-align: right; }
-  html[dir="rtl"] .stage-vignette,
-  html[dir="rtl"] #story-stage[data-ch="2"] .stage-vignette,
+  html[dir="rtl"] .c-link[href^="https://github"] strong,
+  html[dir="rtl"] #copyEmailBtn strong { direction: ltr; unicode-bidi: isolate; }
+  html[dir="rtl"] .chapter-rail { direction: ltr; right: auto; left: 20px; align-items: flex-start; }
+  html[dir="rtl"] .chap-dot { flex-direction: row-reverse; justify-content: flex-end; }
+  html[dir="rtl"] .chap-dot span { direction: rtl; transform: translateX(-4px); }
+  html[dir="rtl"] .chap-dot.active span,
+  html[dir="rtl"] .chapter-rail:hover .chap-dot span { transform: translateX(0); }
+  html[dir="rtl"] .story-hud { left: auto; right: clamp(20px, 4vw, 48px); }
+  html[dir="rtl"] .bar-fill { transform-origin: right; }
+  html[dir="rtl"] .sim-step { transform: translateX(4px); }
+  html[dir="rtl"] .sim-step.lit { transform: translateX(0); }
+  html[dir="rtl"] .stage-vignette {
+    background:
+      radial-gradient(62% 72% at 28% 52%, transparent 0%, rgba(8, 12, 20, 0.32) 74%, rgba(8, 12, 20, 0.80) 100%),
+      linear-gradient(270deg, rgba(8, 12, 20, 0.88) 0%, rgba(8, 12, 20, 0.46) 44%, transparent 72%);
+  }
+  html[dir="rtl"] #story-stage[data-ch="2"] .stage-vignette {
+    background:
+      radial-gradient(62% 72% at 72% 50%, transparent 0%, rgba(8, 12, 20, 0.28) 74%, rgba(8, 12, 20, 0.78) 100%),
+      linear-gradient(90deg, rgba(8, 12, 20, 0.88) 0%, rgba(8, 12, 20, 0.46) 44%, transparent 72%);
+  }
   html[dir="rtl"] #story-stage[data-ch="3"] .stage-vignette {
     background:
-      radial-gradient(62% 72% at 28% 52%, transparent 0%, rgba(8, 12, 20, 0.36) 74%, rgba(8, 12, 20, 0.84) 100%),
-      linear-gradient(270deg, rgba(8, 12, 20, 0.90) 0%, rgba(8, 12, 20, 0.56) 48%, transparent 76%);
+      linear-gradient(0deg, rgba(8, 12, 20, 0.90) 0%, rgba(8, 12, 20, 0.48) 38%, transparent 66%);
   }
-  html[dir="rtl"][data-theme="light"] .stage-vignette,
-  html[dir="rtl"][data-theme="light"] #story-stage[data-ch="2"] .stage-vignette,
+  html[dir="rtl"][data-theme="light"] .stage-vignette {
+    background:
+      radial-gradient(65% 75% at 28% 50%, transparent 0%, rgba(248, 250, 252, 0.42) 74%, rgba(248, 250, 252, 0.88) 100%),
+      linear-gradient(270deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.58) 46%, transparent 74%);
+  }
+  html[dir="rtl"][data-theme="light"] #story-stage[data-ch="2"] .stage-vignette {
+    background:
+      radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(248, 250, 252, 0.36) 74%, rgba(248, 250, 252, 0.86) 100%),
+      linear-gradient(90deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.58) 46%, transparent 74%);
+  }
   html[dir="rtl"][data-theme="light"] #story-stage[data-ch="3"] .stage-vignette {
     background:
-      radial-gradient(65% 75% at 28% 52%, transparent 0%, rgba(248, 250, 252, 0.44) 74%, rgba(248, 250, 252, 0.90) 100%),
-      linear-gradient(270deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.62) 48%, transparent 76%);
+      linear-gradient(0deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.52) 38%, transparent 68%);
   }
-  html[dir="rtl"] .scene-2 .scene-box { text-align: right; }
   @media (max-width: 640px) {
     html[dir="rtl"] .scene-0, html[dir="rtl"] .scene-1, html[dir="rtl"] .scene-2, html[dir="rtl"] .scene-3 { text-align: right; }
     .nav-cta { padding: 6px 10px; font-size: 0.72rem; }
@@ -165,7 +229,7 @@
     .theme-toggle { width: 32px; height: 32px; }
     .brand { font-size: 0.84rem; gap: 7px; }
     .nav-actions { gap: 6px; }
-    #filament-canvas { opacity: 0.32; }
+    #filament-canvas { opacity: 0.38; }
   }
   .nav-cta {
     display: inline-flex; align-items: center; gap: 6px;
@@ -178,10 +242,10 @@
   .nav-cta:hover { opacity: 0.88; }
   .nav-cta:active { transform: scale(0.97); }
 
-  /* ── ACT I: Scroll-Driven 3D Sculptural Stage ───────────────────── */
+  /* ── ACT I: Cinematic Scroll Story (4-Mechanism Morph, LTR + RTL) ── */
   #story-track {
     position: relative;
-    height: 240svh;
+    height: 440svh;
     background: var(--bg);
   }
   #story-stage {
@@ -202,22 +266,28 @@
       radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(8, 12, 20, 0.32) 74%, rgba(8, 12, 20, 0.80) 100%),
       linear-gradient(90deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.44) 44%, transparent 72%);
   }
-  #story-stage[data-ch="2"] .stage-vignette,
+  #story-stage[data-ch="2"] .stage-vignette {
+    background:
+      radial-gradient(62% 72% at 28% 50%, transparent 0%, rgba(8, 12, 20, 0.28) 74%, rgba(8, 12, 20, 0.78) 100%),
+      linear-gradient(270deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.46) 44%, transparent 72%);
+  }
   #story-stage[data-ch="3"] .stage-vignette {
     background:
-      radial-gradient(62% 72% at 72% 52%, transparent 0%, rgba(8, 12, 20, 0.32) 74%, rgba(8, 12, 20, 0.80) 100%),
-      linear-gradient(90deg, rgba(8, 12, 20, 0.86) 0%, rgba(8, 12, 20, 0.44) 44%, transparent 72%);
+      linear-gradient(0deg, rgba(8, 12, 20, 0.88) 0%, rgba(8, 12, 20, 0.48) 38%, transparent 66%);
   }
   [data-theme="light"] .stage-vignette {
     background:
       radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(248, 250, 252, 0.40) 74%, rgba(248, 250, 252, 0.86) 100%),
       linear-gradient(90deg, rgba(248, 250, 252, 0.90) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
   }
-  [data-theme="light"] #story-stage[data-ch="2"] .stage-vignette,
+  [data-theme="light"] #story-stage[data-ch="2"] .stage-vignette {
+    background:
+      radial-gradient(65% 75% at 28% 50%, transparent 0%, rgba(248, 250, 252, 0.36) 74%, rgba(248, 250, 252, 0.84) 100%),
+      linear-gradient(270deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
+  }
   [data-theme="light"] #story-stage[data-ch="3"] .stage-vignette {
     background:
-      radial-gradient(65% 75% at 72% 50%, transparent 0%, rgba(248, 250, 252, 0.40) 74%, rgba(248, 250, 252, 0.86) 100%),
-      linear-gradient(90deg, rgba(248, 250, 252, 0.90) 0%, rgba(248, 250, 252, 0.56) 46%, transparent 74%);
+      linear-gradient(0deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.52) 38%, transparent 68%);
   }
 
   .scene-layer {
@@ -233,14 +303,14 @@
   .scene-0 { align-items: flex-start; max-width: 1180px; }
   .scene-0 .scene-box { max-width: 610px; }
 
-  .scene-1 { align-items: flex-start; justify-content: center; }
+  .scene-1 { align-items: flex-start; justify-content: flex-end; padding-bottom: 13svh; }
   .scene-1 .scene-box { max-width: 540px; }
 
-  .scene-2 { align-items: flex-start; justify-content: center; }
-  .scene-2 .scene-box { max-width: 540px; }
+  .scene-2 { align-items: flex-end; justify-content: center; text-align: start; }
+  .scene-2 .scene-box { max-width: 500px; }
 
-  .scene-3 { align-items: flex-start; justify-content: center; }
-  .scene-3 .scene-box { max-width: 540px; }
+  .scene-3 { align-items: center; justify-content: flex-end; padding-bottom: 11svh; text-align: center; }
+  .scene-3 .scene-box { max-width: 680px; }
 
   .kicker {
     display: inline-flex; align-items: center; gap: 9px;
@@ -440,7 +510,7 @@
     padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 0.87rem;
   }
   .fact-list li span:first-child { color: var(--ink-3); }
-  .fact-list li span:last-child { font-family: var(--mono); color: var(--ink); font-weight: 500; text-align: right; }
+  .fact-list li span:last-child { font-family: var(--mono); color: var(--ink); font-weight: 500; text-align: end; }
 
   /* Interactive Stage Widget */
   .lab-panel {
@@ -719,7 +789,7 @@
     display: flex; flex-direction: column; gap: 2px;
     padding: 14px 16px; border-radius: 10px;
     background: var(--bg-elev); border: 1px solid var(--hairline);
-    cursor: pointer; text-align: left;
+    cursor: pointer; text-align: start;
     transition: border-color 150ms var(--ease-out), transform 110ms var(--ease-out);
   }
   .c-link:hover { border-color: var(--accent); transform: translateY(-1px); }
@@ -758,7 +828,7 @@
       padding-bottom: 7svh;
     }
     .scene-3 .scene-copy { margin-inline: 0; }
-    #story-track { height: 200svh; }
+    #story-track { height: 360svh; }
     .contact-links { grid-template-columns: 1fr; }
     .live-kpis { grid-template-columns: 1fr; }
     .live-kpi { border-inline-end: none; border-bottom: 1px solid var(--hairline); }
@@ -788,7 +858,7 @@
   .pf-cover {
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
     width: 100%; padding: 18px 20px; background: var(--bg-sub); border: none;
-    border-bottom: 1px solid var(--hairline); color: var(--ink); text-align: left;
+    border-bottom: 1px solid var(--hairline); color: var(--ink); text-align: start;
     cursor: pointer; font-family: inherit;
   }
   .pf-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -832,8 +902,24 @@
     transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
   }
   .visual-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .visual-chrome {
+    height: 30px; padding: 0 12px;
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg-sub); border-bottom: 1px solid var(--hairline);
+    direction: ltr;
+  }
+  .visual-chrome i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--hairline-strong); display: inline-block; flex-shrink: 0;
+  }
+  .visual-url {
+    flex: 1; text-align: center;
+    font-size: 10.5px; color: var(--ink-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    padding-inline: 8px;
+  }
   .visual-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-sub); border-bottom: 1px solid var(--hairline); }
-  .visual-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 420ms var(--ease-out); }
+  .visual-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 420ms var(--ease-out); }
   .visual-card:hover .visual-media img { transform: scale(1.03); }
   .visual-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .visual-kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
@@ -1370,20 +1456,21 @@
       </div>
     </section>
 
-    <!-- VISUAL SYSTEMS GALLERY (Bespoke Obsidian/Cobalt/Emerald Renders) -->
+    <!-- LIVE PRODUCT SHOWCASE (Real 2x Browser-Framed Screenshots) -->
     <section class="band visual-band" id="gallery">
       <div class="wrap">
         <div class="band-head">
           <div>
-            <div class="kicker"><span class="kicker-ring"></span>Selected Products</div>
-            <h2 class="band-title">Four flagship systems, designed to work under pressure</h2>
-            <p class="band-sub">Each system has its own interface, clear purpose, and live demo or open-source repo.</p>
+            <div class="kicker"><span class="kicker-ring"></span>Live Products</div>
+            <h2 class="band-title">Four shipped interfaces, captured live</h2>
+            <p class="band-sub">Real browser captures of deployed apps—each built with its own visual language, clear purpose, and live link.</p>
           </div>
         </div>
         <div class="visual-grid">
           <article class="visual-card">
+            <div class="visual-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="visual-url mono">rahyab-tehran.charonam.workers.dev</span></div>
             <div class="visual-media">
-              <img src="assets/art-rahyab.jpg" alt="Minimalist dark-slate transit routing table with glowing fiber-optic arcs" loading="lazy" />
+              <img src="assets/shot-rahyab.jpg" alt="Rahyab Tehran live transit web app showing popular bus, BRT, and metro routes plus schematic map" loading="lazy" />
             </div>
             <div class="visual-body">
               <div class="visual-kicker">Transit Routing · Live App</div>
@@ -1396,43 +1483,47 @@
             </div>
           </article>
           <article class="visual-card">
+            <div class="visual-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="visual-url mono">saman-ghorayshi.github.io/whalesignal</span></div>
             <div class="visual-media">
-              <img src="assets/art-shaerfa.jpg" alt="Matte obsidian slab beside brushed-brass Persian geometric astrolabe rings" loading="lazy" />
+              <img src="assets/shot-sonar.jpg" alt="SONAR WhaleSignal dark-mode portal displaying live BTC, ETH, volume, fear and greed index, and whale transfers" loading="lazy" />
             </div>
             <div class="visual-body">
-              <div class="visual-kicker">Applied AI · IUST Thesis</div>
-              <div class="visual-title">Shaer-Fa 9B</div>
-              <div class="visual-desc">Classical Persian poetry generation guided by deterministic meter, rhyme, and anti-copy verifiers with zero memorized lines.</div>
+              <div class="visual-kicker">Multi-Chain · Live Portal</div>
+              <div class="visual-title">SONAR (WhaleSignal)</div>
+              <div class="visual-desc">Tracks large wallet moves across BTC, ETH, SOL, TRON, BSC, and Base with entity labels and quota-safe KV caching.</div>
               <div class="visual-links">
-                <a href="#research">Explore Results</a>
+                <a href="https://saman-ghorayshi.github.io/whalesignal/" target="_blank" rel="noopener">Live Portal</a>
+                <a href="https://github.com/Saman-ghorayshi/whalesignal" target="_blank" rel="noopener">Source</a>
               </div>
             </div>
           </article>
           <article class="visual-card">
+            <div class="visual-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="visual-url mono">saman-ghorayshi.github.io/edge-gateway</span></div>
             <div class="visual-media">
-              <img src="assets/project-konkur.jpg" alt="Konkur Offline exam runner" loading="lazy" />
+              <img src="assets/shot-edge-gateway.jpg" alt="edge-gateway architectural blueprint site with interactive WAN backhaul latency and failover simulator" loading="lazy" />
             </div>
             <div class="visual-body">
-              <div class="visual-kicker">Offline PWA · WebCrypto</div>
-              <div class="visual-title">Konkur Offline</div>
-              <div class="visual-desc">Exam runner that works without internet in the browser, with bundled math fonts, negative marking, and delayed sync.</div>
+              <div class="visual-kicker">Go 1.25 · Distributed Systems</div>
+              <div class="visual-title">edge-gateway</div>
+              <div class="visual-desc">High-concurrency Go reverse proxy built for bad networks with failover pools, Redis Lua rate limits, and interactive fault simulator.</div>
               <div class="visual-links">
-                <a href="https://konkur-bot.charonam.workers.dev/app" target="_blank" rel="noopener">Live PWA</a>
-                <a href="https://konkur-bot.charonam.workers.dev/studio" target="_blank" rel="noopener">Studio</a>
+                <a href="https://saman-ghorayshi.github.io/edge-gateway/" target="_blank" rel="noopener">Live Docs</a>
+                <a href="https://github.com/Saman-ghorayshi/edge-gateway" target="_blank" rel="noopener">Source</a>
               </div>
             </div>
           </article>
           <article class="visual-card">
+            <div class="visual-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="visual-url mono">saman-ghorayshi.github.io/text-steganography</span></div>
             <div class="visual-media">
-              <img src="assets/hero-systems.jpg" alt="Distributed systems optical architecture" loading="lazy" />
+              <img src="assets/shot-stego.jpg" alt="text-steganography dark cipher workbench for hiding encrypted messages inside Unicode text, PNG, or WAV files" loading="lazy" />
             </div>
             <div class="visual-body">
-              <div class="visual-kicker">Go · Cloudflare Workers</div>
-              <div class="visual-title">SONAR &amp; edge-gateway</div>
-              <div class="visual-desc">Multi-chain whale tracking portal across six blockchains alongside a Go reverse proxy built for intermittent WAN links.</div>
+              <div class="visual-kicker">Web Crypto · Browser Workbench</div>
+              <div class="visual-title">text-steganography</div>
+              <div class="visual-desc">Password-encrypts and hides secret messages inside Unicode text, PNG images, or WAV audio directly in the browser with no backend.</div>
               <div class="visual-links">
-                <a href="https://saman-ghorayshi.github.io/whalesignal/" target="_blank" rel="noopener">SONAR Portal</a>
-                <a href="https://saman-ghorayshi.github.io/edge-gateway/" target="_blank" rel="noopener">Go Gateway Docs</a>
+                <a href="https://saman-ghorayshi.github.io/text-steganography/" target="_blank" rel="noopener">Live Demo</a>
+                <a href="https://github.com/Saman-ghorayshi/text-steganography" target="_blank" rel="noopener">Source</a>
               </div>
             </div>
           </article>
@@ -1444,9 +1535,11 @@
     <section class="band pf-band" id="dossiers">
       <div class="wrap">
         <div class="band-head">
-          <div class="kicker"><span class="kicker-ring"></span>Interactive Architecture Sheets</div>
-          <h2>System dossiers: click to unfold each card</h2>
-          <p class="band-sub">Quick architecture notes for each main tool.</p>
+          <div>
+            <div class="kicker"><span class="kicker-ring"></span>Interactive Architecture Sheets</div>
+            <h2 class="band-title">System dossiers: click to unfold each card</h2>
+            <p class="band-sub">Quick architecture notes for each main tool.</p>
+          </div>
         </div>
         <div class="pf-stack">
           <div class="pf-card-wrap">
@@ -1600,7 +1693,7 @@
     applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
-  // ── 2. True 3D Scroll-Rotating Gyroscope & Faceted Polyhedron ──────
+  // ── 2. Cinematic 4-Mechanism Scroll Story Engine (LTR + RTL Native) ─
   const track = document.getElementById("story-track");
   const canvas = document.getElementById("filament-canvas");
   const ctx = canvas.getContext("2d");
@@ -1609,72 +1702,44 @@
   const progressLine = document.getElementById("progressLine");
   const chapterRail = document.getElementById("chapterRail");
 
-  // Build exact regular icosahedron geometry (12 vertices, 20 triangular faces)
-  const PHI = (1 + Math.sqrt(5)) / 2;
-  const RAW_VERTS = [
-    [-1,  PHI, 0], [ 1,  PHI, 0], [-1, -PHI, 0], [ 1, -PHI, 0],
-    [ 0, -1,  PHI], [ 0,  1,  PHI], [ 0, -1, -PHI], [ 0,  1, -PHI],
-    [ PHI, 0, -1], [ PHI, 0,  1], [-PHI, 0, -1], [-PHI, 0,  1],
-  ].map(([x, y, z]) => {
-    const l = Math.hypot(x, y, z);
-    return [x / l, y / l, z / l];
-  });
-  const ICO_FACES = [
-    [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
-    [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
-    [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
-    [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1],
-  ].map((idx) => {
-    const [a, b, c] = idx.map((i) => RAW_VERTS[i]);
-    const cx = (a[0] + b[0] + c[0]) / 3;
-    const cy = (a[1] + b[1] + c[1]) / 3;
-    const cz = (a[2] + b[2] + c[2]) / 3;
-    const cl = Math.hypot(cx, cy, cz);
-    return { idx, verts: [a, b, c], normal: [cx / cl, cy / cl, cz / cl] };
+  function mulberry32(a) {
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(20261226);
+
+  const STRAND_COUNT = 96;
+  const strands = Array.from({ length: STRAND_COUNT }, (_, i) => {
+    const u = i / (STRAND_COUNT - 1);
+    return {
+      u,
+      lane: (u - 0.5) * 2,
+      jitterAmp: 0.45 + rng() * 1.15,
+      freq: 2.2 + rng() * 3.4,
+      phase: rng() * Math.PI * 2,
+      speed: 0.7 + rng() * 1.1,
+      weight: 0.55 + rng() * 0.95,
+      bright: 0.32 + rng() * 0.68,
+      chainIdx: i % 6,
+      beamIdx: i % 4,
+      isRetry: i % 3 === 0,
+      depth: rng(),
+    };
   });
 
-  // Precompute 3 orthogonal gimbal ring polylines + 6 satellite orbiters
-  const RING_SEGS = 72;
-  function makeRing(axis, radius) {
-    const pts = [];
-    for (let i = 0; i <= RING_SEGS; i++) {
-      const a = (i / RING_SEGS) * Math.PI * 2;
-      const c = Math.cos(a) * radius, s = Math.sin(a) * radius;
-      if (axis === "xy") pts.push([c, s, 0]);
-      else if (axis === "xz") pts.push([c, 0, s]);
-      else pts.push([0, c, s]);
-    }
-    return pts;
-  }
-  const GIMBAL_RINGS = [
-    { pts: makeRing("xy", 1.48), speed: [0.35, 0.25, 0.15], width: 1.35, dashed: false },
-    { pts: makeRing("xz", 1.72), speed: [-0.28, 0.42, -0.18], width: 1.0, dashed: true },
-    { pts: makeRing("yz", 1.94), speed: [0.18, -0.32, 0.40], width: 0.9, dashed: false },
-  ];
-  const SATELLITES = Array.from({ length: 6 }, (_, i) => ({
-    angle: (i / 6) * Math.PI * 2,
-    tilt: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.16),
-    radius: 2.08 + (i % 2) * 0.14,
-  }));
-
-  function rotVec(v, rx, ry, rz) {
-    let [x, y, z] = v;
-    const cy = Math.cos(ry), sy = Math.sin(ry);
-    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
-    x = x1; z = z1;
-    const cx = Math.cos(rx), sx = Math.sin(rx);
-    const y1 = y * cx - z * sx, z2 = y * sx + z * cx;
-    y = y1; z = z2;
-    const cz = Math.cos(rz), sz = Math.sin(rz);
-    return [x * cz - y * sz, x * sz + y * cz, z];
-  }
+  const ARUZ_PATTERN = [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1];
+  const CHAINS = ["BTC", "ETH", "SOL", "TRON", "BSC", "BASE"];
 
   let W = 0, H = 0, dpr = 1;
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     W = Math.max(1, rect.width);
     H = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1682,13 +1747,27 @@
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas, { passive: true });
 
+  // Piecewise-linear story time τ(s): flat plateaus on reading beats, crisp transitions between
+  const TAU_KEYS = [
+    [0.00, 0.00], [0.16, 0.12], [0.28, 0.95], [0.46, 1.08],
+    [0.58, 1.95], [0.74, 2.08], [0.86, 2.95], [1.00, 3.15],
+  ];
+  function mapTau(s) {
+    if (s <= 0) return 0;
+    if (s >= 1) return 3.15;
+    for (let i = 1; i < TAU_KEYS.length; i++) {
+      const [s0, t0] = TAU_KEYS[i - 1];
+      const [s1, t1] = TAU_KEYS[i];
+      if (s <= s1) return t0 + ((s - s0) / (s1 - s0)) * (t1 - t0);
+    }
+    return 3.15;
+  }
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function smoothstep(a, b, x) {
     const t = clamp01((x - a) / (b - a));
     return t * t * (3 - 2 * t);
   }
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function mapTau(s) { return s; }
 
   const WINDOWS = [
     { in0: -0.1, in1: 0.0,  out0: 0.17, out1: 0.24 },
@@ -1700,12 +1779,12 @@
   let sSm = 0;
   let lastTs = performance.now();
   let stageVisible = true;
-  let ptrTargetX = 0, ptrTargetY = 0, ptrX = 0, ptrY = 0;
+  let pointerX = 0, pointerY = 0;
 
   if (!reducedMotion) {
     window.addEventListener("pointermove", (e) => {
-      ptrTargetX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      ptrTargetY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
     }, { passive: true });
   }
 
@@ -1729,197 +1808,392 @@
     });
   });
 
-  function drawStage(s, timeSec) {
+  function drawStage(tau, timeSec) {
     const isLight = root.getAttribute("data-theme") === "light";
     const isRtl = root.getAttribute("dir") === "rtl";
-    const isNarrow = W < 680;
+    const isFa = root.getAttribute("lang") === "fa";
     ctx.clearRect(0, 0, W, H);
 
-    // Smooth critically-damped pointer tilt
-    ptrX += (ptrTargetX - ptrX) * 0.08;
-    ptrY += (ptrTargetY - ptrY) * 0.08;
+    // Coordinate mirroring helpers keep M0/M1/M2 opposite the reading column in BOTH LTR and RTL
+    const mx = (x) => (isRtl ? W - x : x);
+    const align = (a) => (isRtl ? (a === "left" ? "right" : a === "right" ? "left" : "center") : a);
+    const ptrSign = isRtl ? -1 : 1;
+    const monoFont = (px, w = 500) => `${w} ${px}px "JetBrains Mono", ui-monospace, monospace`;
+    const faFont = (px, w = 500) => `${w} ${px}px "Vazirmatn", "Segoe UI", Tahoma, sans-serif`;
 
-    // Anchor sculpture opposite copy (LTR -> right, RTL -> left, mobile -> upper center)
-    const cx = isNarrow ? W * 0.50 : W * (isRtl ? 0.27 : 0.73);
-    const cy = isNarrow ? H * 0.26 : H * 0.50;
-    const scale = isNarrow ? Math.min(W, H) * 0.20 : Math.min(W, H) * 0.22;
-    const fov = 4.6;
+    const b01 = smoothstep(0.15, 0.95, tau);
+    const b12 = smoothstep(1.12, 1.95, tau);
+    const b23 = smoothstep(2.12, 2.95, tau);
 
-    const explode = smoothstep(0.14, 0.88, s) * 0.36;
-    const rx = 0.42 + s * Math.PI * 1.45 + ptrY * 0.42 + Math.sin(timeSec * 0.45) * 0.06;
-    const ry = -0.35 + s * Math.PI * 2.8 + timeSec * 0.20 + ptrX * 0.62;
-    const rz = s * Math.PI * 0.75 + timeSec * 0.05;
+    const w0 = 1 - b01;
+    const w1 = b01 * (1 - b12);
+    const w2 = b12 * (1 - b23);
+    const w3 = b23;
 
-    const proj = (p) => {
-      const z = p[2];
-      const k = fov / (fov - z * 0.52);
-      return [cx + p[0] * scale * k, cy + p[1] * scale * k, z, k];
-    };
+    const isNarrow = W < 680;
+    const minDim = Math.min(W, H);
 
-    // Ambient volumetric halo behind 3D sculpture
-    const halo = ctx.createRadialGradient(cx, cy, scale * 0.15, cx, cy, scale * 2.55);
+    // Focal radial glow tracks each mechanism's center of gravity
+    const f0x = mx(isNarrow ? W * 0.54 : W * 0.72), f0y = isNarrow ? H * 0.27 : H * 0.50;
+    const f1x = mx(isNarrow ? W * 0.50 : W * 0.72), f1y = isNarrow ? H * 0.28 : H * 0.48;
+    const f2x = mx(isNarrow ? W * 0.50 : W * 0.27), f2y = isNarrow ? H * 0.27 : H * 0.50;
+    const f3x = W * 0.50,                           f3y = isNarrow ? H * 0.26 : H * 0.31;
+
+    const fx = f0x * w0 + f1x * w1 + f2x * w2 + f3x * w3;
+    const fy = f0y * w0 + f1y * w1 + f2y * w2 + f3y * w3;
+
+    const glow = ctx.createRadialGradient(fx, fy, 10, fx, fy, minDim * 0.48);
     if (isLight) {
-      halo.addColorStop(0, "rgba(29, 78, 216, 0.15)");
-      halo.addColorStop(0.55, "rgba(59, 130, 246, 0.05)");
-      halo.addColorStop(1, "rgba(248, 250, 252, 0)");
+      glow.addColorStop(0, "rgba(29, 78, 216, 0.14)");
+      glow.addColorStop(0.55, "rgba(2, 132, 199, 0.05)");
+      glow.addColorStop(1, "rgba(248, 250, 252, 0)");
     } else {
-      halo.addColorStop(0, "rgba(56, 189, 248, 0.20)");
-      halo.addColorStop(0.5, "rgba(99, 102, 241, 0.08)");
-      halo.addColorStop(1, "rgba(8, 12, 20, 0)");
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.16)");
+      glow.addColorStop(0.5, "rgba(99, 102, 241, 0.07)");
+      glow.addColorStop(1, "rgba(8, 12, 20, 0)");
     }
-    ctx.fillStyle = halo;
+    ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
-    // Draw 3 calibrated 3D gimbal rings
-    GIMBAL_RINGS.forEach((ring, ri) => {
-      const expand = 1 + explode * (0.28 + ri * 0.18);
-      const grx = rx * ring.speed[0] * 1.8 + ri * 0.55 + timeSec * 0.14 * (ri % 2 ? -1 : 1);
-      const gry = ry * 0.55 + ring.speed[1] * 1.4 + ri * 0.75;
-      const grz = rz * 0.6 + ring.speed[2] * 1.2;
+    const inkStroke = (a) => isLight ? `rgba(29, 78, 216, ${a.toFixed(3)})` : `rgba(56, 189, 248, ${a.toFixed(3)})`;
+    const hiStroke  = (a) => isLight ? `rgba(30, 64, 175, ${a.toFixed(3)})` : `rgba(186, 230, 253, ${a.toFixed(3)})`;
+    const mutedLine = (a) => isLight ? `rgba(71, 85, 105, ${a.toFixed(3)})` : `rgba(148, 163, 184, ${a.toFixed(3)})`;
+    const okStroke  = (a) => isLight ? `rgba(5, 150, 105, ${a.toFixed(3)})` : `rgba(52, 211, 153, ${a.toFixed(3)})`;
+    const badStroke = (a) => isLight ? `rgba(185, 28, 28, ${a.toFixed(3)})` : `rgba(248, 113, 113, ${a.toFixed(3)})`;
 
-      ctx.save();
+    // Mechanism logical geometry (before mx mirror)
+    const m0Right = W * 1.01;
+    const m0Left  = W * (isNarrow ? 0.08 : 0.48);
+    const m0Gate  = lerp(m0Left, m0Right, 0.34);
+    const m0SpanY = H * (isNarrow ? 0.34 : 0.56);
+    const m0MidY  = isNarrow ? H * 0.27 : H * 0.52;
+
+    const m1Left  = W * (isNarrow ? 0.08 : 0.49);
+    const m1Right = W * (isNarrow ? 0.92 : 0.94);
+    const m1GateX = lerp(m1Left, m1Right, 0.46);
+    const m1MidY  = isNarrow ? H * 0.28 : H * 0.48;
+    const m1SpanY = minDim * (isNarrow ? 0.22 : 0.26);
+
+    const m2Left  = W * (isNarrow ? 0.08 : 0.05);
+    const m2Right = W * (isNarrow ? 0.92 : 0.47);
+    const m2GateX = lerp(m2Left, m2Right, 0.64);
+    const m2MidY  = isNarrow ? H * 0.26 : H * 0.50;
+    const m2SpanY = minDim * (isNarrow ? 0.20 : 0.26);
+
+    const m3Cx = W * 0.50;
+    const m3Cy = isNarrow ? H * 0.26 : H * (isFa ? 0.27 : 0.30);
+    const m3Rx = isNarrow ? W * 0.38 : Math.min(W * 0.32, 410);
+    const m3Ry = isNarrow ? H * 0.14 : Math.min(H * (isFa ? 0.175 : 0.21), isFa ? 156 : 185);
+    const chainCoords = CHAINS.map((name, idx) => {
+      const ang = (idx / CHAINS.length) * Math.PI * 2 - Math.PI / 2 + Math.PI / 6;
+      return {
+        name,
+        x: m3Cx + Math.cos(ang) * m3Rx,
+        y: m3Cy + Math.sin(ang) * m3Ry,
+      };
+    });
+
+    // Drafting backdrop overlays per chapter
+    ctx.save();
+    if (w0 > 0.04) {
+      const gX = mx(m0Gate);
+      ctx.strokeStyle = hiStroke(0.32 * w0);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 5]);
       ctx.beginPath();
-      if (ring.dashed) ctx.setLineDash([4, 6]);
-      ring.pts.forEach((raw, idx) => {
-        const pr = proj(rotVec([raw[0] * expand, raw[1] * expand, raw[2] * expand], grx, gry, grz));
-        if (idx === 0) ctx.moveTo(pr[0], pr[1]);
-        else ctx.lineTo(pr[0], pr[1]);
-      });
-      ctx.lineWidth = ring.width;
-      ctx.strokeStyle = isLight
-        ? `rgba(29, 78, 216, ${(0.28 - ri * 0.05).toFixed(2)})`
-        : `rgba(186, 230, 253, ${(0.34 - ri * 0.06).toFixed(2)})`;
+      ctx.moveTo(gX, m0MidY - m0SpanY * 0.56);
+      ctx.lineTo(gX, m0MidY + m0SpanY * 0.56);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      for (let t = -4; t <= 4; t++) {
+        const ty = m0MidY + (t / 4) * m0SpanY * 0.5;
+        ctx.strokeStyle = inkStroke(0.24 * w0);
+        ctx.beginPath();
+        ctx.moveTo(gX - 5, ty);
+        ctx.lineTo(gX + 5, ty);
+        ctx.stroke();
+      }
+      if (!isNarrow) {
+        ctx.font = isFa ? faFont(11, 500) : monoFont(9.5, 500);
+        ctx.textAlign = align("left");
+        ctx.fillStyle = hiStroke(0.66 * w0);
+        ctx.fillText(isFa ? "مرز پایداری سیستم" : "INVARIANT MERIDIAN", mx(m0Gate + 8), m0MidY - m0SpanY * 0.53);
+        ctx.fillStyle = mutedLine(0.58 * w0);
+        ctx.fillText(isFa ? "← نوسان و افت بسته در شبکه" : "RAW PACKET LOSS / JITTER →", mx(lerp(m0Gate, m0Right, 0.34)), m0MidY + m0SpanY * 0.56);
+      }
+    }
+
+    if (w1 > 0.04) {
+      const boxW = (m1Right - m1Left) * 0.24;
+      const boxH = m1SpanY * 0.86;
+      const gx = mx(m1GateX);
+      const bx0 = gx - boxW * 0.5;
+      const by0 = m1MidY - boxH * 0.5;
+
+      ctx.strokeStyle = hiStroke(0.38 * w1);
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(bx0, by0, boxW, boxH);
+      ctx.fillStyle = inkStroke(0.06 * w1);
+      ctx.fillRect(bx0, by0, boxW, boxH);
+
+      const lockPulse = 0.5 + 0.5 * Math.sin(timeSec * 2.4);
+      ctx.strokeStyle = okStroke((0.28 + 0.25 * lockPulse) * w1);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(gx, by0 + 10);
+      ctx.lineTo(gx, by0 + boxH - 10);
       ctx.stroke();
 
-      // Subtle calibration tick marks on outermost ring
-      if (ri === 0) {
-        ctx.setLineDash([]);
-        ctx.lineWidth = 1;
-        for (let t = 0; t < RING_SEGS; t += 6) {
-          const rA = ring.pts[t];
-          const p1 = proj(rotVec([rA[0] * expand, rA[1] * expand, rA[2] * expand], grx, gry, grz));
-          const p2 = proj(rotVec([rA[0] * (expand + 0.07), rA[1] * (expand + 0.07), rA[2] * (expand + 0.07)], grx, gry, grz));
-          ctx.beginPath();
-          ctx.moveTo(p1[0], p1[1]);
-          ctx.lineTo(p2[0], p2[1]);
-          ctx.strokeStyle = isLight ? "rgba(29, 78, 216, 0.35)" : "rgba(56, 189, 248, 0.45)";
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    });
+      ctx.font = monoFont(isNarrow ? 8.5 : 10, 500);
+      ctx.textAlign = "center";
+      ctx.fillStyle = hiStroke(0.84 * w1);
+      ctx.fillText("CAS v2 · FOR UPDATE", gx, by0 - 10);
 
-    // Subtle luminous inner core exposed as outer shell explodes on scroll
-    const corePulse = 0.85 + 0.15 * Math.sin(timeSec * 2.1);
-    const coreR = scale * (0.28 + explode * 0.42) * corePulse;
-    const coreGlow = ctx.createRadialGradient(cx, cy, 1, cx, cy, coreR * 1.4);
-    if (isLight) {
-      coreGlow.addColorStop(0, "rgba(29, 78, 216, 0.55)");
-      coreGlow.addColorStop(0.55, "rgba(59, 130, 246, 0.14)");
-      coreGlow.addColorStop(1, "rgba(29, 78, 216, 0)");
-    } else {
-      coreGlow.addColorStop(0, "rgba(186, 230, 253, 0.78)");
-      coreGlow.addColorStop(0.5, "rgba(56, 189, 248, 0.22)");
-      coreGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.font = isFa ? faFont(isNarrow ? 9.5 : 11, 500) : monoFont(isNarrow ? 8.5 : 10, 500);
+      ctx.textAlign = align("left");
+      ctx.fillStyle = okStroke(0.80 * w1);
+      ctx.fillText(isFa ? "تراکنش اول: ثبت قطعی (۱۴۰ms)" : "TX #1 → COMMIT (140ms)", mx(m1GateX + boxW * 0.62), m1MidY - m1SpanY * 0.28);
+      ctx.fillStyle = mutedLine(0.76 * w1);
+      ctx.fillText(isFa ? "تکرار دوم: مسدودسازی بدون اثر" : "RETRY #2 → IDEMPOTENT NO-OP", mx(m1GateX + boxW * 0.56), m1MidY + m1SpanY * 0.72);
+      ctx.fillStyle = badStroke(0.72 * w1);
+      ctx.fillText(isFa ? "تلاش مجدد تایم‌اوت" : "TIMEOUT RETRY", mx(m1Left), m1MidY + m1SpanY * 0.46);
     }
-    ctx.fillStyle = coreGlow;
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR * 1.4, 0, Math.PI * 2);
-    ctx.fill();
 
-    // Directional studio lighting vector
-    const L = [-0.45, -0.58, 0.68];
-    const Llen = Math.hypot(L[0], L[1], L[2]);
-    L[0] /= Llen; L[1] /= Llen; L[2] /= Llen;
+    if (w2 > 0.04) {
+      const slotW = (m2Right - m2Left) / ARUZ_PATTERN.length;
+      const barY = m2MidY - m2SpanY * 0.72;
+      ctx.font = isFa ? faFont(isNarrow ? 9.5 : 11, 500) : monoFont(isNarrow ? 8.5 : 9.5, 500);
+      ctx.textAlign = align("left");
+      ctx.fillStyle = hiStroke(0.78 * w2);
+      ctx.fillText(isFa ? "وزن عروضی: — ∪ — — | — ∪ — — | — ∪ —" : "ARUZ CADENCE · — ∪ — — | — ∪ — — | — ∪ —", mx(m2Left), barY - 14);
 
-    // Transform, depth-sort, and shade all 20 faceted icosahedron plates
-    const drawFaces = ICO_FACES.map((f) => {
-      const nRot = rotVec(f.normal, rx, ry, rz);
-      const offset = explode * 0.92;
-      const pts = f.verts.map((v) => {
-        const rv = rotVec([v[0] + f.normal[0] * offset, v[1] + f.normal[1] * offset, v[2] + f.normal[2] * offset], rx, ry, rz);
-        return proj(rv);
+      ARUZ_PATTERN.forEach((isLong, idx) => {
+        const sxLog = m2Left + idx * slotW + slotW * 0.14;
+        const sw = slotW * (isLong ? 0.72 : 0.34);
+        const xA = mx(sxLog);
+        const xB = mx(sxLog + sw);
+        ctx.strokeStyle = inkStroke((isLong ? 0.45 : 0.32) * w2);
+        ctx.lineWidth = isLong ? 2.2 : 1.4;
+        ctx.beginPath();
+        if (isLong) {
+          ctx.moveTo(xA, barY);
+          ctx.lineTo(xB, barY);
+        } else {
+          ctx.arc((xA + xB) * 0.5, barY - 2, sw * 0.55, 0.15 * Math.PI, 0.85 * Math.PI);
+        }
+        ctx.stroke();
+
+        const guideX = mx(sxLog + sw * 0.5);
+        ctx.strokeStyle = inkStroke(0.08 * w2);
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(guideX, barY + 8);
+        ctx.lineTo(guideX, m2MidY + m2SpanY * 0.62);
+        ctx.stroke();
       });
-      const avgZ = (pts[0][2] + pts[1][2] + pts[2][2]) / 3;
-      return { pts, nRot, avgZ };
-    }).sort((a, b) => a.avgZ - b.avgZ);
 
-    drawFaces.forEach(({ pts, nRot }) => {
-      // Backface dimming (translucent smoked-glass back plates when exploded)
-      const isFront = nRot[2] > -0.05;
-      if (!isFront && explode < 0.04) return;
-
-      const diff = Math.max(0, nRot[0] * L[0] + nRot[1] * L[1] + nRot[2] * L[2]);
-      const rim = Math.pow(1 - Math.max(0, nRot[2]), 2.2);
-      const spec = Math.pow(Math.max(0, nRot[2] * 0.8 + diff * 0.35), 10);
-
+      const gateX = mx(m2GateX);
+      ctx.strokeStyle = hiStroke(0.45 * w2);
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([3, 4]);
       ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      ctx.lineTo(pts[1][0], pts[1][1]);
-      ctx.lineTo(pts[2][0], pts[2][1]);
-      ctx.closePath();
+      ctx.moveTo(gateX, barY + 6);
+      ctx.lineTo(gateX, m2MidY + m2SpanY * 0.68);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-      if (isLight) {
-        const shade = Math.round(238 - diff * 36 - (isFront ? 0 : 18));
-        const blue = Math.round(248 - diff * 18);
-        const alpha = isFront ? (0.78 + diff * 0.16) : 0.24;
-        ctx.fillStyle = `rgba(${shade - 10}, ${shade}, ${blue}, ${alpha.toFixed(2)})`;
-        ctx.fill();
-        ctx.lineWidth = isFront ? 1.1 : 0.65;
-        ctx.strokeStyle = isFront
-          ? `rgba(29, 78, 216, ${(0.22 + rim * 0.42).toFixed(2)})`
-          : "rgba(100, 116, 139, 0.2)";
-        ctx.stroke();
-      } else {
-        const r = Math.round(14 + diff * 46 + spec * 72);
-        const g = Math.round(24 + diff * 68 + spec * 88);
-        const b = Math.round(42 + diff * 96 + rim * 55 + spec * 90);
-        const alpha = isFront ? (0.72 + diff * 0.20) : 0.22;
-        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
-        ctx.fill();
-        ctx.lineWidth = isFront ? 1.05 : 0.6;
-        ctx.strokeStyle = isFront
-          ? `rgba(186, 230, 253, ${(0.18 + rim * 0.46).toFixed(2)})`
-          : "rgba(56, 189, 248, 0.16)";
-        ctx.stroke();
+      ctx.font = isFa ? faFont(isNarrow ? 9.5 : 10.8, 500) : monoFont(isNarrow ? 8.5 : 9.5, 500);
+      ctx.textAlign = "center";
+      ctx.fillStyle = hiStroke(0.86 * w2);
+      ctx.fillText(isFa ? "ارزیاب وزن و واژگان (۵ms)" : "ARUZ DP · 5ms + LEXICON", gateX, m2MidY + m2SpanY * 0.82);
+
+      ctx.textAlign = align("right");
+      ctx.fillStyle = okStroke(0.88 * w2);
+      ctx.fillText(isFa ? "منتخب BoN-4 · ۰٫۹۸۲" : "BoN-4 WINNER · 0.982", mx(m2Right), m2MidY - m2SpanY * 0.30);
+      ctx.fillStyle = mutedLine(0.72 * w2);
+      ctx.fillText(isFa ? "۳ خروجی ناموزون حذف شد" : "3 OFF-METER PRUNED", mx(m2GateX - 10), m2MidY + m2SpanY * 0.56);
+    }
+
+    if (w3 > 0.04) {
+      ctx.strokeStyle = inkStroke(0.24 * w3);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(m3Cx, m3Cy, m3Rx, m3Ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = okStroke(0.32 * w3);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.ellipse(m3Cx, m3Cy, m3Rx * 0.42, m3Ry * 0.42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+
+    // Morph all 96 continuous signal traces across the 4 engineering mechanisms
+    ctx.save();
+    ctx.globalCompositeOperation = isLight ? "source-over" : "lighter";
+    const SEGS = 36;
+
+    for (let i = 0; i < STRAND_COUNT; i++) {
+      const st = strands[i];
+      ctx.beginPath();
+
+      const pulsePos = ((timeSec * (0.28 + st.speed * 0.14) + st.u * 1.7) % 1);
+      let pxPulse = 0, pyPulse = 0;
+
+      for (let k = 0; k <= SEGS; k++) {
+        const f = k / SEGS;
+
+        // State 0: Raw jitter -> dampened laminar signal past Invariant Meridian
+        const x0 = mx(lerp(m0Right, m0Left, f)) + pointerX * 10 * st.depth * ptrSign;
+        const pastGate = smoothstep(0.56, 0.72, f);
+        const rawNoise = (
+          Math.sin(f * st.freq * 7.2 - timeSec * st.speed * 2.4 + st.phase) * 0.65 +
+          Math.sin(f * 19.0 + st.phase * 2.1 - timeSec * 4.2) * 0.35
+        ) * (1 - pastGate) * 26 * st.jitterAmp;
+        const fanSpread = st.lane * m0SpanY * 0.5 * lerp(1.0, 0.58, pastGate);
+        const y0 = m0MidY + fanSpread + rawNoise + pointerY * 8 * st.depth;
+
+        // State 1: CAS Lock & Retry Deflection Pipeline
+        const x1 = mx(lerp(m1Left, m1Right, f)) + pointerX * 8 * st.depth * ptrSign;
+        const gatePass = smoothstep(0.42, 0.62, f);
+        let y1;
+        if (!st.isRetry) {
+          const entryY = m1MidY - m1SpanY * 0.35 + st.lane * 16;
+          const commitY = m1MidY - m1SpanY * 0.14 + st.lane * 7;
+          y1 = lerp(entryY, commitY, gatePass) + Math.sin(f * 8 - timeSec * 2 + st.phase) * 1.4;
+        } else {
+          const retryIn = m1MidY + m1SpanY * 0.32 + st.lane * 14;
+          const deflected = m1MidY + m1SpanY * 0.64 + st.lane * 10;
+          y1 = lerp(retryIn, deflected, gatePass) + Math.sin(f * 10 - timeSec * 1.5 + st.phase) * (1 - gatePass) * 4;
+        }
+        y1 += pointerY * 6 * st.depth;
+
+        // State 2: Shaer-Fa Aruz Cadence + BoN-4 Candidate Beams
+        const isWinner = st.beamIdx === 3;
+        const fClamped = isWinner ? f : Math.min(f, 0.64 + (st.beamIdx * 0.02));
+        const x2 = mx(lerp(m2Left, m2Right, fClamped)) + pointerX * 8 * st.depth * ptrSign;
+        const slotPos = fClamped * (ARUZ_PATTERN.length - 1);
+        const sIdx = Math.min(ARUZ_PATTERN.length - 1, Math.floor(slotPos));
+        const sFrac = slotPos - sIdx;
+        const crestH = ARUZ_PATTERN[sIdx] ? -18 : -6;
+        const aruzWave = Math.sin(sFrac * Math.PI) * crestH;
+        let y2;
+        if (isWinner) {
+          y2 = m2MidY - m2SpanY * 0.08 + aruzWave + (st.u - 0.5) * 10;
+        } else {
+          const drift = (st.beamIdx - 1) * m2SpanY * 0.28 + Math.sin(fClamped * 9 + st.phase + timeSec * 0.9) * 14 * fClamped;
+          y2 = m2MidY + m2SpanY * 0.14 + drift + (st.u - 0.5) * 8;
+        }
+        y2 += pointerY * 6 * st.depth;
+
+        // State 3: Directed 6-Chain Curved Ingress Arcs -> Central Edge Hub (centered in both LTR & RTL)
+        const ch = chainCoords[st.chainIdx];
+        const midAngle = Math.atan2(ch.y - m3Cy, ch.x - m3Cx) + (st.lane * 0.38);
+        const ctrlR = 0.54;
+        const ctrlX = m3Cx + Math.cos(midAngle) * m3Rx * ctrlR;
+        const ctrlY = m3Cy + Math.sin(midAngle) * m3Ry * ctrlR;
+        const inv = 1 - f;
+        const x3 = inv * inv * ch.x + 2 * inv * f * ctrlX + f * f * m3Cx + pointerX * 6 * f;
+        const y3 = inv * inv * ch.y + 2 * inv * f * ctrlY + f * f * m3Cy + pointerY * 5 * f;
+
+        const xa = lerp(x0, x1, b01);
+        const ya = lerp(y0, y1, b01);
+        const xb = lerp(xa, x2, b12);
+        const yb = lerp(ya, y2, b12);
+        const x  = lerp(xb, x3, b23);
+        const y  = lerp(yb, y3, b23);
+
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        if (Math.abs(f - pulsePos) <= 0.5 / SEGS) { pxPulse = x; pyPulse = y; }
       }
-    });
 
-    // 6 orbiting metallic satellite nodes
-    SATELLITES.forEach((sat, idx) => {
-      const a = sat.angle + s * Math.PI * 2.2 + timeSec * 0.28;
-      const rr = sat.radius * (1 + explode * 0.26);
-      const raw = [Math.cos(a) * rr, Math.sin(a) * rr * Math.sin(sat.tilt), Math.sin(a) * rr * Math.cos(sat.tilt)];
-      const p = proj(rotVec(raw, rx * 0.4, ry * 0.3, 0));
-      const nr = Math.max(1.8, (idx % 2 === 0 ? 3.8 : 2.8) * p[3]);
+      let emphasis = st.bright;
+      if (w1 > 0.3 && st.isRetry) emphasis *= 0.42;
+      if (w2 > 0.3 && st.beamIdx !== 3) emphasis *= 0.34;
+      if (w2 > 0.3 && st.beamIdx === 3) emphasis = Math.min(1, emphasis * 1.45);
+
+      const alphaBase = (isLight ? 0.14 : 0.12) + emphasis * (isLight ? 0.24 : 0.28);
+      ctx.lineWidth = st.weight * (w2 > 0.3 && st.beamIdx === 3 ? 1.25 : 0.95);
+      if (w2 > 0.45 && st.beamIdx === 3) {
+        ctx.strokeStyle = hiStroke(alphaBase * 1.15);
+      } else if (w1 > 0.45 && st.isRetry) {
+        ctx.strokeStyle = mutedLine(alphaBase * 0.9);
+      } else {
+        ctx.strokeStyle = emphasis > 0.72 ? hiStroke(alphaBase) : inkStroke(alphaBase);
+      }
+      ctx.stroke();
+
+      if (i % 3 === 0 && pxPulse !== 0) {
+        const isHot = (w2 > 0.4 && st.beamIdx === 3) || (w1 > 0.4 && !st.isRetry) || w3 > 0.4 || w0 > 0.4;
+        ctx.fillStyle = isHot ? hiStroke(isLight ? 0.65 : 0.82) : mutedLine(0.38);
+        ctx.beginPath();
+        ctx.arc(pxPulse, pyPulse, isHot ? 2.1 : 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // Foreground Scene 3 Hub & 6-Chain Nodes (palette-matched #080c14 / #f8fafc)
+    if (w3 > 0.08) {
+      ctx.save();
+      const hubR = isNarrow ? 23 : 29;
+      ctx.fillStyle = isLight ? `rgba(248,250,252,${(0.98 * w3).toFixed(3)})` : `rgba(8,12,20,${(0.98 * w3).toFixed(3)})`;
       ctx.beginPath();
-      ctx.arc(p[0], p[1], nr, 0, Math.PI * 2);
-      ctx.fillStyle = isLight ? "rgba(29, 78, 216, 0.85)" : "rgba(186, 230, 253, 0.92)";
+      ctx.arc(m3Cx, m3Cy, hubR, 0, Math.PI * 2);
       ctx.fill();
-    });
+      ctx.strokeStyle = hiStroke(0.78 * w3);
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      ctx.font = monoFont(isNarrow ? 8 : 9.2, 600);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = hiStroke(0.96 * w3);
+      ctx.fillText("EDGE", m3Cx, m3Cy - 5);
+      ctx.fillStyle = mutedLine(0.86 * w3);
+      ctx.fillText("DEDUP", m3Cx, m3Cy + 7);
+
+      chainCoords.forEach((c) => {
+        ctx.fillStyle = isLight ? `rgba(248,250,252,${(0.98 * w3).toFixed(3)})` : `rgba(8,12,20,${(0.98 * w3).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, isNarrow ? 15 : 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = hiStroke(0.68 * w3);
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+
+        ctx.font = monoFont(isNarrow ? 8 : 9.6, 600);
+        ctx.fillStyle = hiStroke(0.95 * w3);
+        ctx.fillText(c.name, c.x, c.y);
+      });
+      ctx.restore();
+    }
   }
 
   const storyStage = document.getElementById("story-stage");
-
   const scrollCue = document.getElementById("scrollCue");
   const hudLabel = document.getElementById("hudLabel");
   const hudBars = [...document.querySelectorAll("[data-hb]")];
   const HUD_TITLES = [
-    "<strong><bdi dir=\"ltr\">00 / 04</bdi></strong> · PROLOGUE",
-    "<strong><bdi dir=\"ltr\">01 / 04</bdi></strong> · RELIABILITY",
-    "<strong><bdi dir=\"ltr\">02 / 04</bdi></strong> · APPLIED AI",
-    "<strong><bdi dir=\"ltr\">03 / 04</bdi></strong> · OPEN SOURCE",
+    '<strong><bdi dir="ltr">00 / 04</bdi></strong> · PROLOGUE',
+    '<strong><bdi dir="ltr">01 / 04</bdi></strong> · CONCURRENCY',
+    '<strong><bdi dir="ltr">02 / 04</bdi></strong> · VERIFICATION',
+    '<strong><bdi dir="ltr">03 / 04</bdi></strong> · LIVE MESH',
   ];
   const HUD_TITLES_FA = [
-    "<strong><bdi dir=\"ltr\">00 / 04</bdi></strong> · آغاز",
-    "<strong><bdi dir=\"ltr\">01 / 04</bdi></strong> · پایداری",
-    "<strong><bdi dir=\"ltr\">02 / 04</bdi></strong> · هوش مصنوعی",
-    "<strong><bdi dir=\"ltr\">03 / 04</bdi></strong> · متن‌باز",
+    '<strong><bdi dir="ltr">00 / 04</bdi></strong> · آغاز',
+    '<strong><bdi dir="ltr">01 / 04</bdi></strong> · همزمانی',
+    '<strong><bdi dir="ltr">02 / 04</bdi></strong> · ارزیابی',
+    '<strong><bdi dir="ltr">03 / 04</bdi></strong> · شبکه زنده',
   ];
 
   function updateScenes(s) {
     if (reducedMotion) return;
-    // Determine chapter purely from monotonic s thresholds so rail never flickers back to Opening
     const activeIdx = s < 0.24 ? 0 : s < 0.53 ? 1 : s < 0.80 ? 2 : 3;
     if (storyStage) storyStage.setAttribute("data-ch", String(activeIdx));
     for (let i = 0; i < scenes.length; i++) {
@@ -1949,7 +2223,6 @@
     const dt = Math.min(64, Math.max(1, now - lastTs));
     lastTs = now;
 
-    // Global scroll progress hairline
     const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     progressLine.style.width = `${clamp01(window.scrollY / docMax) * 100}%`;
 
@@ -1975,60 +2248,106 @@
   updateScenes(0);
   requestAnimationFrame(tick);
 
-  // ── 3. Interactive Shaer-Fa Stage Explorer ──────────────────────────
+  // ── 3. Interactive Shaer-Fa Stage Explorer (Bilingual EN / FA) ──────
   const STAGES = {
     base: {
-      rank: "0.147", rankPct: 14.7, qaf: "6.7% (2/30)", qafPct: 6.7, lex: "96.7%", lexPct: 96.7,
-      note: "Stage 0 · Unaligned Qwen3-1.7B Baseline",
+      rankPct: 14.7, qafPct: 6.7, lexPct: 96.7,
       poem: "پیرمردی که کفش می‌دوزد هر روز<br/>در خیال پسرش گریه می‌کند هنوز",
-      meta: "Fluent prose disguised as verse — breaks classical Aruz meter & rhyme structure across held-out P01–P30.",
+      en: {
+        rank: "0.147", qaf: "6.7% (2/30)", lex: "96.7%",
+        note: "Stage 0 · Unaligned Qwen3-1.7B Baseline",
+        meta: "Fluent prose disguised as verse — breaks classical Aruz meter & rhyme structure across held-out P01–P30.",
+      },
+      fa: {
+        rank: "۰٫۱۴۷", qaf: "۶٫۷٪ (۲ از ۳۰)", lex: "۹۶٫۷٪",
+        note: "مرحله ۰: مدل پایه Qwen3-1.7B بدون هم‌ترازی",
+        meta: "نثر روان در قالب شعر: وزن عروضی و ساختار قافیه روی نمونه‌های دیده‌نشده P01 تا P30 رعایت نشده است.",
+      },
     },
     sft: {
-      rank: "0.852", rankPct: 85.2, qaf: "43.3% (13/30)", qafPct: 43.3, lex: "93.3%", lexPct: 93.3,
-      note: "Stage 1b · Qwen3.5-9B Two-Stage Direct + Reasoning Replay SFT",
+      rankPct: 85.2, qafPct: 43.3, lexPct: 93.3,
       poem: "بر درِ دکان نشسته پیرِ دوزنده به غم<br/>یادِ فرزندش بماند در دلش هر دم به هم",
-      meta: "eval_loss=0.9666, tok_acc=81.15% on zero-contamination shaer_fa_v3 · 0 Ganjoor copies.",
+      en: {
+        rank: "0.852", qaf: "43.3% (13/30)", lex: "93.3%",
+        note: "Stage 1b · Qwen3.5-9B Two-Stage Direct + Reasoning Replay SFT",
+        meta: "eval_loss=0.9666, tok_acc=81.15% on zero-contamination shaer_fa_v3 · 0 Ganjoor copies.",
+      },
+      fa: {
+        rank: "۰٫۸۵۲", qaf: "۴۳٫۳٪ (۱۳ از ۳۰)", lex: "۹۳٫۳٪",
+        note: "مرحله ۱b: آموزش نظارت‌شده دومرحله‌ای روی Qwen3.5-9B",
+        meta: "مقدار eval_loss=0.9666 و دقت توکن ۸۱٫۱۵٪ روی پیکره بدون نشت shaer_fa_v3 با صفر کپی از گنجور.",
+      },
     },
     ddpo: {
-      rank: "0.884", rankPct: 88.4, qaf: "40.0% (12/30)", qafPct: 40.0, lex: "95.0%", lexPct: 95.0,
-      note: "Stage 3 · Qwen3.5-9B Dual-Adapter DDPO (600 pairs, 97.16% pref_acc)",
+      rankPct: 88.4, qafPct: 40.0, lexPct: 95.0,
       poem: "بند کفشی را که با دل دوخته<br/>پای طفلی دید و جانش سوخته",
-      meta: "Bit-exact logits_to_keep eliminated T4 OOM and cut fake OOV rhyme words 2.3x (11.7% → 5.0%).",
+      en: {
+        rank: "0.884", qaf: "40.0% (12/30)", lex: "95.0%",
+        note: "Stage 3 · Qwen3.5-9B Dual-Adapter DDPO (600 pairs, 97.16% pref_acc)",
+        meta: "Bit-exact logits_to_keep eliminated T4 OOM and cut fake OOV rhyme words 2.3x (11.7% → 5.0%).",
+      },
+      fa: {
+        rank: "۰٫۸۸۴", qaf: "۴۰٪ (۱۲ از ۳۰)", lex: "۹۵٪",
+        note: "مرحله ۳: بهینه‌سازی Dual-Adapter DDPO با ۶۰۰ جفت مقایسه",
+        meta: "تکنیک دقیق logits_to_keep خطای حافظه T4 را حذف کرد و قافیه‌های ساختگی را ۲٫۳ برابر کاهش داد (از ۱۱٫۷٪ به ۵٪).",
+      },
     },
     bon4: {
-      rank: "0.982", rankPct: 98.2, qaf: "70.0% (21/30)", qafPct: 70.0, lex: "95.0%", lexPct: 95.0,
-      note: "Stage 5 · Sovereign 9B DDPO + Best-of-4 Verifier Reranking",
+      rankPct: 98.2, qafPct: 70.0, lexPct: 95.0,
       poem: "بر گل‌بنِ کوزه بنگر این نقشِ کهن<br/>در گردشِ ایام رها کن غمِ تن",
-      meta: "Verified by Layer-1 Aruz DP + 14.28M Ganjoor anti-copy index · 0 copies · 70% qafiyeh compliance.",
+      en: {
+        rank: "0.982", qaf: "70.0% (21/30)", lex: "95.0%",
+        note: "Stage 5 · Sovereign 9B DDPO + Best-of-4 Verifier Reranking",
+        meta: "Verified by Layer-1 Aruz DP + 14.28M Ganjoor anti-copy index · 0 copies · 70% qafiyeh compliance.",
+      },
+      fa: {
+        rank: "۰٫۹۸۲", qaf: "۷۰٪ (۲۱ از ۳۰)", lex: "۹۵٪",
+        note: "مرحله ۵: مدل 9B با DDPO و بازرتبه‌بندی Best-of-4",
+        meta: "بررسی‌شده با ارزیاب عروض لایه اول و نمایه ضدکپی ۱۴٫۲۸ میلیون بیت گنجور: صفر کپی و ۷۰٪ قافیه دقیق.",
+      },
     },
     v92: {
-      rank: "0.940", rankPct: 94.0, qaf: "90.0% (18/20)", qafPct: 90.0, lex: "100.0%", lexPct: 100.0,
-      note: "V9.2 Composer · Unseen Generalization P01–P20 (p=0.00195)",
+      rankPct: 94.0, qafPct: 90.0, lexPct: 100.0,
       poem: "از شعله‌زار خانه گریزان، گلی به دست<br/>در فکرِ آن طراوتِ گل، دل به غم نبست",
-      meta: "18/20 fixed strict-dual verified, 0 OOV fake words, 0 hits on 14.28M Ganjoor n-grams.",
+      en: {
+        rank: "0.940", qaf: "90.0% (18/20)", lex: "100.0%",
+        note: "V9.2 Composer · Unseen Generalization P01–P20 (p=0.00195)",
+        meta: "18/20 fixed strict-dual verified, 0 OOV fake words, 0 hits on 14.28M Ganjoor n-grams.",
+      },
+      fa: {
+        rank: "۰٫۹۴۰", qaf: "۹۰٪ (۱۸ از ۲۰)", lex: "۱۰۰٪",
+        note: "نسخه V9.2: تعمیم روی موضوعات دیده‌نشده P01 تا P20",
+        meta: "۱۸ از ۲۰ بیت با رعایت هم‌زمان وزن و قافیه دقیق، صفر واژه ساختگی و صفر هم‌پوشانی با گنجور.",
+      },
     },
   };
+  let activeStageKey = "bon4";
   const stageTabs = [...document.querySelectorAll(".lab-tab")];
-  stageTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const s = STAGES[tab.dataset.stage];
-      if (!s) return;
-      stageTabs.forEach((t) => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
-      document.getElementById("mRank").textContent = s.rank;
-      document.getElementById("bRank").style.width = s.rankPct + "%";
-      document.getElementById("mQaf").textContent = s.qaf;
-      document.getElementById("bQaf").style.width = s.qafPct + "%";
-      document.getElementById("mLex").textContent = s.lex;
-      document.getElementById("bLex").style.width = s.lexPct + "%";
-      document.getElementById("stageNote").textContent = s.note;
-      document.getElementById("stagePoem").innerHTML = s.poem;
-      document.getElementById("stageMeta").textContent = s.meta;
+  function renderStage(key) {
+    activeStageKey = key;
+    const s = STAGES[key];
+    if (!s) return;
+    const loc = root.getAttribute("lang") === "fa" ? s.fa : s.en;
+    stageTabs.forEach((t) => {
+      const on = t.dataset.stage === key;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
     });
+    document.getElementById("mRank").textContent = loc.rank;
+    document.getElementById("bRank").style.width = s.rankPct + "%";
+    document.getElementById("mQaf").textContent = loc.qaf;
+    document.getElementById("bQaf").style.width = s.qafPct + "%";
+    document.getElementById("mLex").textContent = loc.lex;
+    document.getElementById("bLex").style.width = s.lexPct + "%";
+    document.getElementById("stageNote").textContent = loc.note;
+    document.getElementById("stagePoem").innerHTML = s.poem;
+    document.getElementById("stageMeta").textContent = loc.meta;
+  }
+  stageTabs.forEach((tab) => {
+    tab.addEventListener("click", () => renderStage(tab.dataset.stage));
   });
 
-  // ── 4. Tier-1 Pure CSS 3D Tilt Cards (rAF + CSS vars, zero reflow) ──
+  // ── 4. Tier-1 Pure CSS 3D Tilt Cards ────────────────────────────────
   if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".tilt-card").forEach((card) => {
       let raf = 0;
@@ -2052,53 +2371,94 @@
     });
   }
 
-  // ── 4b. Interactive CAS / FOR UPDATE Failure Replay Simulator ───────
+  // ── 4b. Interactive CAS / FOR UPDATE Failure Replay (Bilingual) ─────
   const SCENARIOS = {
     timeout: {
-      badStatus: "DOUBLE WRITE",
-      okStatus: "EXACTLY-ONCE",
-      badVerdict: "2 CRM Deals / -$200",
-      okVerdict: "1 Deal / -$100 (Verified)",
-      bad: [
-        { t: "T+0ms",  txt: "Worker #1 commits deal to CRM" },
-        { t: "T+42ms", txt: "NAT drop: HTTP 200 ACK lost in transit" },
-        { t: "T+90ms", txt: "Caller times out → fires blind retry" },
-        { t: "T+135ms", txt: "No idempotency gate → duplicate write!", cls: "fail" },
-      ],
-      ok: [
-        { t: "T+0ms",  txt: "Acquire versioned CAS lease (v1 → v2)" },
-        { t: "T+42ms", txt: "Commit + persist idempotency key; ACK lost" },
-        { t: "T+90ms", txt: "Retry arrives with same key / stale CAS v1" },
-        { t: "T+104ms", txt: "CAS rejects duplicate → return cached 200 OK", cls: "pass" },
-      ],
+      en: {
+        badStatus: "DOUBLE WRITE",
+        okStatus: "EXACTLY-ONCE",
+        badVerdict: "2 CRM Deals / -$200",
+        okVerdict: "1 Deal / -$100 (Verified)",
+        bad: [
+          { t: "T+0ms", txt: "Worker #1 commits deal to CRM" },
+          { t: "T+42ms", txt: "NAT drop: HTTP 200 ACK lost in transit" },
+          { t: "T+90ms", txt: "Caller times out → fires blind retry" },
+          { t: "T+135ms", txt: "No idempotency gate → duplicate write!", cls: "fail" },
+        ],
+        ok: [
+          { t: "T+0ms", txt: "Acquire versioned CAS lease (v1 → v2)" },
+          { t: "T+42ms", txt: "Commit + persist idempotency key; ACK lost" },
+          { t: "T+90ms", txt: "Retry arrives with same key / stale CAS v1" },
+          { t: "T+104ms", txt: "CAS rejects duplicate → return cached 200 OK", cls: "pass" },
+        ],
+      },
+      fa: {
+        badStatus: "ثبت تکراری",
+        okStatus: "دقیقاً یک‌بار",
+        badVerdict: "۲ معامله در CRM / کسر ۲۰۰ دلار",
+        okVerdict: "۱ معامله / کسر ۱۰۰ دلار",
+        bad: [
+          { t: "۰ms", txt: "ورکر اول معامله را در CRM ثبت می‌کند" },
+          { t: "۴۲ms", txt: "افت بسته شبکه: پاسخ ۲۰۰ در مسیر گم می‌شود" },
+          { t: "۹۰ms", txt: "کلاینت تایم‌اوت می‌خورد و دوباره ارسال می‌کند" },
+          { t: "۱۳۵ms", txt: "نبود کلید یکتایی: معامله دوباره ثبت شد!", cls: "fail" },
+        ],
+        ok: [
+          { t: "۰ms", txt: "دریافت قفل CAS نسخه‌دار (از v1 به v2)" },
+          { t: "۴۲ms", txt: "ثبت تراکنش و ذخیره کلید یکتایی؛ پاسخ گم می‌شود" },
+          { t: "۹۰ms", txt: "درخواست تکراری با کلید یکسان یا نسخه کهنه می‌رسد" },
+          { t: "۱۰۴ms", txt: "تکرار رد می‌شود و پاسخ قبلی برگردانده می‌شود", cls: "pass" },
+        ],
+      },
     },
     race: {
-      badStatus: "OVERDRAFT RACE",
-      okStatus: "SERIALIZED LOCK",
-      badVerdict: "-$100 Balance (Overdraft)",
-      okVerdict: "$0 Balance · 2nd Rejected",
-      bad: [
-        { t: "T+0ms", txt: "Req A reads wallet balance = $100" },
-        { t: "T+2ms", txt: "Req B reads stale balance = $100" },
-        { t: "T+18ms", txt: "Req A deducts $100 → balance = $0" },
-        { t: "T+21ms", txt: "Req B deducts $100 → double-spend!", cls: "fail" },
-      ],
-      ok: [
-        { t: "T+0ms", txt: "Req A locks row: SELECT ... FOR UPDATE" },
-        { t: "T+2ms", txt: "Req B blocks cleanly on row lock" },
-        { t: "T+14ms", txt: "Req A freezes tariff snapshot & commits ($0)" },
-        { t: "T+16ms", txt: "Req B reads $0 → HTTP 409 Insufficient Funds", cls: "pass" },
-      ],
+      en: {
+        badStatus: "OVERDRAFT RACE",
+        okStatus: "SERIALIZED LOCK",
+        badVerdict: "-$100 Balance (Overdraft)",
+        okVerdict: "$0 Balance · 2nd Rejected",
+        bad: [
+          { t: "T+0ms", txt: "Req A reads wallet balance = $100" },
+          { t: "T+2ms", txt: "Req B reads stale balance = $100" },
+          { t: "T+18ms", txt: "Req A deducts $100 → balance = $0" },
+          { t: "T+21ms", txt: "Req B deducts $100 → double-spend!", cls: "fail" },
+        ],
+        ok: [
+          { t: "T+0ms", txt: "Req A locks row: SELECT ... FOR UPDATE" },
+          { t: "T+2ms", txt: "Req B blocks cleanly on row lock" },
+          { t: "T+14ms", txt: "Req A freezes tariff snapshot & commits ($0)" },
+          { t: "T+16ms", txt: "Req B reads $0 → HTTP 409 Insufficient Funds", cls: "pass" },
+        ],
+      },
+      fa: {
+        badStatus: "برداشت هم‌زمان",
+        okStatus: "قفل سطری مرتب",
+        badVerdict: "موجودی ۱۰۰- دلار (منفی شده)",
+        okVerdict: "موجودی ۰ دلار و رد درخواست دوم",
+        bad: [
+          { t: "۰ms", txt: "درخواست A موجودی را ۱۰۰ دلار می‌خواند" },
+          { t: "۲ms", txt: "درخواست B همان موجودی ۱۰۰ دلار را می‌خواند" },
+          { t: "۱۸ms", txt: "درخواست A مبلغ را کسر می‌کند (موجودی ۰)" },
+          { t: "۲۱ms", txt: "درخواست B هم کسر می‌کند: برداشت دوگانه!", cls: "fail" },
+        ],
+        ok: [
+          { t: "۰ms", txt: "درخواست A سطر را با FOR UPDATE قفل می‌کند" },
+          { t: "۲ms", txt: "درخواست B تا آزاد شدن قفل منتظر می‌ماند" },
+          { t: "۱۴ms", txt: "تعرفه تثبیت و تراکنش اول ثبت می‌شود (موجودی ۰)" },
+          { t: "۱۶ms", txt: "درخواست B موجودی ۰ می‌بیند و خطای ۴۰۹ می‌گیرد", cls: "pass" },
+        ],
+      },
     },
   };
   let simTimers = [];
   let activeScenario = "timeout";
-  function runScenario(key) {
+  function runScenario(key, instant = false) {
     activeScenario = key;
     simTimers.forEach((id) => clearTimeout(id));
     simTimers = [];
-    const sc = SCENARIOS[key];
-    if (!sc) return;
+    const base = SCENARIOS[key];
+    if (!base) return;
+    const sc = root.getAttribute("lang") === "fa" ? base.fa : base.en;
     document.querySelectorAll(".sim-btn[data-scenario]").forEach((b) => {
       b.classList.toggle("active", b.dataset.scenario === key);
     });
@@ -2109,12 +2469,12 @@
 
     const badEl = document.getElementById("simBadSteps");
     const okEl = document.getElementById("simOkSteps");
-    badEl.innerHTML = sc.bad.map((s) => `<li class="sim-step ${s.cls || ""}"><span>${s.txt}</span><small>${s.t}</small></li>`).join("");
-    okEl.innerHTML = sc.ok.map((s) => `<li class="sim-step ${s.cls || ""}"><span>${s.txt}</span><small>${s.t}</small></li>`).join("");
+    badEl.innerHTML = sc.bad.map((s) => `<li class="sim-step ${s.cls || ""}"><span>${s.txt}</span><small><bdi dir="ltr">${s.t}</bdi></small></li>`).join("");
+    okEl.innerHTML = sc.ok.map((s) => `<li class="sim-step ${s.cls || ""}"><span>${s.txt}</span><small><bdi dir="ltr">${s.t}</bdi></small></li>`).join("");
 
     const badLis = [...badEl.querySelectorAll(".sim-step")];
     const okLis = [...okEl.querySelectorAll(".sim-step")];
-    if (reducedMotion) {
+    if (reducedMotion || instant) {
       badLis.forEach((li) => li.classList.add("lit"));
       okLis.forEach((li) => li.classList.add("lit"));
       return;
@@ -2132,45 +2492,57 @@
   document.getElementById("simReplayBtn")?.addEventListener("click", () => runScenario(activeScenario));
   runScenario("timeout");
 
-  // ── 4c. Forensic SONAR D1 Outage Before/After Toggle ───────────────
+  // ── 4c. Forensic SONAR D1 Outage Toggle (Bilingual) ─────────────────
   const D1_MODES = {
     before: {
-      num: "13,649,672 reads / 48h",
-      badge: "503 LOCKED @ 03:27 UTC",
-      badgeCls: "forensic-badge bad",
-      barPct: "100%",
-      barCls: "bar-fill",
-      barColor: "var(--bad)",
-      path: "recentWhalesFromWallet() ran 40,470× BEFORE INSERT OR IGNORE dedup (only 193 new whales) on an index missing detected_at DESC → exhausted 5M/day D1 free cap (code 7500).",
+      barPct: "100%", barColor: "var(--bad)", badgeCls: "forensic-badge bad",
+      en: {
+        num: "13,649,672 reads / 48h",
+        badge: "503 LOCKED @ 03:27 UTC",
+        path: "recentWhalesFromWallet() ran 40,470× BEFORE INSERT OR IGNORE dedup (only 193 new whales) on an index missing detected_at DESC → exhausted 5M/day D1 free cap (code 7500).",
+      },
+      fa: {
+        num: "۱۳٬۶۴۹٬۶۷۲ خوانش در ۴۸ ساعت",
+        badge: "قفل ۵۰۳ در ساعت ۰۳:۲۷ UTC",
+        path: "تابع بررسی تاریخچه ۴۰٬۴۷۰ بار پیش از حذف تکراری اجرا می‌شد (فقط ۱۹۳ تراکنش جدید) و سقف روزانه ۵ میلیون خوانش D1 پر شد.",
+      },
     },
     after: {
-      num: "~150K reads / 48h",
-      badge: "~90x CUT · LIVE",
-      badgeCls: "forensic-badge ok",
-      barPct: "3.5%",
-      barCls: "bar-fill ok",
-      barColor: "var(--ok)",
-      path: "INSERT OR IGNORE dedup first → shared per-tick loadWalletMap() → covering index idx_whales_from_chain_det (34.6ms) → KV-cached /latest & zero-D1 /health.",
+      barPct: "3.5%", barColor: "var(--ok)", badgeCls: "forensic-badge ok",
+      en: {
+        num: "~150K reads / 48h",
+        badge: "~90x CUT · LIVE",
+        path: "INSERT OR IGNORE dedup first → shared per-tick loadWalletMap() → covering index idx_whales_from_chain_det (34.6ms) → KV-cached /latest & zero-D1 /health.",
+      },
+      fa: {
+        num: "حدود ۱۵۰ هزار خوانش در ۴۸ ساعت",
+        badge: "کاهش ۹۰ برابری · فعال",
+        path: "حذف تکراری در گام اول، کش مشترک نگاشت کیف پول، نمایه پوششی ۳۴٫۶ms و سرو مسیرهای عمومی از KV بدون درگیر کردن D1.",
+      },
     },
   };
-  document.querySelectorAll(".seg-btn[data-d1]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const m = D1_MODES[btn.dataset.d1];
-      if (!m) return;
-      document.querySelectorAll(".seg-btn[data-d1]").forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", String(on));
-      });
-      document.getElementById("d1Num").textContent = m.num;
-      const bg = document.getElementById("d1Badge");
-      bg.textContent = m.badge;
-      bg.className = m.badgeCls;
-      const bar = document.getElementById("d1Bar");
-      bar.style.width = m.barPct;
-      bar.style.background = m.barColor;
-      document.getElementById("d1Path").textContent = m.path;
+  let activeD1Key = "after";
+  function renderD1(key) {
+    activeD1Key = key;
+    const m = D1_MODES[key];
+    if (!m) return;
+    const loc = root.getAttribute("lang") === "fa" ? m.fa : m.en;
+    document.querySelectorAll(".seg-btn[data-d1]").forEach((b) => {
+      const on = b.dataset.d1 === key;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
     });
+    document.getElementById("d1Num").textContent = loc.num;
+    const bg = document.getElementById("d1Badge");
+    bg.textContent = loc.badge;
+    bg.className = m.badgeCls;
+    const bar = document.getElementById("d1Bar");
+    bar.style.width = m.barPct;
+    bar.style.background = m.barColor;
+    document.getElementById("d1Path").textContent = loc.path;
+  }
+  document.querySelectorAll(".seg-btn[data-d1]").forEach((btn) => {
+    btn.addEventListener("click", () => renderD1(btn.dataset.d1));
   });
 
   // ── 5. Project Archive Filter ───────────────────────────────────────
@@ -2191,9 +2563,12 @@
   const toast = document.getElementById("toast");
   let toastTid = 0;
   document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+    const isFa = root.getAttribute("lang") === "fa";
     try {
       await navigator.clipboard.writeText("saman12382usp@gmail.com");
-      toast.textContent = "Copied saman12382usp@gmail.com";
+      toast.innerHTML = isFa
+        ? 'ایمیل <bdi dir="ltr">saman12382usp@gmail.com</bdi> کپی شد'
+        : "Copied saman12382usp@gmail.com";
     } catch (_) {
       toast.textContent = "saman12382usp@gmail.com";
     }
@@ -2202,8 +2577,46 @@
     toastTid = setTimeout(() => toast.classList.remove("show"), 2200);
   });
 
-  // ── 7. Live SONAR Multi-Chain Telemetry (Canonical mv3sxp7x4fkv-6d9) ─
+  // ── 7. Live SONAR Multi-Chain Telemetry (Bilingual State-Aware) ─────
   const SONAR_BASE = "https://whalesignal-bot.mv3sxp7x4fkv-6d9.workers.dev";
+  const SONAR_UI = {
+    en: {
+      connecting: "Connecting to whalesignal-bot…",
+      liveAlerts: "Live · 8 Workers Online",
+      staleAlerts: "Live KV Cache (D1 refresh 00:00 UTC)",
+      kvHealth: "KV Market Cache Active · D1 resets 00:00 UTC",
+      scanning: "Online · Scanning 6 Chains",
+      fallbackStatus: "Open SONAR Portal for live feed",
+      fallbackHl: "8 serverless workers healthy, KV market feed synced",
+      fallbackMeta: "BTC · ETH · SOL · TRON · BSC · Base",
+      ledgerOnline: "Online",
+      ledgerOnlineLbl: "SONAR · 8 Cloudflare Workers",
+      ledgerDefault: "6 Chains",
+      ledgerDefaultLbl: "SONAR Live Telemetry",
+      loadingHl: "Fetching live analyzed whale transfers…",
+      defaultHl: "Large on-chain transfer",
+      ago: (s) => s < 60 ? s + "s ago" : s < 3600 ? Math.floor(s / 60) + "m ago" : s < 86400 ? Math.floor(s / 3600) + "h ago" : Math.floor(s / 86400) + "d ago",
+    },
+    fa: {
+      connecting: "در حال اتصال به سرویس whalesignal…",
+      liveAlerts: "فعال: ۸ ورکر آنلاین",
+      staleAlerts: "کش زنده KV (به‌روزرسانی D1 ساعت ۰۰:۰۰ UTC)",
+      kvHealth: "کش زنده بازار فعال است؛ سهمیه D1 ساعت ۰۰:۰۰ UTC بازنشانی می‌شود",
+      scanning: "آنلاین و در حال پایش ۶ شبکه",
+      fallbackStatus: "برای دیدن فید زنده پورتال SONAR را باز کنید",
+      fallbackHl: "هر ۸ ورکر بدون سرور فعال و کش بازار همگام است",
+      fallbackMeta: "BTC · ETH · SOL · TRON · BSC · Base",
+      ledgerOnline: "آنلاین",
+      ledgerOnlineLbl: "SONAR: ۸ ورکر Cloudflare",
+      ledgerDefault: "۶ شبکه",
+      ledgerDefaultLbl: "پایش زنده SONAR",
+      loadingHl: "در حال دریافت آخرین تراکنش‌های بزرگ…",
+      defaultHl: "تراکنش بزرگ روی شبکه",
+      ago: (s) => s < 60 ? "همین الان" : s < 3600 ? `${Math.floor(s / 60).toLocaleString("fa-IR")} دقیقه پیش` : s < 86400 ? `${Math.floor(s / 3600).toLocaleString("fa-IR")} ساعت پیش` : `${Math.floor(s / 86400).toLocaleString("fa-IR")} روز پیش`,
+    },
+  };
+  let lastSonarState = { mode: "connecting", data: null };
+
   function fmtUSD(n) {
     if (n == null || !Number.isFinite(Number(n))) return "—";
     const v = Number(n);
@@ -2212,48 +2625,73 @@
     if (Math.abs(v) >= 1e3) return "$" + (v / 1e3).toFixed(0) + "K";
     return "$" + Math.round(v);
   }
-  function ago(ts) {
-    if (!ts) return "";
-    const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-    if (s < 60) return s + "s ago";
-    if (s < 3600) return Math.floor(s / 60) + "m ago";
-    if (s < 86400) return Math.floor(s / 3600) + "h ago";
-    return Math.floor(s / 86400) + "d ago";
-  }
   function renderMarket(mk) {
     if (!mk) return;
     if (mk.btc_price) document.getElementById("sonarBtc").textContent = "$" + Math.round(Number(mk.btc_price)).toLocaleString("en-US");
     if (mk.eth_price) document.getElementById("sonarEth").textContent = "$" + Math.round(Number(mk.eth_price)).toLocaleString("en-US");
     if (mk.fear_greed != null) document.getElementById("sonarFg").textContent = String(mk.fear_greed) + " / 100";
   }
-  function renderAlerts(alerts) {
-    const container = document.getElementById("sonarRows");
-    container.textContent = "";
-    alerts.slice(0, 3).forEach((al) => {
-      const row = document.createElement("div");
-      row.className = "live-row";
-      const left = document.createElement("div");
-      const hl = document.createElement("div");
-      hl.className = "live-row-hl";
-      hl.textContent = al.headline || "Large on-chain transfer";
-      const meta = document.createElement("div");
-      meta.className = "live-row-meta";
-      const sig = String(al.signal || "neutral").toLowerCase();
-      const sigSpan = document.createElement("span");
-      sigSpan.className = sig === "bullish" ? "sig-up" : sig === "bearish" ? "sig-down" : "sig-flat";
-      sigSpan.textContent = sig.toUpperCase();
-      meta.appendChild(sigSpan);
-      meta.appendChild(document.createTextNode(` · ${al.chain || "?"} · ${al.tx_type ? al.tx_type.replace(/_/g, " ") : "transfer"} · ${ago(al.detected_at)}`));
-      left.appendChild(hl);
-      left.appendChild(meta);
-
-      const amt = document.createElement("div");
-      amt.className = "live-row-amt";
-      amt.textContent = `${fmtUSD(al.usd_value)} ${al.symbol || ""}`.trim();
-      row.appendChild(left);
-      row.appendChild(amt);
-      container.appendChild(row);
-    });
+  function renderSonarView() {
+    const ui = SONAR_UI[root.getAttribute("lang") === "fa" ? "fa" : "en"];
+    const led = document.getElementById("sonarLed");
+    const status = document.getElementById("sonarStatus");
+    const rows = document.getElementById("sonarRows");
+    const lv = document.getElementById("ledgerLiveStat");
+    const ll = document.getElementById("ledgerLiveLabel");
+    if (lastSonarState.mode === "alerts") {
+      const d = lastSonarState.data;
+      renderMarket(d.market);
+      rows.textContent = "";
+      d.alerts.slice(0, 3).forEach((al) => {
+        const row = document.createElement("div");
+        row.className = "live-row";
+        const left = document.createElement("div");
+        const hl = document.createElement("div");
+        hl.className = "live-row-hl";
+        hl.textContent = al.headline || ui.defaultHl;
+        if (root.getAttribute("dir") === "rtl" && /^[A-Za-z]/.test(hl.textContent)) hl.dir = "ltr";
+        const meta = document.createElement("div");
+        meta.className = "live-row-meta";
+        const sig = String(al.signal || "neutral").toLowerCase();
+        const sigSpan = document.createElement("span");
+        sigSpan.className = sig === "bullish" ? "sig-up" : sig === "bearish" ? "sig-down" : "sig-flat";
+        sigSpan.textContent = sig.toUpperCase();
+        const sec = al.detected_at ? Math.max(0, Math.floor((Date.now() - al.detected_at) / 1000)) : 0;
+        meta.appendChild(sigSpan);
+        meta.appendChild(document.createTextNode(` · ${al.chain || "?"} · ${al.tx_type ? al.tx_type.replace(/_/g, " ") : "transfer"} · ${al.detected_at ? ui.ago(sec) : ""}`));
+        left.appendChild(hl);
+        left.appendChild(meta);
+        const amt = document.createElement("div");
+        amt.className = "live-row-amt";
+        amt.textContent = `${fmtUSD(al.usd_value)} ${al.symbol || ""}`.trim();
+        row.appendChild(left);
+        row.appendChild(amt);
+        rows.appendChild(row);
+      });
+      led.className = d.stale ? "status-led cached" : "status-led";
+      status.textContent = d.stale ? ui.staleAlerts : ui.liveAlerts;
+      lv.textContent = ui.ledgerOnline;
+      ll.textContent = ui.ledgerOnlineLbl;
+    } else if (lastSonarState.mode === "health") {
+      const h = lastSonarState.data;
+      renderMarket(h);
+      led.className = h.d1_safe_mode ? "status-led cached" : "status-led";
+      status.textContent = h.d1_safe_mode ? ui.kvHealth : ui.scanning;
+      rows.innerHTML = `<div class="live-row"><div><div class="live-row-hl">${ui.fallbackHl}</div><div class="live-row-meta">${ui.fallbackMeta}</div></div><div class="live-row-amt">OK</div></div>`;
+      lv.textContent = ui.ledgerDefault;
+      ll.textContent = ui.ledgerDefaultLbl;
+    } else if (lastSonarState.mode === "error") {
+      led.className = "status-led cached";
+      status.textContent = ui.fallbackStatus;
+      rows.innerHTML = `<div class="live-row"><div><div class="live-row-hl">${ui.fallbackHl}</div><div class="live-row-meta">${ui.fallbackMeta}</div></div><div class="live-row-amt">—</div></div>`;
+      lv.textContent = ui.ledgerDefault;
+      ll.textContent = ui.ledgerDefaultLbl;
+    } else {
+      status.textContent = ui.connecting;
+      rows.innerHTML = `<div class="live-row"><div><div class="live-row-hl">${ui.loadingHl}</div><div class="live-row-meta">${ui.fallbackMeta}</div></div><div class="live-row-amt">LIVE</div></div>`;
+      lv.textContent = ui.ledgerDefault;
+      ll.textContent = ui.ledgerDefaultLbl;
+    }
   }
 
   (async () => {
@@ -2264,29 +2702,27 @@
       ]);
       if (lRes.status === "fulfilled" && lRes.value.ok) {
         const d = await lRes.value.json();
-        renderMarket(d.market);
         if (d.alerts && d.alerts.length) {
-          renderAlerts(d.alerts);
-          document.getElementById("sonarLed").className = d.stale ? "status-led cached" : "status-led";
-          document.getElementById("sonarStatus").textContent = d.stale ? "Live KV Cache (D1 refresh 00:00 UTC)" : "Live · 8 Workers Online";
-          document.getElementById("ledgerLiveStat").textContent = "Online";
-          document.getElementById("ledgerLiveLabel").textContent = "SONAR · 8 Cloudflare Workers";
+          lastSonarState = { mode: "alerts", data: d };
+          renderSonarView();
           return;
         }
+        renderMarket(d.market);
       }
       if (hRes.status === "fulfilled" && hRes.value.ok) {
         const h = await hRes.value.json();
-        renderMarket(h);
-        document.getElementById("sonarLed").className = h.d1_safe_mode ? "status-led cached" : "status-led";
-        document.getElementById("sonarStatus").textContent = h.d1_safe_mode ? "KV Market Cache Active · D1 resets 00:00 UTC" : "Online · Scanning 6 Chains";
-        document.getElementById("sonarRows").innerHTML =
-          '<div class="live-row"><div><div class="live-row-hl">8 serverless workers healthy, KV market feed synced</div><div class="live-row-meta">BTC · ETH · SOL · TRON · BSC · Base</div></div><div class="live-row-amt">OK</div></div>';
+        lastSonarState = { mode: "health", data: h };
+        renderSonarView();
+        return;
       }
+      lastSonarState = { mode: "error", data: null };
+      renderSonarView();
     } catch (_) {
-      document.getElementById("sonarLed").className = "status-led cached";
-      document.getElementById("sonarStatus").textContent = "Open SONAR Portal for live feed";
+      lastSonarState = { mode: "error", data: null };
+      renderSonarView();
     }
   })();
+
   // Paper-Folds Dossier toggle
   document.querySelectorAll(".pf-sheet .pf-cover").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2299,85 +2735,278 @@
     });
   });
 
-  // ── 8. Real EN / فارسی (RTL) Language Switcher ──────────────────────
+  // ── 8. Complete Native EN / فارسی (RTL) Language Switcher ───────────
   const FA_MAP = [
+    // Topbar & Navigation
+    [".brand span", "سامان قریشی"],
     [".nav-links a[href='#research']", "پژوهش"],
-    [".nav-links a[href='#production']", "محصولات زنده"],
-    [".nav-links a[href='#telemetry']", "تل‌متری زنده"],
+    [".nav-links a[href='#production']", "سامانه‌های زنده"],
+    [".nav-links a[href='#telemetry']", "پایش زنده"],
     [".nav-links a[href='#index']", "پروژه‌ها"],
     [".nav-links a[href='#contact']", "تماس"],
-    [".nav-cta", "رزومه · PDF"],
+    [".nav-cta", "رزومه PDF"],
     [".chapter-rail [data-jump='0'] span", "آغاز"],
     [".chapter-rail [data-jump='1'] span", "پایداری"],
     [".chapter-rail [data-jump='2'] span", "پژوهش"],
     [".chapter-rail [data-jump='3'] span", "متن‌باز"],
     [".chapter-rail [data-jump='dossier'] span", "فهرست"],
-    [".scene-0 .kicker", '<span class="kicker-ring"></span>تهران · مهندسی بک‌اند، سیستم‌های توزیع‌شده و هوش مصنوعی'],
+    [".scroll-cue span", "برای دنبال کردن داستان اسکرول کنید"],
+
+    // Story Scene 0..3 (incl. ALL metrics)
+    [".scene-0 .kicker", '<span class="kicker-ring"></span>تهران · بک‌اند، سیستم‌های توزیع‌شده و هوش مصنوعی'],
     [".scene-0 .hero-title", "سیستم‌هایی که زیر <em>اینترنت ناپایدار</em> و بار واقعی دوام می‌آورند."],
-    [".scene-0 .scene-copy", "کار کردن روی شبکه‌های ناپایدار یک عادت مهم می‌سازد: پیش‌فرض‌های ساده شکست می‌خورند. در چهار فصل کوتاه، تجربه من در سرویس‌های زنده صوتی، پردازش شعر فارسی و ابزارهای چندزنجیره‌ای را ببینید."],
+    [".scene-0 .scene-copy", "ساختن نرم‌افزار روی شبکه‌های ناپایدار یک عادت مهم می‌سازد: پیش‌فرض‌های ساده شکست می‌خورند. در چهار فصل کوتاه، مسیر من از همگام‌سازی زنده صوتی تا ارزیابی وزن شعر فارسی و ابزارهای چندزنجیره‌ای را ببینید."],
     [".scene-0 .btn-primary span", "رزومه بک‌اند و هوش مصنوعی"],
     [".scene-0 .btn-row a:nth-child(2) span", "رزومه وب۳ و تست امنیت"],
-    [".scene-0 .btn-quiet span", "مشاهده کارها"],
+    [".scene-0 .btn-quiet span", "مشاهده پروژه‌ها"],
+
     [".scene-1 .kicker", '<span class="kicker-ring"></span>فصل ۱ · پایداری'],
     [".scene-1 .scene-heading", "وقتی بعد از ثبت تراکنش تایم‌اوت بخورد، تلاش مجدد ساده دوبار شارژ می‌کند."],
-    [".scene-1 .scene-copy", "همین درس پایه سه سامانه واقعی شد: منشی صوتی فارسی روی Asterisk با همگام‌سازی بدون تکرار، و سیستم امضای الکترونیک و کیف پول با قفل همزمانی روی PostgreSQL."],
+    [".scene-1 .scene-copy", "این تجربه پایه ۳ سامانه واقعی شد: منشی صوتی فارسی روی <bdi dir=\"ltr\">Asterisk</bdi> با همگام‌سازی بدون تکرار، و پلتفرم امضای الکترونیک و کیف پول با قفل همزمانی روی <bdi dir=\"ltr\">PostgreSQL</bdi>."],
+    [".scene-1 .scene-metrics span:nth-child(1)", "<strong>۳ سامانه</strong> زنده در تولید"],
+    [".scene-1 .scene-metrics span:nth-child(2)", '<strong><bdi dir="ltr">140ms</bdi></strong> میانه در ۱٬۰۰۰ تماس'],
+    [".scene-1 .scene-metrics span:nth-child(3)", "<strong>صفر</strong> ثبت تکراری"],
+
     [".scene-2 .kicker", '<span class="kicker-ring"></span>فصل ۲ · هوش مصنوعی کاربردی'],
-    [".scene-2 .scene-heading", "متن روان وقتی قانون را می‌شکند، هوش نیست."],
-    [".scene-2 .scene-copy", "برای پایان‌نامه کارشناسی (شاعر فارسی 9B)، قبل از آموزش مدل ارزیاب‌های قطعی وزن و قافیه را ساختم تا خروجی مدل بدون کپی از گنجور ساختار کلاسیک را رعایت کند."],
+    [".scene-2 .scene-heading", "خروجی روان وقتی قانون را می‌شکند، هوش نیست."],
+    [".scene-2 .scene-copy", "برای پایان‌نامه کارشناسی (شاعر فارسی <bdi dir=\"ltr\">9B</bdi>)، پیش از دست زدن به وزن‌های مدل، ارزیاب‌های قطعی وزن و قافیه را ساختم تا خروجی مدل بدون کپی از گنجور ساختار کلاسیک را رعایت کند."],
+    [".scene-2 .scene-metrics span:nth-child(1)", "<strong>۰٫۹۸۶۴</strong> دقت قافیه"],
+    [".scene-2 .scene-metrics span:nth-child(2)", "<strong>۰٫۹۸۲</strong> رتبه <bdi dir=\"ltr\">DDPO+BoN4</bdi>"],
+    [".scene-2 .scene-metrics span:nth-child(3)", "<strong>۱۸ از ۲۰</strong> دوگانه سخت"],
+    [".scene-2 .scene-metrics span:nth-child(4)", "<strong>۰</strong> کپی از گنجور"],
+
     [".scene-3 .kicker", '<span class="kicker-ring"></span>فصل ۳ · متن‌باز'],
-    [".scene-3 .scene-heading", "مسیریابی زنده حمل‌ونقل تهران، پایش چندزنجیره‌ای و رله کلید سخت‌افزاری."],
-    [".scene-3 .scene-copy", "ابزارهای متن‌باز ساخته‌شده از صفر تا صد: گیت‌وی Go برای لینک‌های ناپایدار، دزدگیر دوطرفه گوشی و لپ‌تاپ، پایشگر تراکنش نهنگ‌ها و اپلیکیشن‌های وب آفلاین."],
-    [".scroll-cue span", "برای ادامه اسکرول کنید"],
+    [".scene-3 .scene-heading", "مسیریابی زنده تهران، پایش چندزنجیره‌ای و رله کلید سخت‌افزاری."],
+    [".scene-3 .scene-copy", "ابزارهایی که از صفر تا صد ساخته و منتشر شده‌اند: گیت‌وی <bdi dir=\"ltr\">Go</bdi> برای لینک‌های ناپایدار، دزدگیر دوطرفه گوشی و لپ‌تاپ، پایشگر ۶ بلاکچین و وب‌اپ‌های آفلاین. برای دیدن نسخه‌های زنده ادامه دهید."],
+    [".scene-3 .scene-metrics span:nth-child(1)", "<strong>۷ دموی</strong> عمومی زنده"],
+    [".scene-3 .scene-metrics span:nth-child(2)", "<strong>۶ شبکه</strong> تحت پایش"],
+    [".scene-3 .scene-metrics span:nth-child(3)", "<strong>حدود ۹۰x</strong> کاهش خوانش <bdi dir=\"ltr\">D1</bdi>"],
+
+    // Proof Ledger
     [".proof-ledger .proof-cell:nth-child(1) .proof-val", "۳ زنده"],
     [".proof-ledger .proof-cell:nth-child(1) .proof-lbl", "سامانه عملیاتی تحویل‌شده"],
-    [".proof-ledger .proof-cell:nth-child(2) .proof-val", "۷ اپ"],
-    [".proof-ledger .proof-cell:nth-child(2) .proof-lbl", "ابزار عمومی و دموی زنده"],
-    [".proof-ledger .proof-cell:nth-child(3) .proof-lbl", "رتبه وزنی شاعر فارسی 9B"],
-    ["#ledgerLiveLabel", "تل‌متری زنده SONAR"],
+    [".proof-ledger .proof-cell:nth-child(2) .proof-val", "۷ ابزار"],
+    [".proof-ledger .proof-cell:nth-child(2) .proof-lbl", "پروژه عمومی و دموی زنده"],
+    [".proof-ledger .proof-cell:nth-child(3) .proof-val", "۰٫۹۸۲"],
+    [".proof-ledger .proof-cell:nth-child(3) .proof-lbl", "رتبه وزنی شاعر فارسی ۹B"],
+
+    // Research Section (#research)
     ["#research .kicker", '<span class="kicker-ring"></span>پایان‌نامه کارشناسی · دانشگاه علم و صنعت ایران'],
-    ["#research .band-title", "شاعر فارسی 9B: تولید شعر کلاسیک با کنترل وزن و قافیه"],
+    ["#research .band-title", "شاعر فارسی ۹B: تولید شعر کلاسیک با کنترل وزن و قافیه"],
+    ["#research .narrative p:nth-child(1)", 'مدل‌های زبانی بزرگ گاهی بیت‌هایی روان می‌سازند که وزن عروضی را می‌شکنند، قافیه ساختگی می‌بافند یا ابیات آموزشی را عیناً تکرار می‌کنند. من تولید شعر را به یک <strong>مسئله بررسی صوری</strong> تبدیل کردم: ابتدا ارزیاب‌های قطعی روی CPU (کمتر از ۵ میلی‌ثانیه) ساخته شدند و سپس مدل با تکیه بر آن‌ها بهینه شد.'],
+    ["#research .narrative p:nth-child(2)", 'بررسی <strong>۱٫۶۱ میلیون بیت گنجور</strong> نشت داده و پنج خطای مهم را نشان داد؛ از جمله ساخت واژه جعلی در یادگیری تقویتی که با دروازه واژگان ۸۲٫۴ هزارتایی برطرف شد و کمبود حافظه روی GPUهای T4 که با تکنیک دقیق <bdi dir="ltr"><code>logits_to_keep</code></bdi> حل شد.'],
+    ["#research .fact-list li:nth-child(1) span:first-child", "پیکره بدون نشت داده"],
+    ["#research .fact-list li:nth-child(1) span:last-child", "shaer_fa_v3 · ۳۳٫۵ هزار آموزش / ۱۳۰ وزن / ۰ نشت"],
+    ["#research .fact-list li:nth-child(2) span:first-child", "ارزیاب قطعی قافیه و ردیف"],
+    ["#research .fact-list li:nth-child(2) span:last-child", "۰٫۹۸۶۴ دقت قافیه · ۰٫۹۵۹۳ دقت ردیف"],
+    ["#research .fact-list li:nth-child(3) span:first-child", "افزونه تقطیع بدون نشت"],
+    ["#research .fact-list li:nth-child(3) span:last-child", "۷۱٫۳۲٪ تطابق Thiesen (۸٫۴۵٪ بهتر)"],
+    ["#research .fact-list li:nth-child(4) span:first-child", "مدل داور ادبی WQRM-Fa v4"],
+    ["#research .fact-list li:nth-child(4) span:last-child", "ROC-AUC برابر ۰٫۹۳۵۴ تا ۰٫۹۴۱۱ (۵ms روی CPU)"],
+    ["#research .fact-list li:nth-child(5) span:first-child", "اجرای ۹ مرحله‌ای Qwen3.5-9B"],
+    ["#research .fact-list li:nth-child(5) span:last-child", "۰ خطا · ۷ ساعت و ۳۲ دقیقه · ۹۷٫۱۶٪ دقت ترجیح"],
+    ["#research .fact-list li:nth-child(6) span:first-child", "تعمیم V9.2 روی نمونه‌های دیده‌نشده"],
+    ["#research .fact-list li:nth-child(6) span:last-child", "۱۸ از ۲۰ (۹۰٪) دوگانه دقیق · ۰ کپی از گنجور"],
+    [".lab-panel > .specimen-lbl", "مقایسه تعاملی مراحل آموزش · ارزیابی P01 تا P30"],
+    [".lab-tab[data-stage='base']", "پایه 1.7B"],
+    [".lab-tab[data-stage='sft']", "9B SFT-1b"],
+    [".lab-tab[data-stage='ddpo']", "9B DDPO"],
+    [".lab-tab[data-stage='bon4']", "9B DDPO + BoN4"],
+    [".lab-tab[data-stage='v92']", "نسخه V9.2"],
+    ["#stageBars > div:nth-child(1) .bar-row-hd span:first-child", "میانگین رتبه ترکیبی"],
+    ["#stageBars > div:nth-child(2) .bar-row-hd span:first-child", "دقت قافیه و وزن هم‌زمان"],
+    ["#stageBars > div:nth-child(3) .bar-row-hd span:first-child", "سلامت واژگان قافیه (منهای واژه جعلی)"],
+
+    // Production Section (#production)
     ["#production .kicker", '<span class="kicker-ring"></span>پروژه‌های عملیاتی · پاییز ۱۴۰۵ تا امروز'],
-    ["#production .band-title", "سه سامانه زنده زیر ترافیک و شرایط واقعی"],
-    ["#production .band-sub", "خلاصه معماری سیستم‌های بک‌اند، همزمانی و هوش مصنوعی تحویل‌شده در زیتک."],
+    ["#production .band-title", "۳ سامانه زنده، محک‌خورده در ترافیک واقعی"],
+    ["#production .band-sub", "خلاصه معماری سرویس‌های بک‌اند، همزمانی و هوش مصنوعی تحویل‌شده در زیتک."],
+    ["#production .tilt-card:nth-child(1) .card-index", "۰۱ · هوش صوتی و آمار فروش"],
     ["#production .tilt-card:nth-child(1) h3", "منشی صوتی فارسی و همگام‌سازی CRM"],
-    ["#production .tilt-card:nth-child(1) p", "سرویس زنده Asterisk/SIP روی FastAPI و SQLite WAL با جلوگیری از ثبت تکراری و کاهش ۵۹ درصدی خطاهای خروجی مدل."],
+    ["#production .tilt-card:nth-child(1) p", 'سرویس زنده <bdi dir="ltr">Asterisk/SIP</bdi> روی <bdi dir="ltr">FastAPI</bdi> و <bdi dir="ltr">SQLite WAL</bdi>. تلاش مجدد ساده با صف یکتای نسخه‌دار جایگزین شد، خطای قالب خروجی مدل ۵۹٪ کاهش یافت و ۱۱ اندپوینت تحلیل فروش اضافه شد.'],
+    ["#production .tilt-card:nth-child(1) .card-proof strong", "اجرا در محیط تولید"],
+    ["#production .tilt-card:nth-child(1) .card-proof span", "میانه ۱۴۰ میلی‌ثانیه در آزمون ۱٬۰۰۰ تماس"],
+    ["#production .tilt-card:nth-child(2) .card-index", "۰۲ · همزمانی و کیف پول"],
     ["#production .tilt-card:nth-child(2) h3", "پلتفرم امضای الکترونیک و کیف پول"],
-    ["#production .tilt-card:nth-child(2) p", "رفع تداخل برداشت همزمان کیف پول با قفل سطح سطر، پرداخت‌های بدون تکرار و کاهش حجم باندل React از ۵۴۵ به ۲۸۳ کیلوبایت."],
-    ["#production .tilt-card:nth-child(3) h3", "سرویس‌های HR Box و پیاده‌سازی جلسات"],
-    ["#production .tilt-card:nth-child(3) p", "میکروسرویس‌های FastAPI و PostgreSQL برای خواندن پروتکل و تبدیل جلسات ۴ ساعته فارسی به PDF راست‌به‌چپ."],
-    ["#telemetry .kicker", '<span class="kicker-ring"></span>تل‌متری زنده · شش بلاکچین'],
-    ["#telemetry .band-title", "SONAR: پایش زنده تراکنش‌های بزرگ روی شش شبکه"],
+    ["#production .tilt-card:nth-child(2) p", 'تداخل برداشت هم‌زمان کیف پول با قفل سطری و صف ورکر برطرف شد، تعرفه‌ها هنگام رزرو تثبیت شدند، پرداخت‌ها ضدتکرار شدند و حجم باندل <bdi dir="ltr">React</bdi> از ۵۴۵ به ۲۸۳ کیلوبایت رسید.'],
+    ["#production .tilt-card:nth-child(2) .card-proof strong", "همزمانی امن کیف پول"],
+    ["#production .tilt-card:nth-child(2) .card-proof span", "مهاجرت پایگاه‌داده بدون قطعی"],
+    ["#production .tilt-card:nth-child(3) .card-index", "۰۳ · میکروسرویس و تبدیل گفتار"],
+    ["#production .tilt-card:nth-child(3) h3", "سرویس‌های HR Box و تبدیل گفتار جلسات"],
+    ["#production .tilt-card:nth-child(3) p", 'میکروسرویس‌های <bdi dir="ltr">FastAPI</bdi> و <bdi dir="ltr">PostgreSQL 16</bdi> با ۳۸ اندپوینت <bdi dir="ltr">OpenAPI</bdi> برای قرائت پروتکل، تنظیمات رمزنگاری‌شده و تبدیل جلسات ۴ ساعته فارسی به <bdi dir="ltr">PDF</bdi> راست‌به‌چپ.'],
+    ["#production .tilt-card:nth-child(3) .card-proof strong", "Docker و ورود یکپارچه Keycloak"],
+    ["#production .tilt-card:nth-child(3) .card-proof span", "خروجی PDF راست‌به‌چپ آماده چاپ"],
+
+    // Concurrency Simulator chrome
+    ["#concurrencySim .sim-sub", "شبیه‌ساز تعاملی · بازپخش سناریوی خطا"],
+    ["#concurrencySim .sim-title", "مدل خطا را امتحان کنید: ببینید نبود قفل چه بلایی سر داده می‌آورد."],
+    [".sim-btn[data-scenario='timeout']", "گم شدن پاسخ بعد از ثبت"],
+    [".sim-btn[data-scenario='race']", "تداخل برداشت در ۲ میلی‌ثانیه"],
+    ["#simReplayBtn", "اجرای دوباره ↻"],
+    ["#concurrencySim .sim-col:nth-child(1) .sim-col-hd span:first-child", "پیاده‌سازی ساده"],
+    ["#concurrencySim .sim-col:nth-child(2) .sim-col-hd span:first-child", "روش تولید (CAS / FOR UPDATE)"],
+    ["#concurrencySim .sim-col:nth-child(1) .sim-verdict span:first-child", "نتیجه نهایی حساب"],
+    ["#concurrencySim .sim-col:nth-child(2) .sim-verdict span:first-child", "نتیجه نهایی حساب"],
+
+    // Telemetry Section (#telemetry)
+    ["#telemetry .kicker", '<span class="kicker-ring"></span>پایش زنده · ۶ بلاکچین و تست امنیت'],
+    ["#telemetry .band-title", "SONAR: ۸ ورکر ابری، ۶ بلاکچین، همین الان زنده"],
     ["#telemetry .btn-row a:first-child", "باز کردن پورتال SONAR ←"],
     ["#telemetry .btn-row a:last-child", "سورس کد"],
-    ["#index .kicker", '<span class="kicker-ring"></span>فهرست پروژه‌ها'],
+    ["#telemetry .narrative p:nth-child(1)", 'سامانه <strong>WhaleSignal (SONAR)</strong> شبکه‌های بیت‌کوین، اتریوم، سولانا، ترون، BSC و Base را هر دقیقه با ۸ ورکر مستقل <bdi dir="ltr">Cloudflare</bdi> رصد می‌کند و جابه‌جایی‌ها را همراه با برچسب کیف پول، شاخص‌های فنی و کنترل عددی نمایش می‌دهد.'],
+    ["#telemetry .narrative p:nth-child(2)", 'در آذر ۱۴۰۵ پروفایلینگ <bdi dir="ltr">D1</bdi> یک گلوگاه <strong>۱۳٫۶۵ میلیون خوانش در ۴۸ ساعت</strong> را آشکار کرد که سهمیه روزانه ۵ میلیون را تمام می‌کرد. انتقال حذف تکراری به ابتدای مسیر، کش مشترک کیف پول و افزودن نمایه پوششی بار <bdi dir="ltr">D1</bdi> را حدود <strong>۹۰ برابر</strong> کم کرد.'],
+    ["#telemetry .fact-list li:nth-child(1) span:first-child", "ممیزی Marinade Finance (سولانا)"],
+    ["#telemetry .fact-list li:nth-child(1) span:last-child", "باگ قفل ۸۰ ساعته و خطای لغزش ۱٫۲٪ تا ۱٫۸٪"],
+    ["#telemetry .fact-list li:nth-child(2) span:first-child", "آزمون سراسری Manic Markets (آربیتروم)"],
+    ["#telemetry .fact-list li:nth-child(2) span:last-child", "تداخل تسویه و دفتر سفارش کهنه روی WebSocket"],
+    ["#telemetry .fact-list li:nth-child(3) span:first-child", "بررسی چندزنجیره‌ای CryptoPay"],
+    ["#telemetry .fact-list li:nth-child(3) span:last-child", "اعتبارسنجی memo روی شبکه و رفع خطای RPC"],
+    [".live-kpi:nth-child(3) small", "شاخص ترس و طمع"],
+    [".forensic-lbl", "گزارش ریشه‌یابی D1 · آذر ۱۴۰۵"],
+    [".seg-btn[data-d1='before']", "۲۴ مهر · خطای سهمیه"],
+    [".seg-btn[data-d1='after']", "۵ دی · پس از اصلاح"],
+
+    // Index Section (#index) + all 13 archive rows
+    ["#index .kicker", '<span class="kicker-ring"></span>آرشیو پروژه‌ها'],
     ["#index .band-title", "مخازن متن‌باز و ابزارهای زنده"],
     [".filter-btn[data-filter='all']", "همه (۱۳)"],
-    [".filter-btn[data-filter='systems']", "سیستم و لبه"],
+    [".filter-btn[data-filter='systems']", "سیستم‌ها و شبکه"],
     [".filter-btn[data-filter='ai']", "هوش مصنوعی"],
     [".filter-btn[data-filter='security']", "امنیت و وب۳"],
     [".filter-btn[data-filter='hardware']", "ابزار و سخت‌افزار"],
-    ["#gallery .kicker", '<span class="kicker-ring"></span>پروژه‌های شاخص'],
-    ["#gallery h2", "چهار محصول اصلی، طراحی‌شده برای شرایط واقعی"],
-    ["#gallery .band-sub", "هر محصول رابط کاربری مستقل، کاربرد روشن و نسخه زنده یا مخزن باز دارد."],
+
+    ["#projectLedger .ledger-row:nth-child(1) .lr-desc", "دزدگیر دوطرفه لپ‌تاپ و گوشی با سوئیچ خودکار مسیر، جفت‌سازی ۶ رقمی و کلید غیرفعال‌سازی سخت‌افزاری اندروید."],
+    ["#projectLedger .ledger-row:nth-child(1) .lr-proof", "دسکتاپ + اندروید"],
+    ["#projectLedger .ledger-row:nth-child(1) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(1) .lr-links a:nth-child(2)", "کنسول زنده"],
+
+    ["#projectLedger .ledger-row:nth-child(2) .lr-desc", "گیت‌وی و ریورس‌پراکسی Go برای لینک‌های ناپایدار با استخر پشتیبان، محدودیت نرخ Lua روی Redis و TLS 1.3."],
+    ["#projectLedger .ledger-row:nth-child(2) .lr-proof", "Go · داکر"],
+    ["#projectLedger .ledger-row:nth-child(2) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(2) .lr-links a:nth-child(2)", "مستندات"],
+
+    ["#projectLedger .ledger-row:nth-child(3) .lr-desc", 'زمان‌بندی زنده اتوبوس، تندرو و مترو تهران، مسیریابی با زمان رسیدن و پیشنهاد نقطه ملاقات منصفانه (<bdi dir="ltr"><code>/meet</code></bdi>).'],
+    ["#projectLedger .ledger-row:nth-child(3) .lr-proof", "اپ زنده مسیریابی"],
+    ["#projectLedger .ledger-row:nth-child(3) .lr-links a:nth-child(1)", "باز کردن اپ"],
+
+    ["#projectLedger .ledger-row:nth-child(4) .lr-desc", "پایشگر تراکنش‌های بزرگ روی BTC، ETH، SOL، TRON، BSC و Base با کش امن و خلاصه‌سازی هشدارها."],
+    ["#projectLedger .ledger-row:nth-child(4) .lr-proof", "پورتال زنده"],
+    ["#projectLedger .ledger-row:nth-child(4) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(4) .lr-links a:nth-child(2)", "پورتال"],
+
+    ["#projectLedger .ledger-row:nth-child(5) .lr-desc", "افزونه رمزنگاری‌شده مدیریت تب‌های کروم با بازگشایی passkey سخت‌افزاری و جست‌وجوی معنایی آفلاین."],
+    ["#projectLedger .ledger-row:nth-child(5) .lr-proof", "افزونه مرورگر"],
+    ["#projectLedger .ledger-row:nth-child(5) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(5) .lr-links a:nth-child(2)", "دموی زنده"],
+
+    ["#projectLedger .ledger-row:nth-child(6) .lr-desc", "پایش شاخص سلامت موقعیت‌های Aave V3 و بازتوزیع کنترل‌شده با تأیید هش SHA3-256."],
+    ["#projectLedger .ledger-row:nth-child(6) .lr-proof", "پایشگر دیفای"],
+    ["#projectLedger .ledger-row:nth-child(6) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(6) .lr-links a:nth-child(2)", "سایت"],
+
+    ["#projectLedger .ledger-row:nth-child(7) .lr-desc", "خبرخوان فنی چندمنبعی و رادار مخازن در حال رشد با حذف خبر تکراری و خلاصه کوتاه فارسی."],
+    ["#projectLedger .ledger-row:nth-child(7) .lr-proof", "فید زنده"],
+    ["#projectLedger .ledger-row:nth-child(7) .lr-links a:nth-child(1)", "وضعیت سرویس"],
+
+    ["#projectLedger .ledger-row:nth-child(8) .lr-desc", "رمزنگاری متن با گذرواژه و پنهان‌سازی داخل متن یونی‌کد، تصویر PNG یا فایل صوتی WAV کاملاً داخل مرورگر."],
+    ["#projectLedger .ledger-row:nth-child(8) .lr-proof", "دموی مرورگر"],
+    ["#projectLedger .ledger-row:nth-child(8) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(8) .lr-links a:nth-child(2)", "دمو"],
+
+    ["#projectLedger .ledger-row:nth-child(9) .lr-desc", "حل‌کننده و نمایشگر گرافیکی پازل مرتب‌سازی مایعات با الگوریتم A* و هش هم‌ارز برای حذف حالت‌های تکراری."],
+    ["#projectLedger .ledger-row:nth-child(9) .lr-proof", "C++20 · raylib"],
+    ["#projectLedger .ledger-row:nth-child(9) .lr-links a:nth-child(1)", "گیت‌هاب"],
+
+    ["#projectLedger .ledger-row:nth-child(10) .lr-desc", "سنجش نقطه ضعف آشکارسازهای متن‌باز تصویر هوش مصنوعی در تشخیص ویرایش جزئی چهره از ۲٪ تا ۵۰٪."],
+    ["#projectLedger .ledger-row:nth-child(10) .lr-proof", "پژوهش بینایی"],
+    ["#projectLedger .ledger-row:nth-child(10) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(10) .lr-links a:nth-child(2)", "نتایج"],
+
+    ["#projectLedger .ledger-row:nth-child(11) .lr-desc", "اجراکننده آزمون آفلاین در مرورگر با نمره منفی و همگام‌سازی خودکار پس از وصل شدن اینترنت."],
+    ["#projectLedger .ledger-row:nth-child(11) .lr-proof", "وب‌اپ آفلاین"],
+    ["#projectLedger .ledger-row:nth-child(11) .lr-links a:nth-child(1)", "باز کردن اپ"],
+
+    ["#projectLedger .ledger-row:nth-child(12) .lr-desc", "تشخیص و رفع خطای Code 31 و تداخل دو رادیویی دانگل‌های بلوتوث USB در ویندوز همراه با راهنمای تعاملی."],
+    ["#projectLedger .ledger-row:nth-child(12) .lr-proof", "ابزار ویندوز"],
+    ["#projectLedger .ledger-row:nth-child(12) .lr-links a:nth-child(1)", "گیت‌هاب"],
+    ["#projectLedger .ledger-row:nth-child(12) .lr-links a:nth-child(2)", "راهنما"],
+
+    ["#projectLedger .ledger-row:nth-child(13) .lr-desc", "نمونه‌سازهای سخت‌افزاری جمع‌وجور: کلید رومیزی NFC/IR، چراغ ترمز IMU و آزمایش‌های بینایی آفلاین OpenVINO."],
+    ["#projectLedger .ledger-row:nth-child(13) .lr-proof", "سخت‌افزار"],
+    ["#projectLedger .ledger-row:nth-child(13) .lr-links span", "نمونه‌سازی"],
+
+    // Gallery Section (#gallery — Real 2x browser-framed screenshots)
+    ["#gallery .kicker", '<span class="kicker-ring"></span>محصولات زنده'],
+    ["#gallery .band-title", "۴ رابط کاربری واقعی، مستقیم از نسخه زنده"],
+    ["#gallery .band-sub", "اسکرین‌شات مستقیم از اپ‌های مستقرشده؛ هرکدام با هویت بصری مستقل، هدف روشن و لینک زنده."],
     ["#gallery .visual-card:nth-child(1) .visual-kicker", "مسیریابی · اپلیکیشن زنده"],
     ["#gallery .visual-card:nth-child(1) .visual-title", "رهیاب: حمل‌ونقل زنده تهران"],
-    ["#gallery .visual-card:nth-child(1) .visual-desc", "زمان‌بندی زنده اتوبوس و مترو، مسیریابی با زمان رسیدن و پیشنهاد نقطه ملاقات منصفانه در تهران."],
-    ["#gallery .visual-card:nth-child(2) .visual-kicker", "هوش مصنوعی · پایان‌نامه کارشناسی"],
-    ["#gallery .visual-card:nth-child(2) .visual-title", "شاعر فارسی 9B"],
-    ["#gallery .visual-card:nth-child(2) .visual-desc", "تولید شعر کلاسیک فارسی با ارزیاب‌های قطعی وزن و قافیه و بدون کپی از اشعار گنجور."],
-    ["#gallery .visual-card:nth-child(3) .visual-kicker", "وب‌اپ آفلاین · رمزنگاری مرورگر"],
-    ["#gallery .visual-card:nth-child(3) .visual-title", "کنکور آفلاین"],
-    ["#gallery .visual-card:nth-child(3) .visual-desc", "آزمون‌ساز آفلاین در مرورگر با فونت‌های ریاضی داخلی، نمره منفی و همگام‌سازی خودکار."],
-    ["#gallery .visual-card:nth-child(4) .visual-kicker", "گیت‌وی Go · زیرساخت ابری"],
-    ["#gallery .visual-card:nth-child(4) .visual-title", "SONAR و edge-gateway"],
-    ["#gallery .visual-card:nth-child(4) .visual-desc", "پایشگر چندزنجیره‌ای تراکنش‌های بزرگ کنار یک ریورس‌پراکسی Go برای لینک‌های ناپایدار."],
-    ["#dossiers .kicker", '<span class="kicker-ring"></span>مرور معماری'],
-    ["#dossiers h2", "کارت‌های معماری: برای باز کردن کلیک کنید"],
-    ["#dossiers .band-sub", "نگاه کوتاه به ساختار فنی ابزارهای اصلی."],
-    ["#contact .kicker", '<span class="kicker-ring"></span>آماده همکاری در بک‌اند، هوش مصنوعی و تست امنیت'],
+    ["#gallery .visual-card:nth-child(1) .visual-desc", "زمان‌بندی زنده اتوبوس، تندرو و مترو، مسیریابی با زمان رسیدن و پیشنهاد نقطه ملاقات منصفانه در تهران."],
+    ["#gallery .visual-card:nth-child(1) .visual-links a:nth-child(1)", "اپلیکیشن زنده"],
+    ["#gallery .visual-card:nth-child(1) .visual-links a:nth-child(2)", "نقشه خطوط"],
+    ["#gallery .visual-card:nth-child(2) .visual-kicker", "چندزنجیره‌ای · پورتال زنده"],
+    ["#gallery .visual-card:nth-child(2) .visual-title", "SONAR (WhaleSignal)"],
+    ["#gallery .visual-card:nth-child(2) .visual-desc", "پایش جابه‌جایی‌های بزرگ روی BTC، ETH، SOL، TRON، BSC و Base با برچسب کیف پول و کش امن KV."],
+    ["#gallery .visual-card:nth-child(2) .visual-links a:nth-child(1)", "پورتال زنده"],
+    ["#gallery .visual-card:nth-child(2) .visual-links a:nth-child(2)", "سورس کد"],
+    ["#gallery .visual-card:nth-child(3) .visual-kicker", "Go 1.25 · سیستم‌های توزیع‌شده"],
+    ["#gallery .visual-card:nth-child(3) .visual-title", "edge-gateway"],
+    ["#gallery .visual-card:nth-child(3) .visual-desc", "ریورس‌پراکسی Go برای شبکه‌های ناپایدار با استخر پشتیبان، محدودیت نرخ Lua و شبیه‌ساز خطای زنده."],
+    ["#gallery .visual-card:nth-child(3) .visual-links a:nth-child(1)", "مستندات زنده"],
+    ["#gallery .visual-card:nth-child(3) .visual-links a:nth-child(2)", "سورس کد"],
+    ["#gallery .visual-card:nth-child(4) .visual-kicker", "رمزنگاری وب · ابزار مرورگر"],
+    ["#gallery .visual-card:nth-child(4) .visual-title", "text-steganography"],
+    ["#gallery .visual-card:nth-child(4) .visual-desc", "رمزنگاری پیام با گذرواژه و پنهان‌سازی آن داخل متن یونی‌کد، PNG یا WAV بدون نیاز به سرور."],
+    ["#gallery .visual-card:nth-child(4) .visual-links a:nth-child(1)", "دموی زنده"],
+    ["#gallery .visual-card:nth-child(4) .visual-links a:nth-child(2)", "سورس کد"],
+
+    // Paper-Folds Architecture Dossiers (#dossiers — all 6 cards & 18 leaves)
+    ["#dossiers .kicker", '<span class="kicker-ring"></span>برگه‌های معماری تعاملی'],
+    ["#dossiers .band-title", "پرونده فنی سیستم‌ها: برای باز کردن کلیک کنید"],
+    ["#dossiers .band-sub", "مرور کوتاه ساختار فنی ۶ پروژه اصلی."],
+
+    ["#dossiers .pf-card-wrap:nth-child(1) .pf-cover-title", "دستیار تطبیق رزومه دوزبانه (HR ATS)"],
+    ["#dossiers .pf-card-wrap:nth-child(1) .pf-leaf[data-i='1'] .pf-leaf-body", '<span class="pf-k">موتور اصلی</span>ترکیب TF-IDF، BM25 و ان‌گرام کاراکتری به همراه گراف مهارت ۵۸ گره‌ای و جایگزین LLM با قطع‌کننده مدار.'],
+    ["#dossiers .pf-card-wrap:nth-child(1) .pf-leaf[data-i='2'] .pf-leaf-body", '<span class="pf-k">رابط کاربری</span>حالت غربالگری ناشناس، کارت امتیاز قفل‌شده، تبدیل تاریخ شمسی و نمودار راداری ۴ محور.'],
+    ["#dossiers .pf-card-wrap:nth-child(1) .pf-leaf[data-i='3'] .pf-leaf-body", '<span class="pf-k">وضعیت</span>بسته‌بندی‌شده با داکر، پروفایل PostgreSQL و پشتیبانی کامل از موبایل و راست‌به‌چپ.'],
+
+    ["#dossiers .pf-card-wrap:nth-child(2) .pf-cover-title", "WhaleSignal · پورتال SONAR"],
+    ["#dossiers .pf-card-wrap:nth-child(2) .pf-leaf[data-i='1'] .pf-leaf-body", '<span class="pf-k">توپولوژی کلادفلر</span>۸ ورکر مستقل روی ۶ بلاکچین که یک پایگاه‌داده D1، کش KV و ۲ صف پیام را به اشتراک می‌گذارند.'],
+    ["#dossiers .pf-card-wrap:nth-child(2) .pf-leaf[data-i='2'] .pf-leaf-body", '<span class="pf-k">مدیریت سهمیه</span>نمایه‌های پوششی خوانش روزانه را حدود ۲۸ برابر کم کردند (از ۷٫۲۷ میلیون به ۲۵۲ هزار) و کش KV از سقف روزانه محافظت می‌کند.'],
+    ["#dossiers .pf-card-wrap:nth-child(2) .pf-leaf[data-i='3'] .pf-leaf-body", '<span class="pf-k">پورتال وب</span>سایت ۶ صفحه‌ای زنده با نمایش نسخه کش‌شده در صورت فعال شدن حالت امن D1.'],
+
+    ["#dossiers .pf-card-wrap:nth-child(3) .pf-cover-title", "خبرخوان فنی NewsCurator"],
+    ["#dossiers .pf-card-wrap:nth-child(3) .pf-leaf[data-i='1'] .pf-leaf-body", '<span class="pf-k">خط لوله داده</span>دریافت فید RSS و پروژه‌های پرشتاب گیت‌هاب، حذف خبرهای تکراری و تولید خلاصه کوتاه فارسی.'],
+    ["#dossiers .pf-card-wrap:nth-child(3) .pf-leaf[data-i='2'] .pf-leaf-body", '<span class="pf-k">پیکربندی</span>منابع پیش‌فرض عمومی هستند و فهرست منابع سفارشی از طریق متغیر <bdi dir="ltr"><code>NEWS_SOURCES_JSON</code></bdi> تزریق می‌شود.'],
+    ["#dossiers .pf-card-wrap:nth-child(3) .pf-leaf[data-i='3'] .pf-leaf-body", '<span class="pf-k">وضعیت</span>ورکر زنده کلادفلر با اندپوینت سالم <bdi dir="ltr"><code>/health</code></bdi>.'],
+
+    ["#dossiers .pf-card-wrap:nth-child(4) .pf-cover-title", "CryptoPay و دزدگیر BIDAR"],
+    ["#dossiers .pf-card-wrap:nth-child(4) .pf-leaf[data-i='1'] .pf-leaf-body", '<span class="pf-k">CryptoPay</span>اعتبارسنجی دقیق memo روی شبکه سولانا، بدون هاردکد کردن آدرس کیف پول و دارای صف خطا.'],
+    ["#dossiers .pf-card-wrap:nth-child(4) .pf-leaf[data-i='2'] .pf-leaf-body", '<span class="pf-k">BIDAR</span>رله هشدار دوطرفه پایتون، اندروید و کلادفلر با کلید غیرفعال‌سازی سخت‌افزاری ECDSA P-256.'],
+    ["#dossiers .pf-card-wrap:nth-child(4) .pf-leaf[data-i='3'] .pf-leaf-body", '<span class="pf-k">وضعیت</span>کنسول‌های رله کلادفلر در دسترس و فعال با پاسخ ۲۰۰.'],
+
+    ["#dossiers .pf-card-wrap:nth-child(5) .pf-cover-title", "کنکور آفلاین (PWA)"],
+    ["#dossiers .pf-card-wrap:nth-child(5) .pf-leaf[data-i='1'] .pf-leaf-body", '<span class="pf-k">امنیت</span>امضای Ed25519، قفل زمانی AES-256-GCM، امضای دستگاه ECDSA P-256 و واترمارک نامرئی.'],
+    ["#dossiers .pf-card-wrap:nth-child(5) .pf-leaf[data-i='2'] .pf-leaf-body", '<span class="pf-k">موتور آفلاین</span>فونت‌های داخلی وزیرمتن و KaTeX، پاسخ‌برگ دیجیتال، جعبه لایتنر SM-2 و پنل معلم (<bdi dir="ltr"><code>/studio</code></bdi>).'],
+    ["#dossiers .pf-card-wrap:nth-child(5) .pf-leaf[data-i='3'] .pf-leaf-body", '<span class="pf-k">وضعیت</span>وب‌اپ آفلاین مستقر روی Cloudflare Workers.'],
+
+    ["#dossiers .pf-card-wrap:nth-child(6) .pf-cover-title", "رهیاب: مسیریاب زنده تهران"],
+    ["#dossiers .pf-card-wrap:nth-child(6) .pf-cover-sub", "مسیریابی زنده · ۲۹۶ خط"],
+    ["#dossiers .pf-card-wrap:nth-child(6) .pf-leaf[data-i='1'] .pf-leaf-body", '<span class="pf-k">گراف شبکه</span>۲۹۶ خط، ۳٬۷۷۳ ایستگاه، جست‌وجوی تقریبی فارسی و فید زنده ورود اتوبوس با کش ۴۵ ثانیه‌ای.'],
+    ["#dossiers .pf-card-wrap:nth-child(6) .pf-leaf[data-i='2'] .pf-leaf-body", '<span class="pf-k">ذخیره‌سازی و نقشه</span>پایگاه‌داده D1 با ۲۵ جدول برای هشدارها، مکان‌های ذخیره‌شده و نقشه‌های داخلی Leaflet (<bdi dir="ltr"><code>/map</code></bdi>).'],
+    ["#dossiers .pf-card-wrap:nth-child(6) .pf-leaf[data-i='3'] .pf-leaf-body", '<span class="pf-k">وضعیت زنده</span>مسیر <bdi dir="ltr"><code>/health</code></bdi> پاسخ ۲۰۰ دارد و <bdi dir="ltr"><code>/api/eta</code></bdi> زمان واقعی رسیدن اتوبوس را برمی‌گرداند.'],
+
+    // Contact & Footer
+    ["#contact .kicker", '<span class="kicker-ring"></span>آماده همکاری در بک‌اند، هوش مصنوعی و تست امنیت (دورکاری یا تهران)'],
     ["#contact h2", "دوست دارید سیستم‌ها را بررسی کنید یا درباره همکاری حرف بزنیم؟"],
-    ["#contact p", "ارتباط مستقیم بدون واسطه. رزومه یک‌صفحه‌ای را بالا دانلود کنید یا در تلگرام، گیت‌هاب و ایمیل پیام بدهید."],
-    [".footer-bar span:first-child", "سامان قریشی · دانشجوی ترم آخر مهندسی کامپیوتر دانشگاه علم و صنعت"],
+    ["#contact p", "ارتباط مستقیم و بدون واسطه. رزومه یک‌صفحه‌ای را بالا دانلود کنید یا در تلگرام، گیت‌هاب و ایمیل پیام بدهید."],
+    ["#contact .c-link:nth-child(1) small", "سورس کد و مخازن"],
+    ["#contact .c-link:nth-child(2) small", "پیام مستقیم"],
+    ["#contact .c-link:nth-child(2) strong", 'تلگرام · <bdi dir="ltr">@uewe5</bdi>'],
+    ["#contact .c-link:nth-child(3) small", "یادداشت‌ها و نسخه‌ها"],
+    ["#contact .c-link:nth-child(3) strong", 'ایکس · <bdi dir="ltr">@euewe5</bdi>'],
+    ["#contact .c-link:nth-child(4) small", "برای کپی ایمیل کلیک کنید"],
+    [".footer-bar span:first-child", "سامان قریشی · دانشجوی سال آخر علوم کامپیوتر دانشگاه علم و صنعت · تهران (UTC+3:30)"],
     [".footer-bar span:last-child", "HTML / CSS / Canvas خالص · بدون فریم‌ورک سنگین · ۱۴۰۵"],
   ];
 
@@ -2396,6 +3025,8 @@
       langBtn.textContent = isFa ? "EN" : "فارسی";
       langBtn.setAttribute("aria-label", isFa ? "Switch to English" : "تغییر زبان به فارسی");
     }
+    themeBtn.setAttribute("aria-label", isFa ? "تغییر پوسته رنگی" : "Switch color theme");
+    themeBtn.setAttribute("title", isFa ? "تغییر پوسته" : "Switch theme");
     FA_MAP.forEach(([sel, faVal]) => {
       const el = document.querySelector(sel);
       if (!el) return;
@@ -2407,8 +3038,13 @@
       if (chev) chev.textContent = open ? (isFa ? "بستن" : "FOLD") : (isFa ? "باز کردن" : "UNFOLD");
     });
     document.title = isFa
-      ? "سامان قریشی — بک‌اند، سیستم‌های توزیع‌شده و هوش مصنوعی"
+      ? "سامان قریشی | بک‌اند، سیستم‌های توزیع‌شده و هوش مصنوعی"
       : "Saman Ghorayshi — Backend, Distributed Systems & Applied AI";
+    renderStage(activeStageKey);
+    runScenario(activeScenario, true);
+    renderD1(activeD1Key);
+    renderSonarView();
+    drawStage(mapTau(sSm), performance.now() * 0.001);
     updateScenes(sSm);
     try { localStorage.setItem("sg_lang", isFa ? "fa" : "en"); } catch (_) {}
   }
